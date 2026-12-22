@@ -81,3 +81,7 @@ heroi=function(cls,eq={}){
  return H_};
 
 {const h0=heroi;heroi=(c,e)=>h0(BASEC[c]||c,e)}
+
+let fxK=1; // quantidade de faíscas: cai quando o aparelho esquenta
+// saídas de som separadas: m música, e golpes e efeitos, v vozes
+const saiA={};function saidaA(k){if(!saiA[k]){const n=saiA[k]=ac.createGain();n.gain.value=volA(k);conA.call(n,ac.destination)}return saiA[k]}const volA=k=>{const v=cfgX().vol;return v&&v[k]!==undefined?v[k]:1},conA=AudioNode.prototype.connect;AudioNode.prototype.connect=function(d,...r){if(ac&&d===ac.destination)d=saidaA('e');return conA.call(this,d,...r)};

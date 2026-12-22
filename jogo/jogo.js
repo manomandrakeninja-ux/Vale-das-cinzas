@@ -35,7 +35,7 @@ if(!o.best&&o.max)o.best={...n.best,...o.max};for(const k in n)if(o[k]===undefin
 const nMob=(z,f)=>z===undefined&&masm?masm.nv+(masm.torre?masm.sala:masm.sala>>1):(z=z||S.zona,(f===undefined?S.fase[z]:f)+BIOMAS[z].off+(S.sombra?26:0));
 const aberto=z=>{const q=BIOMAS[z].req;if(q)return S.pd.portal>0&&S.best[q]>10;const i=ORD.indexOf(z);return i===0||S.pd.portal>0&&(i===1||S.best[ORD[i-1]]>10)&&(z!=='ilhas'||!!(S.montas.grifo||S.montas.dragao))};
 const xpNec=l=>Math.round(48*Math.pow(1.3,Math.min(l,25)-1)*Math.pow(1.25,Math.max(0,l-25))+l*22);
-const petBonus=k=>{const p=S.pets[k];return p?PETS[k].v*(1+.08*(p.nv-1))*(1+.25*p.est):0};
+var petBonus=k=>{const p=S.pets[k];return p?PETS[k].v*(1+.08*(p.nv-1))*(1+.25*p.est):0};
 const cartaNv=k=>{let n=0;for(const q of CARTA_NV)if((S.cartas[k]||0)>=q)n++;return n};
 const pontos=()=>S.lvl-1-Object.values(S.tal).reduce((a,b)=>a+b,0);
 var base=(slot,it)=>it.p*(1+.06*S.ref[slot]);
@@ -46,7 +46,7 @@ function calc(){
  let ar=0,hp=0;
  for(const s in S.eq){const i=S.eq[s];if(!i)continue;{const q=PESO_S[s],v=base(s,i);ar+=v*q[0];hp+=v*q[1]}for(const[a,v]of i.af)b[a]+=v}
  for(const k in S.cartas)b[BICHOS[k].a]+=cartaNv(k)*CARTA_V[BICHOS[k].a];
- for(const k in S.pets){const at=S.pet===k;b[PETS[k].a]+=petBonus(k)*(at?1:.15);if(at){const p=PERS[S.pets[k].per];b[p.a]+=p.v}}
+ for(const k in S.pets){const at=S.pet===k;b[PETS[k].a]+=petBonus(k)*(at?1:S.x&&S.x.pet2===k?.6:.15);if(at){const p=PERS[S.pets[k].per];b[p.a]+=p.v}}
  if(S.comida&&S.comida.fim>agora())b[PLANTAS[S.comida.k].b]+=PLANTAS[S.comida.k].bv;
  for(const k in S.reliq)b[RELIQ[k].a]+=RELIQ[k].v*(1+.5*(S.reliq[k]-1));
  if(S.monta)b[MONT[S.monta].a]+=MONT[S.monta].b;
@@ -196,6 +196,7 @@ const cura=p=>{H.hp=Math.min(H.st.hp,H.hp+H.st.hp*p)};
 function levaDano(d,m){if(H.morto>0)return;const b=H.st.b;if(R()*100<b.esq){fx('texto',H,'esquivou','#cfe8ff');return}d*=(1-b.def/100)*rnd(.9,1.1);if(H.esc>0){const a=Math.min(H.esc,d);H.esc-=a;d-=a}H.hp-=d;H.dor=.15;fx('levou',d);
  if(H.hp<=0){H.hp=0;H.morto=masm?2.2:3.5;if(masm){fx('aviso','Você caiu na masmorra','heroi');return}const z=S.zona;K=0;if(S.fase[z]>1){S.fase[z]--;if(faseChefe(S.fase[z])&&S.fase[z]>1)S.fase[z]--}S.auto=false;S.caiu=true;fx('caiu')}}
 const acordados=()=>mobs.filter(m=>!m.dorme);
+var vePor=(a,b)=>!(masm&&masm.lab)||LAB.ve(a,b),desvio=(a,b)=>LAB.passo(a,b),recuo=.66;
 var pesoAlvo=()=>0,atacaPP=()=>{};
 function maisPerto(){let b=null,d=1e9;for(const m of mobs){const q=Math.hypot(m.x-H.x,m.z-H.z)+(m.dorme?50:pesoAlvo(m,0))-(m.dourado?3:0);if(q<d){d=q;b=m}}return b}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -211,6 +212,7 @@ const emVolta=(c,r)=>mobs.filter(m=>dist(m,c)<r),avanca=(al,q)=>{const a=Math.at
 function supr(al,r,gs,st=1){const c={x:al.x,z:al.z};emVolta(c,r).forEach(m=>{m.st=Math.max(m.st||0,st)});for(const[t,d]of gs)depois(t,()=>emVolta(c,r).forEach(m=>fere(m,d,{cor:1})))}
 function usaSk(i){const c=CLS[S.cls],s=c.sk[i];if(!S||H.morto>0||S.lvl<s.lv||H.sk[i]>0)return false;const al=maisPerto(),perto=r=>mobs.filter(m=>dist(m,H)<r),mel=BASEC[S.cls]==='guerreiro';
  if(i!==2&&(!al||dist(al,H)>(mel?i===1?6:i===3?5:2.8:7.5)))return false;H.sk[i]=s.cd*(1-.04*runaNv('ritmo'));H.gesto=i===3?.9:.45;H.poder=i;comF(s.n,()=>{fx('skill',S.cls,i,al);SKF[S.cls][i](al,perto)});return true}
+var podeUsar=i=>i===2?H.hp<H.st.hp*.65||!!chefao:i===3?!!chefao||acordados().length>2:true;
 function descobre(){const z=S.zona,i=S.trecho;if(S.lug[z].includes(i))return;S.lug[z].push(i);const o=Math.round(mobO(nMob())*14);S.ouro+=o;S.po+=6;fx('descobre',NLUG[z][i],o,S.lug[z].length);if(S.lug[z].length===NL)S.ovos[z]+=2}
 // Toque no chão: o herói vai até lá, sem se perder longe da trilha
 const vMonta=()=>S.monta&&!masm?MONT[S.monta].v:1;
@@ -229,35 +231,35 @@ function tick(dt){
  cura((.008+st.b.regen/100)*dt*(acordados().length?1:4));
  if(!montada&&!Rede.seg()){espera-=dt;if(espera<=0)montaTrecho()}
  // acorda bandos por perto; quem está no mesmo bando acorda junto
- for(const m of mobs)if(m.dorme&&!m.rem&&(dist(m,H)<(m.chefe?6.5:5)+(st.alc>3?1.6:0)||m.hp<m.max)){for(const o of mobs)if(o.g===m.g&&o.dorme){o.dorme=0;o.cd=rnd(.3,1);if(o===m||o.chefe)acordou(o);fx('texto',o,'!','#ffd24a');if(o.dourado){fx('aviso',o.tesouro?'Goblin do tesouro! Toque nele sem parar':'Um bicho dourado! Toque nele antes que fuja','ouro');fx('som','dourado')}}}
- let al=null,bd=1e9;for(const m of mobs)if(!m.dorme){const d=dist(m,H);if(m.dourado&&d>8)continue;const q=d+pesoAlvo(m,d);if(q<bd){bd=q;al=m}}
+ for(const m of mobs)if(m.dorme&&!m.rem&&(dist(m,H)<(m.chefe?6.5:5)+(st.alc>3?1.6:0)&&vePor(m,H)||m.hp<m.max)){for(const o of mobs)if(o.g===m.g&&o.dorme){o.dorme=0;o.cd=rnd(.3,1);if(o===m||o.chefe)acordou(o);fx('texto',o,'!','#ffd24a');if(o.dourado){fx('aviso',o.tesouro?'Goblin do tesouro! Toque nele sem parar':'Um bicho dourado! Toque nele antes que fuja','ouro');fx('som','dourado')}}}
+ let al=null,bd=1e9;for(const m of mobs)if(!m.dorme){const d=dist(m,H);if(m.dourado&&d>8)continue;const q=d+pesoAlvo(m,d)+(vePor(m,H)?0:30);if(q<bd){bd=q;al=m}}
  H.anda=0;H.colhe=0;
  const anda=(x,z,v)=>{const dx=x-H.x,dz=z-H.z,d=Math.hypot(dx,dz);if(d<.01)return d;const p=Math.min(d,v*dt*(H.lento>0?.6:1));H.x+=dx/d*p;H.z+=dz/d*p;H.ang=Math.atan2(dx,dz);H.anda=1;return d};
  if(!al&&Rede.seg()){const q=Rede.lidPos();if(q){const d=Math.hypot(q.x-H.x,q.z-H.z);if(d>24){H.x=q.x;H.z=q.z}else if(d>2.6)anda(q.x,q.z,6.4)}}
  else if(!al&&montada){
   if(H.ir){const q=anda(H.ir.x,H.ir.z,5.6*vMonta());if(q<.3||(H.ir.t-=dt)<0){H.ir=null;let b=1e9;for(let i=trechoA()*PASSO;i<=(trechoA()+1)*PASSO;i++){const p=rota(i),d=Math.hypot(p[0]-H.x,p[1]-H.z);if(d<b){b=d;H.r=i}}}}
-  else if(!H.col)H.col=nos.find(n=>!n.feito&&dist(n,H)<4.6)||null;
+  else if(!H.col)H.col=nos.find(n=>!n.feito&&dist(n,H)<4.6&&vePor(n,H))||null;
   if(H.ir);else if(H.col){const n=H.col;if(dist(n,H)>1.35)anda(n.x,n.z,5);else{H.ang=Math.atan2(n.x-H.x,n.z-H.z);H.colhe=1;n.falta-=dt;if((H.bate=(H.bate||0)-dt)<=0){H.bate=.42;H.gesto=.3;fx('bate',n)}if(n.falta<=0)colheNo(n)}}
-  else{const fim=(trechoA()+1)*PASSO;if(H.r<fim){const p=rota(H.r+1);if(anda(p[0],p[1],5.4*vMonta())<.5)H.r++}
-   else{const m=maisPerto();if(m)anda(m.x,m.z,5);else{montada=false;espera=.2}}}}
- if(al){const d=dist(al,H),a=Math.atan2(al.x-H.x,al.z-H.z),alc=st.alc+(al.tam-1)*.7;H.ang=a;
-  if(d>alc){const v=Math.min(4.8*dt,d-alc*.9);H.x+=Math.sin(a)*v;H.z+=Math.cos(a)*v;H.anda=1}
+  else{const fim=(trechoA()+1)*PASSO;if(H.r<fim){const p=rota(H.r+1),o={x:p[0],z:p[1]};if(vePor(o,H)){if(anda(p[0],p[1],5.4*vMonta())<.5)H.r++}else{const q=desvio(H,o);anda(q.x,q.z,5.4)}}
+   else{const m=maisPerto();if(m){const p=vePor(m,H)?m:desvio(H,m);anda(p.x,p.z,5)}else{montada=false;espera=.2}}}}
+ if(al){const cv=vePor(al,H),pv=cv?al:desvio(H,al),d=dist(al,H)+(cv?0:40),a=Math.atan2(pv.x-H.x,pv.z-H.z),alc=st.alc+(al.tam-1)*.7;H.ang=a;
+  if(d>alc){const v=cv?Math.min(4.8*dt,d-alc*.9):4.8*dt;H.x+=Math.sin(a)*v;H.z+=Math.cos(a)*v;H.anda=1}
   else if(H.gesto<=0&&H.cd>.12){ // não fica plantado: guerreiro rodeia, arqueiro e mago recuam
    H.lt=(H.lt||0)-dt;if(H.lt<=0){H.lt=rnd(1.2,2.8);H.ld=R()<.5?-1:1}
    const longe=st.alc>3&&d<3,v=(longe?3.1:1.25)*dt,b=longe?a+Math.PI+H.ld*.5:a+H.ld*1.57;H.x+=Math.sin(b)*v;H.z+=Math.cos(b)*v;H.anda=longe?1:.45}
   H.cd-=dt*(H.buff.vel>0?1.8:1);
   if(d<=alc+.2&&H.cd<=0){H.cd=st.int;H.gesto=.3;fx('ataca',al);const bc=BASEC[S.cls],t=bc==='guerreiro'?.12:.06+d*.035;
    depois(t,()=>{if(bc==='mago'){const c={x:al.x,z:al.z};mobs.filter(m=>m!==al&&dist(m,c)<2).forEach(m=>fere(m,.4));}else if(bc==='guerreiro')mobs.filter(m=>m!==al&&dist(m,H)<1.9).forEach(m=>fere(m,.35));fere(al,1);comF('Runas e efeitos',()=>procs(al))});
-   if(S.pet&&R()<.5)comF('Pet',()=>depois(.25,()=>{fx('petAtaca',al);fere(al,.18+S.pets[S.pet].nv*.012)}))}
-  if(S.skAuto)for(const i of S.x.ordem)if(!S.x.off[i]&&H.sk[i]<=0&&S.lvl>=CLS[S.cls].sk[i].lv){if(i===2&&!(H.hp<st.hp*.65||chefao))continue;if(i===3&&!(chefao||acordados().length>2))continue;if(H.gesto<=0&&usaSk(i))break}}
+   if(S.pet&&R()<.5)comF('Pet',()=>depois(.25,()=>{fx('petAtaca',al);fere(al,(.18+S.pets[S.pet].nv*.012)*(typeof forcaPet==='function'?forcaPet(S.pet):1))}))}
+  if(S.skAuto)for(const i of S.x.ordem)if(!S.x.off[i]&&H.sk[i]<=0&&S.lvl>=CLS[S.cls].sk[i].lv){if(!podeUsar(i))continue;if(H.gesto<=0&&usaSk(i))break}}
  for(const m of mobs.slice()){
   m.t+=dt;m.nasce+=dt;if(m.dor>0)m.dor-=dt;if(m.rem){Rede.mobR(m,dt);continue}m.anda=0;if(m.st>0){m.st-=dt;continue}
   if(m.nasce<.3)continue;
   if(m.dorme){m.pw=(m.pw||0)-dt;if(m.pw<=0){m.pw=rnd(1.5,4.5);m.px=m.hx+rnd(-1.3,1.3);m.pz=m.hz+rnd(-1.3,1.3)}const dx=m.px-m.x,dz=m.pz-m.z,q=Math.hypot(dx,dz);if(!m.chefe&&q>.12){m.x+=dx/q*.8*dt;m.z+=dz/q*.8*dt;m.ang=Math.atan2(dx,dz);m.anda=1}continue}
-  const d=dist(m,H),a=Math.atan2(H.x-m.x,H.z-m.z);
+  const cv=vePor(m,H),pv=cv?H:desvio(m,H),d=dist(m,H)+(cv?0:40),a=Math.atan2(pv.x-m.x,pv.z-m.z);
   if(m.dourado){m.vida-=dt;m.ang=a+Math.PI+Math.sin(m.t*2)*.8;m.x+=Math.sin(m.ang)*m.v*dt*.75;m.z+=Math.cos(m.ang)*m.v*dt*.75;const l=Math.hypot(m.x-m.hx,m.z-m.hz);if(l>7){m.x=m.hx+(m.x-m.hx)*7/l;m.z=m.hz+(m.z-m.hz)*7/l}m.anda=1;if(m.vida<=0){fx('some',m);mobs.splice(mobs.indexOf(m),1);fx('aviso','O bicho dourado fugiu','ouro')}continue}
   m.ang=a;
-  if(m.chefe&&!m.carga&&m.g1<2&&m.hp<m.max*(m.g1?.33:.66)){m.g1++;m.carga=2.6;fx('carga',m);faseNova(m)}
+  if(m.chefe&&!m.carga&&m.g1<(m.sosia||m.mundial||m.vilao?2:3)&&m.hp<m.max*[.66,.33,.12][m.g1]){m.g1++;m.carga=2.6;fx('carga',m);faseNova(m)}
   if(m.carga>0){m.carga-=dt;if(m.carga<=0){m.carga=0;fx('estouro',m);if(d<6.5)levaDano(m.d*3.2,m)}continue}
   const al2=1.15+m.tam*.45+(m.pp?m.pp==='longe'?4.4:3.4:0);
   if(d>al2){const vm=m.v*(m.lento>0?.45:1)*dt;m.x+=Math.sin(a)*vm;m.z+=Math.cos(a)*vm;m.anda=1;for(const o of mobs)if(o!==m){const q=dist(o,m);if(q<1&&q>.01){m.x+=(m.x-o.x)/q*dt*1.6;m.z+=(m.z-o.z)/q*dt*1.6}}}
