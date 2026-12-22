@@ -33,11 +33,11 @@ if(!o.best&&o.max)o.best={...n.best,...o.max};for(const k in n)if(o[k]===undefin
 
 // ---------- atributos ----------
 const nMob=(z,f)=>z===undefined&&masm?masm.nv+(masm.torre?masm.sala:masm.sala>>1):(z=z||S.zona,(f===undefined?S.fase[z]:f)+BIOMAS[z].off+(S.sombra?26:0));
-const aberto=z=>{const q=BIOMAS[z].req;if(q)return S.pd.portal>0&&S.best[q]>10;const i=ORD.indexOf(z);return i===0||S.pd.portal>0&&(i===1||S.best[ORD[i-1]]>10)&&(z!=='ilhas'||!!(S.montas.grifo||S.montas.dragao))};
+var aberto=z=>{const q=BIOMAS[z].req;if(q)return S.pd.portal>0&&S.best[q]>10;const i=ORD.indexOf(z);return i===0||S.pd.portal>0&&(i===1||S.best[ORD[i-1]]>10)&&(z!=='ilhas'||!!(S.montas.grifo||S.montas.dragao))};
 const xpNec=l=>Math.round(48*Math.pow(1.3,Math.min(l,25)-1)*Math.pow(1.25,Math.max(0,l-25))+l*22);
 var petBonus=k=>{const p=S.pets[k];return p?PETS[k].v*(1+.08*(p.nv-1))*(1+.25*p.est):0};
 const cartaNv=k=>{let n=0;for(const q of CARTA_NV)if((S.cartas[k]||0)>=q)n++;return n};
-const pontos=()=>S.lvl-1-Object.values(S.tal).reduce((a,b)=>a+b,0);
+var pontos=()=>S.lvl-1-Object.values(S.tal).reduce((a,b)=>a+b,0);
 var base=(slot,it)=>it.p*(1+.06*S.ref[slot]);
 function calc(){
  const b={};for(const k in ATR)b[k]=0;b.crit=5;b.critd=60;
@@ -215,7 +215,7 @@ function usaSk(i){const c=CLS[S.cls],s=c.sk[i];if(!S||H.morto>0||S.lvl<s.lv||H.s
 var podeUsar=i=>i===2?H.hp<H.st.hp*.65||!!chefao:i===3?!!chefao||acordados().length>2:true;
 function descobre(){const z=S.zona,i=S.trecho;if(S.lug[z].includes(i))return;S.lug[z].push(i);const o=Math.round(mobO(nMob())*14);S.ouro+=o;S.po+=6;fx('descobre',NLUG[z][i],o,S.lug[z].length);if(S.lug[z].length===NL)S.ovos[z]+=2}
 // Toque no chão: o herói vai até lá, sem se perder longe da trilha
-const vMonta=()=>S.monta&&!masm?MONT[S.monta].v:1;
+var vMonta=()=>S.monta&&!masm?MONT[S.monta].v:1;
 function vaiAte(x,z){if(H.morto>0||Rede.seg()||(masm&&masm.inv?Math.hypot(x,z)>10:masm&&!masm.port?Math.abs(x-Math.sin(-z/2.3*.33)*2)>3.4:distRota(x,z)>6.5)||Math.hypot(x-H.x,z-H.z)>26)return false;H.ir={x,z,t:7};H.col=null;return true}
 function toca(m){return comF('Seus toques',()=>toca0(m))}
 function toca0(m){if(!m||m.hp<=0||H.morto>0)return;S.c.toques++;if(m.carga>0){m.carga=0;m.st=3;fx('texto',m,'Interrompido!','#ffe27a');fere(m,5,{cor:1});return}fere(m,m.dourado?1.2:.35,{cor:2})}
