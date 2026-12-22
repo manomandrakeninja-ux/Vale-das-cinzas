@@ -1,0 +1,75 @@
+VALE DAS CINZAS - SERVIDOR
+
+PRIMEIRA VEZ
+1. Instale o Node.js, versao LTS: https://nodejs.org
+2. Extraia esta pasta inteira. Nao abra de dentro do zip.
+3. Abra "1-ABRIR-SERVIDOR.bat". Se o Windows perguntar sobre a rede, permita redes privadas.
+4. A janela mostra o endereco do jogo e o CODIGO para criar conta.
+
+JOGAR EM CASA
+- Neste PC: http://localhost:8080
+- No celular, no mesmo Wi-Fi: o endereco "No mesmo Wi-Fi" que aparece na janela.
+
+AMIGOS DE FORA, COM LINK FIXO NO GITHUB
+Uma vez so:
+1. Instale o cloudflared: winget install --id Cloudflare.cloudflared
+2. Instale o Git: winget install --id Git.Git
+3. No site do GitHub, abra o repositorio Vale-das-cinzas:
+   Settings > Pages > Branch: main > Save.
+4. Abra "3-LIGAR-AO-GITHUB.bat" e aperte Enter.
+   O Git abre o navegador para voce entrar na sua conta do GitHub.
+Sempre que for jogar:
+1. Abra "1-ABRIR-SERVIDOR.bat".
+2. Abra "2-ABRIR-PARA-AMIGOS.bat". Ele atualiza o endereco no GitHub sozinho.
+   Os amigos entram sempre em https://manomandrakeninja-ux.github.io/Vale-das-cinzas/
+Deixe as duas janelas abertas. Com o PC desligado, a pagina abre, mas ninguem entra.
+Repositorio publico: qualquer pessoa pode ver e baixar o jogo e os modelos 3D.
+A pasta "dados", com contas e saves, nunca vai para o GitHub.
+
+ATUALIZAR O JOGO
+Feche o servidor e abra "6-ATUALIZAR-O-JOGO.bat". Ele baixa a versao nova do GitHub
+e nao mexe nas contas nem nos saves. Depois abra o servidor e a janela dos amigos de novo.
+
+PAINEL DO DONO
+Com o servidor aberto, abra "5-PAINEL-DO-DONO.bat" (ou http://localhost:8080/painel).
+A senha do dono aparece na janela do servidor. Ela tambem fica em dados/config.json.
+No painel da para: criar senha nova para quem esqueceu, desconectar, bloquear, silenciar,
+dar premio, avisar todo mundo, ver progresso estranho e restaurar uma copia de seguranca.
+Os problemas que os amigos relatam pelo jogo (Ajustes > Relatar um problema) aparecem ali.
+O painel so abre neste PC ou no mesmo Wi-Fi, nunca pelo link dos amigos.
+
+ABRIR SOZINHO COM O WINDOWS
+Abra "4-LIGAR-COM-O-WINDOWS.bat" uma vez. Abra de novo para desfazer.
+
+INSTALAR COMO APLICATIVO
+No link do GitHub, pelo Chrome do celular: menu > Adicionar a tela inicial > Instalar.
+Depois da primeira vez, o botao "Jogar solo, sem internet" abre a versao solo.
+O progresso solo e o online sao separados.
+
+AVISOS NO CELULAR
+Funcionam so no link do GitHub (precisa de https). No jogo: Ajustes > Avisos no celular.
+No iPhone, primeiro adicione o jogo a tela de inicio e abra por la.
+Chegam com o jogo fechado, mas o servidor precisa estar aberto no PC.
+A chave dos avisos fica em dados/config.json. Se perder essa pasta, cada um liga de novo.
+
+BATALHAS AO VIVO
+Arena: Amigos > Arena. Territorios: Amigos > Cla. De ate 5 contra 5.
+Se alguem cair no meio de um grupo, a vaga fica guardada por 2 minutos e meio.
+
+ATUALIZAR DE UMA VERSAO ANTERIOR
+Copie a pasta "dados" (e a pasta "pagina", se existir) da versao antiga para esta.
+NAO apague a pasta "dados": as contas e os saves ficam nela.
+
+LEVAR O PROGRESSO DA VERSAO SOLO
+Na versao solo: Ajustes > Copiar progresso para o online.
+Na versao online: Criar conta > cole no campo de progresso.
+
+ONDE FICA TUDO
+- dados/contas: uma conta por arquivo, com a senha embaralhada.
+- dados/copias: uma copia de seguranca por dia, das ultimas 7.
+- dados/config.json: porta, codigo, limite de jogadores e horario do chefe mundial.
+
+SEGURANCA
+Mande o codigo so para quem voce quer que jogue. Sem ele ninguem cria conta.
+Nao use no jogo uma senha que voce usa em outro lugar.
+Feche a janela dos amigos quando ninguem estiver jogando.
