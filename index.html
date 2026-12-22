@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vale das Cinzas</title>
+<meta name="claude:search" content="RPG idle (AFK) em 3D low poly para jogar no celular, em português. O herói viaja e luta sozinho por floresta, deserto e picos de gelo enquanto o jogador reconstrói uma vila queimada, equipa itens, cria pets e cuida de uma pequena fazenda. Tem dia e noite, clima, chefes, masmorras, torre, montarias, talentos, bestiário e ganhos enquanto o jogo está fechado. Lembra AFK Journey, Melvor Idle e Legend of Mushroom.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<body>
+<div id="jogo">
+ <canvas id="c3" aria-label="Mundo do jogo em 3D"></canvas><canvas id="ov"></canvas>
+ <div id="rot"></div>
+ <header id="hud" hidden></header>
+ <button id="hist" data-a="hist" hidden></button>
+ <div id="avisos" aria-live="polite"></div>
+ <div id="chefe" hidden></div>
+ <button id="golpe" data-a="golpe" hidden>Interromper!</button>
+ <div id="luta" hidden></div>
+ <nav id="nav" hidden></nav>
+ <section id="folha" hidden><div id="fcab"></div><div id="fcorpo"></div></section>
+ <div id="evc" hidden></div><div id="dial" hidden></div><button id="ferb" data-a="fera" aria-label="Virar fera" hidden><svg viewBox="0 0 24 24"><path fill="#ffd0a0" d="M4 3l4 4h8l4-4 1 9-4 8-5 2-5-2-4-8zM8 12l3 1-2 2zM16 12l-3 1 2 2z" fill-rule="evenodd"/></svg></button>
+ <button id="vilab" class="bt s" data-a="ruas3" hidden>Enfeitar ruas</button><div id="m3h"></div><div id="tmpb" hidden></div><button id="cavb" data-a="cavalga" aria-label="Cavalgar" hidden><svg viewBox="0 0 24 24"><path fill="#ffe0b0" d="M4 21c0-6 2-9 5-11l1-6 4 3c4 1 6 4 6 7l-2 2-4-2-2 3 3 4z"/></svg></button>
+ <div id="barq" hidden><i></i></div><div id="tut" hidden></div><button id="agb" data-a="agora" aria-label="O que fazer agora" hidden></button>
+ <button id="fzb" data-a="fazenda" aria-label="Fazenda" hidden></button><div id="faz" hidden></div><button id="rbt" data-a="online" aria-label="Amigos" hidden></button><div id="falas" data-a="chat"></div>
+ <section id="chat" hidden><header><h2>Conversa</h2><button data-a="fechachat" aria-label="Fechar">✕</button></header><div id="chl"></div><form id="chf"><input id="chi" maxlength="160" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button class="bt g">Enviar</button></form></section>
+ <div id="desc" data-a="acorda" hidden></div><div id="clarao"></div><div id="cine" aria-hidden="true"></div>
+ <div id="vinheta"></div>
+ <button id="fotob" data-a="tirafoto">Salvar foto</button>
+ <button id="sairfoto" data-a="saifoto" hidden>Sair</button>
+ <div id="modal"><div class="abre"><h1>Vale das Cinzas</h1><p id="carga">Acendendo a fogueira…</p></div></div>
+</div>
+<script>window.ONLINE=1;window.PAGINA=1</script>
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="SkeletonUtils.js"></script>
+<script src="dados.js"></script>
+<script src="biomas2.js"></script>
+<script src="mapa.js"></script>
+<script src="modelos.js"></script>
+<script src="jogo.js"></script>
+<script src="mais.js"></script>
+<script src="fazenda.js"></script>
+<script src="modelos2.js"></script>
+<script src="visual.js"></script>
+<script src="pacotes.js"></script>
+<script src="glb.js"></script>
+<script src="fazenda3d.js"></script>
+<script src="vila3d.js"></script>
+<script src="cine.js"></script>
+<script src="mundo2.js"></script>
+<script src="mundo.js"></script>
+<script src="aventura.js"></script>
+<script src="mini.js"></script>
+<script src="telas.js"></script>
+<script src="melhoras.js"></script>
+<script src="telasfz.js"></script>
+<script src="telasx.js"></script>
+<script src="rede.js"></script>
+<script src="telas2.js"></script>
+<script src="social.js"></script>
+<script src="telasav.js"></script>
+<script src="telasmini.js"></script>
+<script src="telassoc.js"></script>
+<script src="combate.js"></script>
+<script src="combate3d.js"></script>
+<script src="itens3.js"></script>
+<script src="heroi3d.js"></script>
+<script src="telas3.js"></script>
+<script src="fazenda4.js"></script>
+<script src="vida3.js"></script>
+<script src="falas.js"></script>
+<script src="mini3.js"></script>
+<script src="mundo4.js"></script>
+<script src="online2.js"></script>
+<script src="liga.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+// Mapa: cada bioma tem 36 lugares numa trilha própria, sempre fechada, que passa perto da vila menor.
+const PASSO=12,NL=36,CEL=36,MAPA={};
+{const alea=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x6D2B79F5|0)>>>0)/4294967296;
+ // árvore sorteada em 3x3 vira um circuito que visita as 36 casas de uma grade 6x6
+ const circuito=r=>{const viz=Array.from({length:36},()=>new Set()),id=(x,y)=>y*6+x,liga=(a,b)=>{viz[a].add(b);viz[b].add(a)},solta=(a,b)=>{viz[a].delete(b);viz[b].delete(a)};
+  for(let y=0;y<3;y++)for(let x=0;x<3;x++){const X=x*2,Y=y*2;liga(id(X,Y),id(X+1,Y));liga(id(X+1,Y),id(X+1,Y+1));liga(id(X+1,Y+1),id(X,Y+1));liga(id(X,Y+1),id(X,Y))}
+  const vis=new Set([4]),bor=[];const abre=c=>{const x=c%3,y=c/3|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<3&&b<3)bor.push([c,b*3+a,dx,dy])}};abre(4);
+  while(vis.size<9){const[c,d,dx,dy]=bor.splice(r()*bor.length|0,1)[0];if(vis.has(d))continue;vis.add(d);abre(d);let a=c,b=d;if(dx<0||dy<0)[a,b]=[d,c];const X=a%3*2,Y=(a/3|0)*2;
+   if(dx){solta(id(X+1,Y),id(X+1,Y+1));solta(id(X+2,Y),id(X+2,Y+1));liga(id(X+1,Y),id(X+2,Y));liga(id(X+1,Y+1),id(X+2,Y+1))}else{solta(id(X,Y+1),id(X+1,Y+1));solta(id(X,Y+2),id(X+1,Y+2));liga(id(X,Y+1),id(X,Y+2));liga(id(X+1,Y+1),id(X+1,Y+2))}}
+  const l=[3];let ant=-1,c=3;while(l.length<36){const n=[...viz[c]].find(k=>k!==ant&&(l.length>1||k!==2));ant=c;c=n;l.push(c)}return l};
+ ORD.forEach((b,i)=>{const r=alea(7919*(i+3)),L=circuito(r).map((c,k)=>k?[(c%6-3)*CEL+(r()-.5)*15,4+(c/6|0)*CEL+(r()-.5)*(c<6?6:15)]:[0,4]),n=NL,q=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t),R=[];
+  for(let i=0;i<n;i++)for(let j=0;j<PASSO;j++){const p=[-1,0,1,2].map(k=>L[(i+k+n)%n]);R.push([0,1].map(e=>q(p[0][e],p[1][e],p[2][e],p[3][e],j/PASSO)))}MAPA[b]={lug:L,rota:R}})}
+let mapaDe=null; // durante a montagem de um bioma, vale o mapa dele
+const mapaZ=()=>MAPA[mapaDe||(typeof masm!=='undefined'&&masm&&masm.port?masm.z:typeof S!=='undefined'&&S?S.zona:'floresta')];
+const rota=i=>{if(!mapaDe&&masm&&masm.inv)return[Math.cos(i*.26-1)*5.4,.6+Math.sin(i*.26-1)*5.4];if(!mapaDe&&masm&&!masm.port)return[Math.sin(i*.33)*2,-i*2.3];const r=mapaZ().rota;return r[(i%r.length+r.length)%r.length]};
+const distRota=(x,z)=>{const M=mapaZ();let d=1e9;for(const p of M.rota){const a=p[0]-x,b=p[1]-z,q=a*a+b*b;if(q<d)d=q}d=Math.sqrt(d);for(const p of M.lug){const a=p[0]-x,b=p[1]-z;if(a*a+b*b<(d+4)*(d+4))d=Math.max(0,Math.sqrt(a*a+b*b)-4)}return d};
+// Nomes: 10 lugares com marco próprio e 26 compostos
+{const N={floresta:['Clareira|Trilha|Bosque|Ponte|Fonte|Ruína|Cabana|Colina|Gruta|Horta|Torre|Poço|Ninho','dos corvos|do musgo|da raposa|das vespas|do lenhador|da coruja|do eco|dos espinhos|da neblina|do javali|de pedra|da bruxa|do vaga-lume'],
+ deserto:['Duna|Tenda|Ravina|Templo|Poço|Muralha|Tumba|Planalto|Mercado|Fenda|Torre|Vala|Mirante','do chacal|da miragem|do escriba|das areias|do vento|da rainha|dos ossos|do falcão|do sal|dos ladrões|do sol|da serpente|do silêncio'],
+ gelo:['Geleira|Cabana|Fenda|Mirante|Gruta|Ponte|Torre|Ravina|Campo|Doca|Muralha|Forte|Bosque','do uivo|da aurora|dos lobos|do náufrago|da nevasca|do caçador|do eco|da coruja|dos gigantes|do vidro|da rena|do sussurro|sem sol'],
+ pantano:['Charco|Cabana|Ponte|Ilhota|Raiz|Gruta|Doca|Ruína|Cova|Trapiche|Ninho|Cemitério|Altar','das rãs|da bruxa|do enforcado|das sanguessugas|do limo|da neblina|dos vaga-lumes|do barqueiro|da aranha|do lamento|dos afogados|do veneno|do silêncio'],
+ vulcao:['Cratera|Fornalha|Ponte|Fenda|Mina|Torre|Garganta|Muralha|Gruta|Altar|Forja|Encosta|Portão','da cinza|do dragão|dos anões|do enxofre|do trovão|da obsidiana|do carrasco|das fagulhas|do martelo|dos ossos|do fogo|da fumaça|do demônio'],
+ ilhas:['Ponte|Jardim|Torre|Templo|Ninho|Escadaria|Mirante|Fonte|Altar|Praça|Porto|Coreto|Biblioteca','do vento|dos grifos|da lua|do trovão|das nuvens|da harpa|do cometa|da aurora|dos anjos|do sino|do arco-íris|do silêncio|da estrela']};
+ Object.assign(N,{ruinas:['Pátio|Torre|Muralha|Salão|Cela|Portão|Ponte|Capela|Escada|Poço|Biblioteca|Masmorra|Terraço','dos corvos|do rei|sem teto|do carrasco|das correntes|dos ecos|da rainha|do traidor|do sino|da poeira|do escudo|dos ratos|do silêncio'],selva:['Clareira|Trilha|Ponte|Cachoeira|Ninho|Altar|Gruta|Raiz|Lagoa|Copa|Ruína|Barranco|Cabana','da onça|do tucano|de jade|dos cipós|das borboletas|do tambor|da jiboia|do caçador|dos micos|da orquídea|do trovão|das formigas|do sol verde'],cemiterio:['Cripta|Alameda|Capela|Túmulo|Portão|Poço|Mausoléu|Ossário|Colina|Muro|Ponte|Jardim|Cova','das velas|do coveiro|dos corvos|sem nome|da viúva|da neblina|dos sinos|do uivo|da lua|das rosas|do último|dos gêmeos|do eco'],mar:['Recife|Gruta|Fenda|Navio|Jardim|Poço|Ponte|Templo|Duna|Ninho|Torre|Âncora|Baú','de coral|do polvo|das pérolas|do capitão|da sereia|das algas|do farol|da baleia|dos afogados|azul|das bolhas|do tridente|do silêncio']});
+ for(const b in N){const[a,e]=N[b].map(s=>s.split('|'));for(let i=0;i<NL-10;i++)NLUG[b].push(a[i%13]+' '+e[(i*5+(i/13|0)*4)%13])}}
