@@ -150,3 +150,6 @@ arvore.gelo=[[P(g.c(.18,.28,1.3,6),'#6a4c3a',0,.65,0),P(g.k(1.25,1.6,7),'#4a8a86
 PRED.curtume=n=>({ps:casaB(2.5,1.5,1.9,'#f4fbff','#d8ebf5',[P(g.b(.1,1.5,.1),mad2,1.8,.75,.5),P(g.b(.1,1.5,.1),mad2,1.8,.75,1.9),P(g.b(.1,.1,1.6),mad2,1.8,1.45,1.2),P(g.b(.06,.95,.9),'#c98a55',1.8,.9,1.2),P(g.b(.08,.5,.5),nv,1.83,.95,1.2)]),js:[jan(.55,1.25,.98)]});
 PRED.geleira=n=>({ps:[P(g.s(1.7,1),'#d8eef8',0,.5,-.4,0,.3,0,1.1,.95,.8),P(g.k(.6,2.6,5),'#8fd8f2',-.8,1.6,-.5,0,0,.15),P(g.k(.45,2,5),'#b8ecfb',.9,1.4,-.4,0,0,-.2),P(g.b(1,1.2,.3),'#2a4a6a',0,.7,.85),P(g.b(.7,.7,.7),'#9fdcf2',-.6,.35,1.7,0,.3),P(g.b(.6,.6,.6),'#c4effc',.3,.3,1.8,0,.8),P(g.b(.5,.5,.5),'#9fdcf2',-.2,.9,1.7,0,.5)],js:[]});
 const _ovo=ovo;function ovoN(t){const c={gelo:['#5aa6d8','#dff6ff'],pantano:['#5a7a3a','#c8d88a'],vulcao:['#8a2f2a','#ffb48a'],ilhas:['#6f8fe8','#f4ecff'],ruinas:['#8a8478','#e8d8b0'],selva:['#2fa05a','#e0f08a'],cemiterio:['#4a4458','#c9b0ff'],mar:['#2f8ab8','#c8f4ff']}[t];return c?tinge(_ovo('floresta'),...c):_ovo(t)}
+
+// pet: tamanho pelo nível e bote na luta
+const petBote={t:0,d:1,x:0,z:0,ox:0,oz:0};var tamPet=k=>{const p=S.pets[k];return p?.78+Math.min(.42,p.nv*.0066)+p.est*.035:.9},petCorpo=k=>!/coruja|libelula|fenix|fenixf|nuvinha|grifinho|besouro|fantasminha|dragao/.test(k||'');

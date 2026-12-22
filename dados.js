@@ -194,7 +194,7 @@ const MISS=[
  {k:'recic',o:n=>`Recicle ${n} equipamentos`,q:()=>8},{k:'refino',o:n=>`Refine ${n} vezes no ferreiro`,q:()=>4,pr:'ferreiro'},
  {k:'toques',o:n=>`Acerte ${n} toques nos bichos`,q:()=>40},{k:'dourados',o:n=>`Pegue ${n} bicho dourado`,q:()=>1},
  {k:'comida',o:n=>`Alimente os pets ${n} vezes`,q:()=>5,pr:'viveiro'}];
-const CARTA_NV=[1,3,7,15,30], CARTA_V={ouro:3,esq:.5,dano:1.5,vida:2,regen:.1,crit:.6,def:.8,chefe:2,vel:.8,xp:2};
+const CARTA_NV=[1,3,7,15,30], CARTA_V={critd:3,sorte:3,rec:3,off:4,ouro:3,esq:.5,dano:1.5,vida:2,regen:.1,crit:.6,def:.8,chefe:2,vel:.8,xp:2};
 
 // Os 10 primeiros lugares de cada bioma, com marco próprio; o traçado e os demais nomes ficam em mapa.js.
 const NLUG={floresta:['Acampamento velho','Pedras em círculo','Lago dos sapos','Toco gigante','Roda de cogumelos','Arco esquecido','Carroça quebrada','Tronco oco','Campo das flores','Estátua do guardião'],

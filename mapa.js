@@ -9,11 +9,11 @@ const PASSO=12,NL=36,CEL=36,MAPA={};
    if(dx){solta(id(X+1,Y),id(X+1,Y+1));solta(id(X+2,Y),id(X+2,Y+1));liga(id(X+1,Y),id(X+2,Y));liga(id(X+1,Y+1),id(X+2,Y+1))}else{solta(id(X,Y+1),id(X+1,Y+1));solta(id(X,Y+2),id(X+1,Y+2));liga(id(X,Y+1),id(X,Y+2));liga(id(X+1,Y+1),id(X+1,Y+2))}}
   const l=[3];let ant=-1,c=3;while(l.length<36){const n=[...viz[c]].find(k=>k!==ant&&(l.length>1||k!==2));ant=c;c=n;l.push(c)}return l};
  ORD.forEach((b,i)=>{const r=alea(7919*(i+3)),L=circuito(r).map((c,k)=>k?[(c%6-3)*CEL+(r()-.5)*15,4+(c/6|0)*CEL+(r()-.5)*(c<6?6:15)]:[0,4]),n=NL,q=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t),R=[];
-  for(let i=0;i<n;i++)for(let j=0;j<PASSO;j++){const p=[-1,0,1,2].map(k=>L[(i+k+n)%n]);R.push([0,1].map(e=>q(p[0][e],p[1][e],p[2][e],p[3][e],j/PASSO)))}MAPA[b]={lug:L,rota:R}})}
+  for(let i=0;i<n;i++){const w=(i*7+3)%5<2?-1:1,am=1.5+(i*13%7)*.22;for(let j=0;j<PASSO;j++){const p=[-1,0,1,2].map(k=>L[(i+k+n)%n]),t=j/PASSO,u=[0,1].map(e=>q(p[0][e],p[1][e],p[2][e],p[3][e],t)),dx=p[2][0]-p[1][0],dz=p[2][1]-p[1][1],l=Math.hypot(dx,dz)||1,s=Math.sin(t*6.2832)*am*w*(i?1:0);R.push([u[0]-dz/l*s,u[1]+dx/l*s])}}MAPA[b]={lug:L,rota:R}})}
 let mapaDe=null; // durante a montagem de um bioma, vale o mapa dele
 const mapaZ=()=>MAPA[mapaDe||(typeof masm!=='undefined'&&masm&&masm.port?masm.z:typeof S!=='undefined'&&S?S.zona:'floresta')];
-const rota=i=>{if(!mapaDe&&masm&&masm.inv)return[Math.cos(i*.26-1)*5.4,.6+Math.sin(i*.26-1)*5.4];if(!mapaDe&&masm&&!masm.port)return[Math.sin(i*.33)*2,-i*2.3];const r=mapaZ().rota;return r[(i%r.length+r.length)%r.length]};
-const distRota=(x,z)=>{const M=mapaZ();let d=1e9;for(const p of M.rota){const a=p[0]-x,b=p[1]-z,q=a*a+b*b;if(q<d)d=q}d=Math.sqrt(d);for(const p of M.lug){const a=p[0]-x,b=p[1]-z;if(a*a+b*b<(d+4)*(d+4))d=Math.max(0,Math.sqrt(a*a+b*b)-4)}return d};
+const rota=i=>{if(!mapaDe&&masm&&masm.lab)return LAB.rota(i);if(!mapaDe&&masm&&masm.inv)return[Math.cos(i*.26-1)*5.4,.6+Math.sin(i*.26-1)*5.4];if(!mapaDe&&masm&&!masm.port)return[Math.sin(i*.33)*2,-i*2.3];const r=mapaZ().rota;return r[(i%r.length+r.length)%r.length]};
+const distRota=(x,z)=>{if(masm&&masm.lab)return LAB.dentro(x,z)?0:99;const M=mapaZ();let d=1e9;for(const p of M.rota){const a=p[0]-x,b=p[1]-z,q=a*a+b*b;if(q<d)d=q}d=Math.sqrt(d);for(const p of M.lug){const a=p[0]-x,b=p[1]-z;if(a*a+b*b<(d+4)*(d+4))d=Math.max(0,Math.sqrt(a*a+b*b)-4)}return d};
 // Nomes: 10 lugares com marco próprio e 26 compostos
 {const N={floresta:['Clareira|Trilha|Bosque|Ponte|Fonte|Ruína|Cabana|Colina|Gruta|Horta|Torre|Poço|Ninho','dos corvos|do musgo|da raposa|das vespas|do lenhador|da coruja|do eco|dos espinhos|da neblina|do javali|de pedra|da bruxa|do vaga-lume'],
  deserto:['Duna|Tenda|Ravina|Templo|Poço|Muralha|Tumba|Planalto|Mercado|Fenda|Torre|Vala|Mirante','do chacal|da miragem|do escriba|das areias|do vento|da rainha|dos ossos|do falcão|do sal|dos ladrões|do sol|da serpente|do silêncio'],
