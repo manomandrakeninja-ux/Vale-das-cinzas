@@ -1,7 +1,7 @@
 // Telas, HUD, som e salvamento.
 const $=i=>document.getElementById(i);
 const num=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('pt-BR');for(const[v,s]of[[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'k']])if(n>=v)return(n/v).toLocaleString('pt-BR',{maximumFractionDigits:n/v<100?1:0})+s};
-const tempo=s=>{s=Math.max(0,Math.ceil(s));if(s<60)return s+' s';const m=Math.floor(s/60);if(m<60)return m+' min'+(m<10&&s%60?' '+s%60+' s':'');const h=Math.floor(m/60);return h+' h'+(m%60?' '+m%60+' min':'')};
+const tempo=s=>{s=Math.max(0,Math.ceil(s));if(s<60)return s+' s';const m=Math.floor(s/60);if(m<60)return m+' min'+(m<10&&s%60?' '+s%60+' s':'');const h=Math.floor(m/60);if(h>47)return Math.floor(h/24)+' dias';return h+' h'+(m%60?' '+m%60+' min':'')};
 const dec=n=>(+n).toLocaleString('pt-BR',{maximumFractionDigits:1});
 const IC={
  trava:['currentColor','<path d="M6 10V8a6 6 0 0112 0v2h1v11H5V10zm3 0h6V8a3 3 0 00-6 0z"/>'],estrela2:['#ffd24a','<path d="M12 2l3 7 7 .600-5.300 4.700 1.600 7.200L12 17.600 5.700 21.500l1.600-7.200L2 9.600 9 9z"/>'],

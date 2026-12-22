@@ -136,4 +136,4 @@ let saindo=false;const encerra=()=>{if(saindo)return;saindo=true;descarrega();SO
 srv.on('error',e=>{console.log(e.code==='EADDRINUSE'?`\n  A porta ${PORTA} já está em uso. O servidor já está aberto em outra janela?\n`:e.message);process.exit(1)});
 srv.listen(PORTA,()=>{const ips=Object.values(os.networkInterfaces()).flat().filter(i=>i&&i.family==='IPv4'&&!i.internal).map(i=>i.address);
  console.log(`\n  VALE DAS CINZAS · servidor aberto\n\n  Neste PC:          http://localhost:${PORTA}\n${ips.map(i=>`  No mesmo Wi-Fi:    http://${i}:${PORTA}`).join('\n')}\n\n  Código para criar conta: ${cfg.codigo}\n  Painel do dono:    http://localhost:${PORTA}/painel   (senha: ${cfg.dono})\n  ${contas.size} conta(s). Deixe esta janela aberta. Para fechar: Ctrl + C.\n`)});
-module.exports={abreCm};if(process.env.VALE_TESTE)process.on('message',m=>{if(m==='chefe')abreCm();if(m==='semana')SOC.vira()});
+module.exports={abreCm};if(process.env.VALE_TESTE)process.on('message',m=>{if(m==='chefe')abreCm();if(m==='semana')SOC.vira();if(m==='temporada')SOC.viraT()});

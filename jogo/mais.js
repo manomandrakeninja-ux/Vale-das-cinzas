@@ -3,7 +3,7 @@
 const NOVOS=()=>({best:porZ(1),faseS:porZ(1),maxS:porZ(1),sombra:false,brasas:0,renasc:0,run:{},runE:[null,null,null],px:{},iscas:8,iscaT:agora(),pxMax:{},an:{ovo:0,la:0,leite:0},bic:{galinha:0,ovelha:0,vaca:0},bicT:agora(),
  prato:null,pocao:null,mov:{},ami:[0,0,0,0,0,0],amiD:{},lend:{},invU:0,portU:0,merU:{s:0,c:[]},trab:{},merc:null,car:[],rv:porZ(0),rvR:{},cac:null,insig:0,dia:null,evt:0,evtC:{},fz:novoFz(),x:novoX()});
 const hash=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-const hoje=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+var hoje=()=>{const d=new Date(agora());return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 const ami=i=>Math.floor((S.ami[i]||0)/3); // 3 presentes = 1 coração, até 5
 
 // ---------- itens especiais ----------
