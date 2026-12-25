@@ -64,8 +64,23 @@ LEVAR O PROGRESSO DA VERSAO SOLO
 Na versao solo: Ajustes > Copiar progresso para o online.
 Na versao online: Criar conta > cole no campo de progresso.
 
+SERVIDOR DE TESTE
+Abra 7-SERVIDOR-DE-TESTE.bat. Ele copia as contas para outra pasta (dados-teste) e abre em
+http://localhost:8091. Nada do que acontecer la muda o jogo de verdade.
+
+ESQUECEU A SENHA
+Cada conta tem um codigo de recuperacao, que aparece em Ajustes. Se a pessoa perdeu o codigo,
+gere outro no painel do dono (5-PAINEL-DO-DONO.bat).
+
+DISCORD
+No painel do dono, cole o webhook de um canal do Discord. Avisos e conversa do jogo vao para la.
+
+RANKING NA INTERNET
+https://manomandrakeninja-ux.github.io/Vale-das-cinzas/ranking.html (mostra dados quando o servidor esta aberto).
+
 ONDE FICA TUDO
-- dados/contas: uma conta por arquivo, com a senha embaralhada.
+- dados/vale.db: banco de dados das contas (Node 22.13 ou mais novo).
+- dados/contas: segunda copia, uma conta por arquivo, com a senha embaralhada.
 - dados/copias: uma copia de seguranca por dia, das ultimas 7.
 - dados/config.json: porta, codigo, limite de jogadores e horario do chefe mundial.
 

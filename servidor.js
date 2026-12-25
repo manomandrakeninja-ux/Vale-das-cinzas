@@ -7,7 +7,8 @@ const grava=(f,o)=>{const t=f+'.tmp';fs.writeFileSync(t,JSON.stringify(o));fs.re
 const le=(f,p)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return p}};
 const CFGF=path.join(DADOS,'config.json');
 const cfg={porta:8080,codigo:crypto.randomBytes(3).toString('hex').toUpperCase(),maxJogadores:30,chefeCadaMin:60,chefeDuraMin:15,...le(CFGF,{})};const gravaCfg=()=>fs.writeFileSync(CFGF,JSON.stringify(cfg,null,1));gravaCfg();
-const PORTA=+process.env.PORTA||cfg.porta;
+if(!cfg.v7){cfg.v7=1;if(cfg.maxJogadores===30)cfg.maxJogadores=100;gravaCfg()}
+const PORTA=+process.env.PORTA||cfg.porta,BANCO=require('./banco.js')(DADOS);
 const log=(...a)=>console.log(new Date().toLocaleTimeString('pt-BR'),...a);
 
 // ---------- arquivos do jogo ----------
@@ -17,6 +18,7 @@ function pagina(){return fs.readFileSync(path.join(JOGO,'index.html'),'utf8').re
 const srv=http.createServer((q,r)=>{
  const cab={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
  if(q.url==='/painel')return SOC.painel(q,r);
+ if(q.url.split('?')[0]==='/ranking.json'){r.writeHead(200,{...cab,'Content-Type':TIPO.json,'Access-Control-Allow-Origin':'*','Cache-Control':'max-age=15'});return r.end(JSON.stringify(SOC.S7.publico()))}
  if(q.method!=='GET'&&q.method!=='HEAD'){r.writeHead(405,cab);return r.end()}
  let u;try{u=decodeURIComponent(q.url.split('?')[0])}catch(e){r.writeHead(400,cab);return r.end()}
  if(u==='/'||u==='/index.html'){r.writeHead(200,{...cab,'Content-Type':TIPO.html,'Cache-Control':'no-cache'});return r.end(pagina())}
@@ -42,19 +44,22 @@ srv.on('upgrade',(q,so)=>{const k=q.headers['sec-websocket-key'];
   // a página pode vir de outro endereço (GitHub Pages); a conta só abre com senha ou chave, nunca por cookie
  if(!k||q.url!=='/ws'||canos.size>=cfg.maxJogadores*2){so.end('HTTP/1.1 400 Bad Request\r\n\r\n');return}
  so.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: '+crypto.createHash('sha1').update(k+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64')+'\r\n\r\n');
- const c=new Cano(so);c.ip=q.headers['cf-connecting-ip']||so.remoteAddress||'?';canos.add(c);c.msg=m=>{try{recebe(c,m)}catch(e){log('erro',e.message)}};c.fim=()=>{canos.delete(c);sai(c)};setTimeout(()=>{if(!c.j)c.fecha()},12e4).unref()});
+ const c=new Cano(so);c.ip=q.headers['cf-connecting-ip']||so.remoteAddress||'?';canos.add(c);c.bal=160;c.balT=Date.now();c.msg=m=>{const a=Date.now();c.bal=Math.min(160,c.bal+(a-c.balT)*.045);c.balT=a;if(--c.bal<0){c.ex=(c.ex||0)+1;if(c.ex===1)log('mensagens demais de',c.j?c.j.nome:c.ip);if(c.ex>400)c.fecha();return}try{recebe(c,m)}catch(e){log('erro',e.message)}};c.fim=()=>{canos.delete(c);sai(c)};setTimeout(()=>{if(!c.j)c.fecha()},12e4).unref()});
 
 // ---------- contas ----------
 const canos=new Set(),on=new Map(),contas=new Map();
 for(const f of fs.readdirSync(CONTAS))if(f.endsWith('.json')){const c=le(path.join(CONTAS,f),null);if(c&&c.id)contas.set(c.id,c);else log('Conta ilegível, deixada de lado:',f)}
+for(const l of BANCO.le())try{const f=path.join(CONTAS,l.id+'.json'),m=fs.existsSync(f)?fs.statSync(f).mtimeMs:0;if(!contas.has(l.id)||l.h>m+1000){const c=JSON.parse(l.j);if(c&&c.id===l.id)contas.set(c.id,c)}}catch(e){log('Linha do banco ignorada:',l.id)}
 const sujas=new Set(),guarda=c=>sujas.add(c.id);
-function descarrega(){for(const id of sujas)try{grava(path.join(CONTAS,id+'.json'),contas.get(id));sujas.delete(id)}catch(e){log('Não consegui salvar',id,e.message)}}
+const sujasF=new Set();let bancoN=0;
+function descarrega(tudo){if(BANCO.ok&&sujas.size)try{const l=[...sujas].filter(id=>contas.has(id)).map(id=>[id,JSON.stringify(contas.get(id))]);BANCO.poe(l);for(const id of sujas)sujasF.add(id);sujas.clear()}catch(e){log('O banco falhou, usando arquivos:',e.message);BANCO.ok=false}
+ if(!BANCO.ok)for(const id of sujas)sujasF.add(id);if(BANCO.ok&&!tudo&&!process.env.VALE_TESTE&&++bancoN%12)return;for(const id of sujasF)try{if(contas.has(id))grava(path.join(CONTAS,id+'.json'),contas.get(id));sujasF.delete(id);sujas.delete(id)}catch(e){log('Não consegui salvar',id,e.message)}}
 setInterval(descarrega,5000).unref();
 const idDe=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),hashS=(s,sal)=>crypto.scryptSync(s,sal,32).toString('hex'),igual=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y)},sha=t=>crypto.createHash('sha256').update(t).digest('hex');
 const tent=new Map();const freio=ip=>{const a=Date.now(),l=(tent.get(ip)||[]).filter(t=>a-t<6e4);tent.set(ip,l);return l.length>=10};
 const falha=(c,m)=>{const l=tent.get(c.ip)||[];l.push(Date.now());tent.set(c.ip,l);c.manda({t:'erro',m})};
 const texto=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g,' ').trim().slice(0,n):'',nu=(v,a,b)=>typeof v==='number'&&isFinite(v)?Math.min(b,Math.max(a,v)):a;
-function entra(c,m){if(c.j)return;if(freio(c.ip))return c.manda({t:'erro',m:'Muitas tentativas. Espere um minuto.'});
+function entra(c,m){if(c.j)return;if(freio(c.ip))return c.manda({t:'erro',m:'Muitas tentativas. Espere um minuto.'});if(m.recu){const k=SOC.S7.recupera(m.nome,m.cod,m.nova_);if(!k)return falha(c,'Nome ou código de recuperação errado. A senha nova precisa de 4 letras ou mais.');return c.manda({t:'recuOk',c:k})}
  let ct;if(m.token){ct=contas.get(String(m.id));if(!ct||!(ct.tokens||[]).some(t=>igual(t,sha(String(m.token)))))return falha(c,'Entre de novo com nome e senha.')}
  else{const nome=texto(m.nome,14),senha=typeof m.senha==='string'?m.senha.slice(0,100):'',id=idDe(nome);if(!/^[a-z0-9]{3,14}$/.test(id))return c.manda({t:'erro',m:'O nome precisa ter de 3 a 14 letras ou números.'});
   if(m.nova){if(texto(m.codigo,20).toUpperCase()!==String(cfg.codigo).toUpperCase())return falha(c,'Código do servidor errado. Peça para quem abriu o jogo.');if(senha.length<4)return c.manda({t:'erro',m:'A senha precisa ter pelo menos 4 letras.'});if(contas.has(id))return falha(c,'Esse nome já existe.');
@@ -68,16 +73,19 @@ function entra(c,m){if(c.j)return;if(freio(c.ip))return c.manda({t:'erro',m:'Mui
  c.manda({t:'ok',id:ct.id,nome:ct.nome,token,save:ct.save,forca:ct.forca?1:0,hora:Date.now(),chat:chat.slice(-40),cm:estCm()});entregaP(j);entregaF(j);c.manda(estFe(j.id));SOC.entrou(j);gente()}
 function sai(c){const j=c.j;if(!j||on.get(j.id)!==j)return;on.delete(j.id);SOC.saiu(j);log(j.nome,'saiu ·',on.size,'online');todos({t:'sai',id:j.id});gente()}
 const todos=o=>{const s=JSON.stringify(o);for(const j of on.values())j.c.manda(s)};
-let gT=0;function gente(){if(gT)return;gT=setTimeout(()=>{gT=0;todos({t:'gente',l:[...on.values()].filter(j=>j.eu).map(j=>j.eu)})},250)}
+// quem entra recebe a lista toda; os outros, só o que mudou
+let gT=0;function gente(){if(gT)return;gT=setTimeout(()=>{gT=0;const l=[...on.values()].filter(j=>j.eu),mu=[];for(const j of l){const s=JSON.stringify(j.eu);if(s!==j.euS){j.euS=s;mu.push(s)}}const cheia='{"t":"gente","l":['+l.map(j=>j.euS).join(',')+']}',so=mu.length?'{"t":"gmu","l":['+mu.join(',')+']}':'';for(const j of on.values())if(!j.cheia){j.cheia=1;j.c.manda(cheia)}else if(so)j.c.manda(so)},on.size>40?900:250)}
 
 // ---------- mensagens ----------
 const chat=le(path.join(DADOS,'chat.json'),[]).slice(-60);let chS=false;setInterval(()=>{if(chS){chS=false;try{grava(path.join(DADOS,'chat.json'),chat.slice(-60))}catch(e){}}},15e3).unref();
-const fala=(n,m,s)=>{const o={t:'chat',id:s?'':idDe(n),n,m,h:Date.now(),s:s?1:0};chat.push(o);if(chat.length>80)chat.shift();chS=true;todos(o)};
-const CLSS=['guerreiro','arqueiro','mago','templario','assassino','necro'],ZON=['floresta','deserto','gelo','pantano','vulcao','ilhas','ruinas','selva','cemiterio','mar'],chave=v=>/^[A-Za-z0-9_]{1,24}$/.test(v)?v:null;
+// Discord: avisos e conversa do canal Todos vão para o canal do dono, se ele ligar no painel
+const dcF=[];let dcT=0;const discord=(n,m,s)=>{if(!cfg.discord||dcF.length>25)return;dcF.push(s?`**${m}**`:`**${n}:** ${m}`);if(!dcT)dcT=setInterval(()=>{const l=dcF.splice(0,8);if(!l.length){clearInterval(dcT);dcT=0;return}try{const u=new URL(cfg.discord),b=JSON.stringify({content:l.join('\n').slice(0,1900),username:'Vale das Cinzas',allowed_mentions:{parse:[]}}),q=require('https').request({host:u.host,path:u.pathname,method:'POST',headers:{'Content-Type':'application/json','Content-Length':Buffer.byteLength(b)},timeout:8000},r=>r.resume());q.on('error',()=>{});q.on('timeout',()=>q.destroy());q.end(b)}catch(e){}},2500)};
+const fala=(n,m,s)=>{discord(n,m,s);const o={t:'chat',id:s?'':idDe(n),n,m,h:Date.now(),s:s?1:0};chat.push(o);if(chat.length>80)chat.shift();chS=true;todos(o)};
+const CLSS=['guerreiro','arqueiro','mago','templario','assassino','necro'],ZON=['floresta','deserto','gelo','pantano','vulcao','ilhas','ruinas','selva','cemiterio','mar','outono','cogumelos','salina','aurora','canion','mangue','engrenagem','cinzas','cristalina','vazio'],chave=v=>/^[A-Za-z0-9_]{1,24}$/.test(v)?v:null;
 function perfil(j,m){const eq={};for(const s of['arma','elmo','peito','botas','amuleto','mao2','luvas','anel','cinto','anel2']){const i=m.eq&&m.eq[s];if(i)eq[s]={s,r:nu(i.r,0,6)|0,vi:nu(i.vi,0,20)|0,wi:nu(i.wi,0,51)|0,nv:nu(i.nv,0,9999)|0,n:texto(i.n,40)}}
  return{id:j.id,nome:j.nome,cls:CLSS.includes(m.cls)?m.cls:'guerreiro',lvl:nu(m.lvl,1,99999)|0,poder:nu(m.poder,0,1e300),torre:nu(m.torre,0,1e6)|0,brasas:nu(m.brasas,0,1e9)|0,lug:nu(m.lug,0,9999)|0,cm:j.ct.cm||0,fn:nu(m.fn,0,999)|0,fp:nu(m.fp,0,1e12),fs:nu(m.fs,0,1e6)|0,zona:ZON.includes(m.zona)?m.zona:'floresta',monta:chave(m.monta),titulo:texto(m.titulo,24),eq,...SOC.extra(j,m)}}
-function recebe(c,m){if(m.t==='entra')return entra(c,m);const j=c.j;if(!j)return;const a=Date.now();
- if(m.t==='p'){j.p=[j.id,nu(m.x,-900,900),nu(m.z,-900,900),nu(m.a,-20,20),m.an?1:0,m.g?1:0,m.mt?1:0,nu(m.hp,0,1),Array.isArray(m.m)?m.m.slice(0,6).filter(Array.isArray).map(q=>[nu(q[0],0,1e9)|0,chave(q[1])||'geleia',nu(q[2],-400,400),nu(q[3],-500,500),nu(q[4],-20,20),nu(q[5],.3,3),nu(q[6],0,1)]):[],nu(m.k,0,1e6)|0];j.sala=texto(m.s,30);j.novo=1}
+function recebe(c,m){if(m.t==='entra')return entra(c,m);const j=c.j;if(!j)return;const a=Date.now();if(m.t==='ping7')return c.manda({t:'ping7',h:nu(m.h,0,1e16)});
+ if(m.t==='p'){if(j.p&&j.sala===texto(m.s,30)){const v=Math.hypot(nu(m.x,-900,900)-j.p[1],nu(m.z,-900,900)-j.p[2])/Math.max(.2,(a-(j.pT||0))/1000);if(v>48&&a-(j.pT||0)<1500){j.vz=(j.vz||0)+1;if(j.vz===40&&!j.ct.susp){j.ct.susp={m:'anda rápido demais no mapa',h:a};guarda(j.ct)}}}j.pT=a;j.p=[j.id,nu(m.x,-900,900),nu(m.z,-900,900),nu(m.a,-20,20),m.an?1:0,m.g?1:0,m.mt?1:0,nu(m.hp,0,1),Array.isArray(m.m)?m.m.slice(0,6).filter(Array.isArray).map(q=>[nu(q[0],0,1e9)|0,chave(q[1])||'geleia',nu(q[2],-400,400),nu(q[3],-500,500),nu(q[4],-20,20),nu(q[5],.3,3),nu(q[6],0,1)]):[],nu(m.k,0,1e6)|0];j.sala=texto(m.s,30);j.novo=1}
  else if(m.t==='eu'){const p=perfil(j,m);SOC.perfil(j,p);const{st,...ge}=p;j.eu=ge;const{eq,...r}=ge;j.ct.rk=r;guarda(j.ct);gente()}
  else if(m.t==='save'){const s=m.s;if(!s||typeof s!=='object'||!s.cls||typeof s.ts!=='number')return;if(j.ct.save&&j.ct.save.ts>s.ts+6e4&&!m.f)return;if(j.trava)return;if(SOC.confere(j.ct,s,a))return c.manda({t:'aviso',m:'O servidor recusou um progresso inválido.'});s.ts=Math.min(s.ts,a);j.ct.save=s;j.ct.forca=0;guarda(j.ct)}
  else if(m.t==='chat'){const t=texto(m.m,160);if(!t)return;if(j.ct.mudo>a)return c.manda({t:'aviso',m:'Você está sem falar por um tempo.'});j.falas=(j.falas||[]).filter(x=>a-x<1e4);if(j.falas.length>=5)return c.manda({t:'aviso',m:'Calma! Espere um pouquinho para falar.'});j.falas.push(a);fala(j.nome,t)}
@@ -115,7 +123,7 @@ function fazendaMsg(c,j,m,a){const ct=contas.get(String(m.id||''));
  if(m.t==='feD'){novaFesta();if(festa.ok===dia()+1)return;const v=nu(m.v,0,5e4);festa.t+=v;festa.don[j.id]=(festa.don[j.id]||0)+v;if(festa.t>=festa.m){festa.ok=dia()+1;for(const id of Object.keys(festa.don))evF(id,{t:'festa'});fala('Vale','Festa da colheita! A meta do dia foi batida.',1)}grava(feF,festa);for(const o of on.values())o.c.manda(estFe(o.id))}}
 
 const trocaSenha=(ct,s)=>{ct.sal=crypto.randomBytes(16).toString('hex');ct.senha=hashS(s,ct.sal);guarda(ct)},copiaJa=n=>{try{fs.mkdirSync(path.join(DADOS,'copias'),{recursive:true});grava(path.join(DADOS,'copias',n+'.json'),[...contas.values()])}catch(e){log('Cópia falhou:',e.message)}};
-const SOC=require('./social.js')({contas,on,guarda,texto,nu,chave,DADOS,CONTAS,le,grava,log,cfg,gravaCfg,fala,todos,gente,semana,dia,limite,idDe,hashS,igual,sha,trocaSenha,copiaJa,teste:!!process.env.VALE_TESTE});
+const SOC=require('./social.js')({contas,on,guarda,texto,nu,chave,DADOS,CONTAS,le,grava,log,cfg,gravaCfg,fala,todos,gente,semana,dia,limite,idDe,hashS,igual,sha,trocaSenha,copiaJa,JOGO,teste:!!process.env.VALE_TESTE});
 // ---------- chefe mundial ----------
 const HPJ=2600,CHEFES=[['ent','floresta','Ent ancestral'],['escorpiao','deserto','Escorpião-Rei'],['rei','gelo','Rei do Inverno'],['hidra','pantano','Hidra do Brejo'],['dragona','vulcao','Mãe das Brasas'],['tita','ilhas','Guardião das Estrelas']];
 let cm=null,prox=0;const passoCm=()=>Math.max(2,cfg.chefeCadaMin)*6e4;const marca=()=>{prox=(Math.floor(Date.now()/passoCm())+1)*passoCm()};marca();
@@ -132,7 +140,7 @@ setInterval(()=>{const a=Date.now();if(cm){if(a>cm.fim)fimCm(false);else if(cm.p
 setInterval(()=>{for(const c of canos){if(!c.vivo){c.fecha();continue}c.vivo=false;c.quadro(9,Buffer.alloc(0))}const a=Date.now();for(const[k,l]of tent)if(!l.some(t=>a-t<6e4))tent.delete(k)},25e3).unref();
 // cópia de segurança: uma por dia, guarda as últimas 7
 function copia(){try{const d=path.join(DADOS,'copias'),h=new Date().toISOString().slice(0,10);fs.mkdirSync(d,{recursive:true});if(contas.size&&!fs.existsSync(path.join(d,h+'.json')))grava(path.join(d,h+'.json'),[...contas.values()]);const l=fs.readdirSync(d).filter(f=>/^\d{4}-\d\d-\d\d\.json$/.test(f)).sort();while(l.length>7)fs.unlinkSync(path.join(d,l.shift()))}catch(e){log('Cópia de segurança falhou:',e.message)}}copia();setInterval(copia,36e5).unref();
-let saindo=false;const encerra=()=>{if(saindo)return;saindo=true;descarrega();SOC.descarrega();log('Tudo salvo. Até mais!');process.exit(0)};for(const s of['SIGINT','SIGTERM','SIGHUP'])process.on(s,encerra);process.on('uncaughtException',e=>log('erro',e.stack));
+let saindo=false;const encerra=()=>{if(saindo)return;saindo=true;descarrega(1);SOC.descarrega(1);BANCO.fecha();log('Tudo salvo. Até mais!');process.exit(0)};for(const s of['SIGINT','SIGTERM','SIGHUP'])process.on(s,encerra);process.on('uncaughtException',e=>log('erro',e.stack));
 srv.on('error',e=>{console.log(e.code==='EADDRINUSE'?`\n  A porta ${PORTA} já está em uso. O servidor já está aberto em outra janela?\n`:e.message);process.exit(1)});
 srv.listen(PORTA,()=>{const ips=Object.values(os.networkInterfaces()).flat().filter(i=>i&&i.family==='IPv4'&&!i.internal).map(i=>i.address);
  console.log(`\n  VALE DAS CINZAS · servidor aberto\n\n  Neste PC:          http://localhost:${PORTA}\n${ips.map(i=>`  No mesmo Wi-Fi:    http://${i}:${PORTA}`).join('\n')}\n\n  Código para criar conta: ${cfg.codigo}\n  Painel do dono:    http://localhost:${PORTA}/painel   (senha: ${cfg.dono})\n  ${contas.size} conta(s). Deixe esta janela aberta. Para fechar: Ctrl + C.\n`)});
