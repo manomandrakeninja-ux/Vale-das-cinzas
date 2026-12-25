@@ -8,7 +8,7 @@ const ehNoite=()=>{const t=horaDia();return t>.62&&t<.97};
 const OFF_MAX=12*3600;
 
 let S;
-const H={r:0,col:null,x:0,z:0,ang:0,hp:1,cd:0,sk:[0,0,0,0],morto:0,buff:{dano:0,vel:0},esc:0,anda:0,st:null};
+const H={r:0,col:null,x:0,z:0,ang:0,hp:1,cd:0,sk:Array(10).fill(0),morto:0,buff:{dano:0,vel:0},esc:0,anda:0,st:null};
 let masm=null; // masmorra em andamento: {z, nv, tier, sala}
 const salasM=()=>masm.salas||(masm.port?3:SALAS);
 const faseA=()=>masm?(masm.port?masm.so?10:7:masm.inv?(masm.sala===SALAS-1?5:7):masm.torre?((masm.torre+masm.sala)%5===0?10:7):masm.sala===SALAS-1?10:7):S.fase[S.zona],trechoA=()=>masm?(masm.t0||0)+masm.sala:S.trecho;
@@ -45,7 +45,7 @@ function calc(){
  for(const g in TAL)for(const[k,,a,v]of TAL[g].t)b[a]+=(S.tal[k]||0)*v;
  let ar=0,hp=0;
  for(const s in S.eq){const i=S.eq[s];if(!i)continue;{const q=PESO_S[s],v=base(s,i);ar+=v*q[0];hp+=v*q[1]}for(const[a,v]of i.af)b[a]+=v}
- for(const k in S.cartas)b[BICHOS[k].a]+=cartaNv(k)*CARTA_V[BICHOS[k].a];
+ for(const k in S.cartas)b[BICHOS[k].a]+=cartaNv(k)*CARTA_V[BICHOS[k].a]*(BICHOS[k].m?.35:1);
  for(const k in S.pets){const at=S.pet===k;b[PETS[k].a]+=petBonus(k)*(at?1:S.x&&S.x.pet2===k?.6:.15);if(at){const p=PERS[S.pets[k].per];b[p.a]+=p.v}}
  if(S.comida&&S.comida.fim>agora())b[PLANTAS[S.comida.k].b]+=PLANTAS[S.comida.k].bv;
  for(const k in S.reliq)b[RELIQ[k].a]+=RELIQ[k].v*(1+.5*(S.reliq[k]-1));
@@ -129,7 +129,7 @@ function recebeMiss(i){const m=S.miss[i];if(!m||missP(m)<m.n)return;S.miss.splic
 
 // ---------- pedidos, expedições e conquistas ----------
 const nvRep=()=>{let n=0;while(n<REPN.length-1&&S.rep>=REPN[n+1])n++;return n};
-function novosPed(){while(S.ped.length<3){const op=ORD.filter(aberto).slice(-3).flatMap(z=>BIOMAS[z].rec.map((k,j)=>[k,Math.round((14+S.lvl*2.2)*rnd(.8,1.3)*(1-.12*ORD.indexOf(z))*(j?.7:1))]));
+function novosPed(){while(S.ped.length<3){const op=ORD.filter(aberto).slice(-3).flatMap(z=>BIOMAS[z].rec.map((k,j)=>[k,Math.round((14+S.lvl*2.2)*rnd(.8,1.3)*Math.max(.35,1-.1*TIER(z))*(j?.7:1))]));
   if(S.pd.fazenda)op.push(['pl:trigo',Math.round(rnd(6,14))],['pl:cenoura',Math.round(rnd(5,11))]);if(S.pd.fazenda>2)op.push(['pl:abobora',Math.round(rnd(4,9))]);
   const li=op.filter(o=>!S.ped.some(p=>p.k===o[0]));if(!li.length)return;const[k,q]=pick(li),r={ouro:Math.round(90*Math.pow(1.135,S.lvl)*rnd(.9,1.2))};if(R()<.25)r.chave=1;else if(R()<.4)r.po=12+S.lvl;S.ped.push({k,q,r,g:R()*GENTE.length|0,f:R()*FALA.length|0})}}
 const pedTem=p=>qt(p.k);
@@ -192,7 +192,7 @@ function morre(m){if(m.hp===-1)return;ultM=m;if(S.cls==='necro'&&!m.mundial)cura
  S.trecho=(S.trecho+1)%NL;descobre();montada=false;espera=.25;mobs.slice().forEach(x=>{fx('some',x)});mobs=[];
   if(nova&&f===10)fx('aviso',BICHOS[BIOMAS[z].chefe].n+' caiu!'+(z==='floresta'&&!S.pd.portal?' O Portal pode ser reconstruído.':''),'portal');fx('fase');salva()}}
 function ganhaXp(x){S.xp+=x;let u=0;while(S.xp>=xpNec(S.lvl)){S.xp-=xpNec(S.lvl);S.lvl++;u=1}if(u){calc();H.hp=H.st.hp;if(S.caiu){S.caiu=false;S.auto=true}fx('nivel');fx('som','nivel')}}
-const cura=p=>{H.hp=Math.min(H.st.hp,H.hp+H.st.hp*p)};
+var cura=p=>{H.hp=Math.min(H.st.hp,H.hp+H.st.hp*p)};
 function levaDano(d,m){if(H.morto>0)return;const b=H.st.b;if(R()*100<b.esq){fx('texto',H,'esquivou','#cfe8ff');return}d*=(1-b.def/100)*rnd(.9,1.1);if(H.esc>0){const a=Math.min(H.esc,d);H.esc-=a;d-=a}H.hp-=d;H.dor=.15;fx('levou',d);
  if(H.hp<=0){H.hp=0;H.morto=masm?2.2:3.5;if(masm){fx('aviso','Você caiu na masmorra','heroi');return}const z=S.zona;K=0;if(S.fase[z]>1){S.fase[z]--;if(faseChefe(S.fase[z])&&S.fase[z]>1)S.fase[z]--}S.auto=false;S.caiu=true;fx('caiu')}}
 const acordados=()=>mobs.filter(m=>!m.dorme);
@@ -210,13 +210,13 @@ const SKF={
 const emVolta=(c,r)=>mobs.filter(m=>dist(m,c)<r),avanca=(al,q)=>{const a=Math.atan2(al.x-H.x,al.z-H.z),d=Math.max(0,dist(al,H)-q);H.x+=Math.sin(a)*d;H.z+=Math.cos(a)*d};
 // golpe supremo: vários impactos em área, no tempo da cena
 function supr(al,r,gs,st=1){const c={x:al.x,z:al.z};emVolta(c,r).forEach(m=>{m.st=Math.max(m.st||0,st)});for(const[t,d]of gs)depois(t,()=>emVolta(c,r).forEach(m=>fere(m,d,{cor:1})))}
-function usaSk(i){const c=CLS[S.cls],s=c.sk[i];if(!S||H.morto>0||S.lvl<s.lv||H.sk[i]>0)return false;const al=maisPerto(),perto=r=>mobs.filter(m=>dist(m,H)<r),mel=BASEC[S.cls]==='guerreiro';
- if(i!==2&&(!al||dist(al,H)>(mel?i===1?6:i===3?5:2.8:7.5)))return false;H.sk[i]=s.cd*(1-.04*runaNv('ritmo'));H.gesto=i===3?.9:.45;H.poder=i;comF(s.n,()=>{fx('skill',S.cls,i,al);SKF[S.cls][i](al,perto)});return true}
+function usaSk(i){const c=CLS[S.cls],s=c.sk[i];if(!S||H.morto>0||S.lvl<s.lv||H.sk[i]>0)return false;const mi=mira7,al=mi||maisPerto(),perto=r=>mobs.filter(m=>dist(m,H)<r),ac7=alcSk(i);
+ if(ac7&&!mi&&(!al||al.dorme&&i>3||dist(al,H)>ac7+(al.tam-1)*.7))return false;H.sk[i]=s.cd*(1-.04*runaNv('ritmo'));H.gesto=i===3?.9:.45;H.poder=i;comF(s.n,()=>{fx('skill',S.cls,i,al);SKF[S.cls][i](al,perto,mi)});return true}
 var podeUsar=i=>i===2?H.hp<H.st.hp*.65||!!chefao:i===3?!!chefao||acordados().length>2:true;
 function descobre(){const z=S.zona,i=S.trecho;if(S.lug[z].includes(i))return;S.lug[z].push(i);const o=Math.round(mobO(nMob())*14);S.ouro+=o;S.po+=6;fx('descobre',NLUG[z][i],o,S.lug[z].length);if(S.lug[z].length===NL)S.ovos[z]+=2}
 // Toque no chão: o herói vai até lá, sem se perder longe da trilha
 var vMonta=()=>S.monta&&!masm?MONT[S.monta].v:1;
-function vaiAte(x,z){if(H.morto>0||Rede.seg()||(masm&&masm.inv?Math.hypot(x,z)>10:masm&&!masm.port?Math.abs(x-Math.sin(-z/2.3*.33)*2)>3.4:distRota(x,z)>6.5)||Math.hypot(x-H.x,z-H.z)>26)return false;H.ir={x,z,t:7};H.col=null;return true}
+function vaiAte(x,z){if(masm&&(masm.cap7||masm.rd7)){H.ir={x,z,t:9};return true}if(H.morto>0||Rede.seg()||(masm&&masm.inv?Math.hypot(x,z)>10:masm&&!masm.port?Math.abs(x-Math.sin(-z/2.3*.33)*2)>3.4:distRota(x,z)>6.5)||Math.hypot(x-H.x,z-H.z)>26)return false;H.ir={x,z,t:7};H.col=null;return true}
 function toca(m){return comF('Seus toques',()=>toca0(m))}
 function toca0(m){if(!m||m.hp<=0||H.morto>0)return;S.c.toques++;if(m.carga>0){m.carga=0;m.st=3;fx('texto',m,'Interrompido!','#ffe27a');fere(m,5,{cor:1});return}fere(m,m.dourado?1.2:.35,{cor:2})}
 
@@ -224,8 +224,8 @@ function tick(dt){
  if(!S||!S.cls)return;relogio+=dt;extraTick(dt);
  for(let i=fila.length;i--;){const q=fila[i];if(q&&(q.t-=dt)<=0){fila.splice(i,1);q.f()}}
  const st=H.st;
- if(H.morto>0){H.morto-=dt;if(H.morto<=0){if(masm&&(masm.mundial||masm.grupo)){H.morto=0;H.hp=st.hp;fx('levanta');return}if(masm){saiMasm(false);return}H.morto=0;H.hp=st.hp;inicioTrecho();espera=.3;fx('levanta')}return}
- for(let i=0;i<4;i++)if(H.sk[i]>0)H.sk[i]-=dt;
+ if(H.morto>0){H.morto-=dt;if(H.morto<=0){if(masm&&(masm.mundial||masm.grupo||masm.rd7)){H.morto=0;H.hp=st.hp;fx('levanta');return}if(masm){saiMasm(false);return}H.morto=0;H.hp=st.hp;inicioTrecho();espera=.3;fx('levanta')}return}
+ for(let i=0;i<H.sk.length;i++)if(H.sk[i]>0)H.sk[i]-=dt;
  for(const k in H.buff)if(H.buff[k]>0)H.buff[k]-=dt;
  if(H.gesto>0)H.gesto-=dt;if(H.dor>0)H.dor-=dt;
  cura((.008+st.b.regen/100)*dt*(acordados().length?1:4));
@@ -235,15 +235,15 @@ function tick(dt){
  let al=null,bd=1e9;for(const m of mobs)if(!m.dorme){const d=dist(m,H);if(m.dourado&&d>8)continue;const q=d+pesoAlvo(m,d)+(vePor(m,H)?0:30);if(q<bd){bd=q;al=m}}
  H.anda=0;H.colhe=0;
  const anda=(x,z,v)=>{const dx=x-H.x,dz=z-H.z,d=Math.hypot(dx,dz);if(d<.01)return d;const p=Math.min(d,v*dt*(H.lento>0?.6:1));H.x+=dx/d*p;H.z+=dz/d*p;H.ang=Math.atan2(dx,dz);H.anda=1;return d};
- if(!al&&Rede.seg()){const q=Rede.lidPos();if(q){const d=Math.hypot(q.x-H.x,q.z-H.z);if(d>24){H.x=q.x;H.z=q.z}else if(d>2.6)anda(q.x,q.z,6.4)}}
+ const man=mao7(dt,al);if(man);else if(!al&&Rede.seg()){const q=Rede.lidPos();if(q){const d=Math.hypot(q.x-H.x,q.z-H.z);if(d>24){H.x=q.x;H.z=q.z}else if(d>2.6)anda(q.x,q.z,6.4)}}
  else if(!al&&montada){
   if(H.ir){const q=anda(H.ir.x,H.ir.z,5.6*vMonta());if(q<.3||(H.ir.t-=dt)<0){H.ir=null;let b=1e9;for(let i=trechoA()*PASSO;i<=(trechoA()+1)*PASSO;i++){const p=rota(i),d=Math.hypot(p[0]-H.x,p[1]-H.z);if(d<b){b=d;H.r=i}}}}
   else if(!H.col)H.col=nos.find(n=>!n.feito&&dist(n,H)<4.6&&vePor(n,H))||null;
   if(H.ir);else if(H.col){const n=H.col;if(dist(n,H)>1.35)anda(n.x,n.z,5);else{H.ang=Math.atan2(n.x-H.x,n.z-H.z);H.colhe=1;n.falta-=dt;if((H.bate=(H.bate||0)-dt)<=0){H.bate=.42;H.gesto=.3;fx('bate',n)}if(n.falta<=0)colheNo(n)}}
   else{const fim=(trechoA()+1)*PASSO;if(H.r<fim){const p=rota(H.r+1),o={x:p[0],z:p[1]};if(vePor(o,H)){if(anda(p[0],p[1],5.4*vMonta())<.5)H.r++}else{const q=desvio(H,o);anda(q.x,q.z,5.4)}}
    else{const m=maisPerto();if(m){const p=vePor(m,H)?m:desvio(H,m);anda(p.x,p.z,5)}else{montada=false;espera=.2}}}}
- if(al){const cv=vePor(al,H),pv=cv?al:desvio(H,al),d=dist(al,H)+(cv?0:40),a=Math.atan2(pv.x-H.x,pv.z-H.z),alc=st.alc+(al.tam-1)*.7;H.ang=a;
-  if(d>alc){const v=cv?Math.min(4.8*dt,d-alc*.9):4.8*dt;H.x+=Math.sin(a)*v;H.z+=Math.cos(a)*v;H.anda=1}
+ if(al){const cv=vePor(al,H),pv=cv?al:desvio(H,al),d=dist(al,H)+(cv?0:40),a=Math.atan2(pv.x-H.x,pv.z-H.z),alc=st.alc+(al.tam-1)*.7;if(!man||d<=alc+.2&&H.gesto>0&&!(H.rola>0))H.ang=a;
+  if(man);else if(d>alc){const v=cv?Math.min(4.8*dt,d-alc*.9):4.8*dt;H.x+=Math.sin(a)*v;H.z+=Math.cos(a)*v;H.anda=1}
   else if(H.gesto<=0&&H.cd>.12){ // não fica plantado: guerreiro rodeia, arqueiro e mago recuam
    H.lt=(H.lt||0)-dt;if(H.lt<=0){H.lt=rnd(1.2,2.8);H.ld=R()<.5?-1:1}
    const longe=st.alc>3&&d<3,v=(longe?3.1:1.25)*dt,b=longe?a+Math.PI+H.ld*.5:a+H.ld*1.57;H.x+=Math.sin(b)*v;H.z+=Math.cos(b)*v;H.anda=longe?1:.45}
@@ -251,7 +251,7 @@ function tick(dt){
   if(d<=alc+.2&&H.cd<=0){H.cd=st.int;H.gesto=.3;fx('ataca',al);const bc=BASEC[S.cls],t=bc==='guerreiro'?.12:.06+d*.035;
    depois(t,()=>{if(bc==='mago'){const c={x:al.x,z:al.z};mobs.filter(m=>m!==al&&dist(m,c)<2).forEach(m=>fere(m,.4));}else if(bc==='guerreiro')mobs.filter(m=>m!==al&&dist(m,H)<1.9).forEach(m=>fere(m,.35));fere(al,1);comF('Runas e efeitos',()=>procs(al))});
    if(S.pet&&R()<.5)comF('Pet',()=>depois(.25,()=>{fx('petAtaca',al);fere(al,(.18+S.pets[S.pet].nv*.012)*(typeof forcaPet==='function'?forcaPet(S.pet):1))}))}
-  if(S.skAuto)for(const i of S.x.ordem)if(!S.x.off[i]&&H.sk[i]<=0&&S.lvl>=CLS[S.cls].sk[i].lv){if(!podeUsar(i))continue;if(H.gesto<=0&&usaSk(i))break}}
+  if(S.skAuto)for(const i of S.x.ordem)if(!S.x.off[i]&&usa7(i)&&H.sk[i]<=0&&S.lvl>=CLS[S.cls].sk[i].lv){if(!podeUsar(i))continue;if(H.gesto<=0&&usaSk(i))break}}
  for(const m of mobs.slice()){
   m.t+=dt;m.nasce+=dt;if(m.dor>0)m.dor-=dt;if(m.rem){Rede.mobR(m,dt);continue}m.anda=0;if(m.st>0){m.st-=dt;continue}
   if(m.nasce<.3)continue;
@@ -282,7 +282,7 @@ function saiMasm(v){const m=masm,pr={};if(m.fimX)m.fimX(v,pr);else if(v&&(m.port
 function compraMonta(k){const m=MONT[k];if(S.montas[k]||m.fz||m.z&&!aberto(m.z)||!paga(m.c))return false;S.montas[k]=1;S.monta=k;calc();fx('visual');fx('som','nivel');salva();return true}
 function chaveDoDia(){const d=new Date(),h=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(S.diaCh!==h){S.diaCh=h;S.chave++;return true}return false}
 function vaiPara(z,f){if(!aberto(z))return;masm=null;S.zona=z;S.fase[z]=clamp(f||S.fase[z],1,S.max[z]);K=0;espera=.3;fila=[];inicioTrecho();H.morto=0;H.hp=H.st.hp;fx('zona');fx('fase');salva()}
-function trocaClasse(c){S.cls=c;H.sk=[0,0,0,0];[...S.inv,...Object.values(S.eq)].forEach(i=>i&&nomeIt(i));calc();H.hp=H.st.hp;fx('visual');salva()}
+function trocaClasse(c){S.cls=c;H.sk=Array(10).fill(0);[...S.inv,...Object.values(S.eq)].forEach(i=>i&&nomeIt(i));calc();H.hp=H.st.hp;fx('visual');salva()}
 
 // ---------- enquanto você esteve fora ----------
 function ausente(seg){

@@ -26,7 +26,7 @@ function espirito(o,c,op=.6){const mt=mat(null,c,op);o.traverse(m=>{if(m.isMesh)
 function bicho(k,c,s,op){const o=GL.mob(k);if(!o)return null;espirito(o,c,op);o.scale.setScalar(s);return o}
 function arma(c,s,k){const w=GL.pega('w_paladin_'+(k||'divino_weapon_a')),G=new T.Group();if(w){const q=w.scene.clone(),b=new T.Box3().setFromObject(w.scene),p=b.getCenter(new T.Vector3());p.z=b.max.z;q.position.sub(p);const h=new T.Group();h.add(q);h.rotation.x=1.5708;h.scale.setScalar(s/(b.max.z-b.min.z));G.add(h)}else G.add(malha([P(g.b(.5,4,.16),'#fff'),P(g.b(1.6,.2,.3),'#ffd24a',0,1.6,0)],matV,0,2.2,0));return G}
 // ---------- cena: faixas, nome, câmera lenta e zoom ----------
-const liga=()=>S.cine!==false&&Mundo.vista==='luta'&&!Telas.aba&&!Telas.foto&&!$('modal').firstChild&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const liga=()=>S.cine!==false&&!(typeof Se7!=='undefined'&&Se7.on)&&Mundo.vista==='luta'&&!Telas.aba&&!Telas.foto&&!$('modal').firstChild&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tN=0;function cena(nome,sub,c,d=1.5,sl=.55){if(!liga())return;slow=sl;camT=d;const e=$('cine');e.style.setProperty('--c',c);e.innerHTML=`<i></i><i></i><div><small>${sub}</small><b>${nome}</b></div>`;e.className='on';$('jogo').classList.add('cinema');clearTimeout(tN);tN=setTimeout(()=>{e.className='';$('jogo').classList.remove('cinema')},d*1000+250);clarao(c,.35)}
 let tC=0;function clarao(c,o){if(!liga())return;const e=$('clarao');e.style.transition='none';e.style.background=c;e.style.opacity=o;clearTimeout(tC);tC=setTimeout(()=>{e.style.transition='opacity .45s';e.style.opacity=0},30)}
 const COR={guerreiro:'#ffb04a',arqueiro:'#8affc0',mago:'#ff7a3a',templario:'#ffe88a',assassino:'#c06aff',necro:'#5affa0'};

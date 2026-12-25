@@ -1,7 +1,20 @@
 // Estilo sombrio e equipamentos com modelo próprio.
 let SOMBRIO=false; // definido no início, a partir do save
 // Material com textura por ruído: suja, dessatura e escurece no estilo sombrio
-function texturiza(m,forca=1){m.onBeforeCompile=s=>{if(!SOMBRIO)return;
+// pacote 7: luzes que passam (poderes, brasas, lanterna), brilho de borda, metal, chão molhado e neve. Tudo no mesmo material, barato para celular.
+const uG7={lz:{value:[0,1,2,3].map(()=>new T.Vector4(0,0,0,1))},lc:{value:[0,1,2,3].map(()=>new T.Color(0))},rim:{value:new T.Color(0)},cl:{value:{x:0,y:0,z:0,w:0}}},LUZ7=`
+{vec3 V7=normalize(vViewPosition),U7=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;float c7=dot(normal,U7);
+outgoingLight+=uRim7*pow(1.-clamp(dot(normal,V7),0.,1.),3.)*(.4+.6*max(0.,c7));
+if(uCl7.w>.5){if(uCl7.z>.5)for(int i=0;i<4;i++){if(float(i)>=uCl7.z)break;vec3 d7=uLz7[i].xyz+vViewPosition;float a7=max(0.,1.-length(d7)/uLz7[i].w);outgoingLight+=diffuseColor.rgb*uLc7[i]*a7*a7*(.4+.6*max(0.,dot(normal,normalize(d7))));}
+#if NUM_DIR_LIGHTS>0
+if(METAL7+uCl7.x>.01){vec3 H7=normalize(V7+directionalLights[0].direction);float s7=max(0.,dot(normal,H7));
+float mx7=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn7=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));
+outgoingLight+=directionalLights[0].color*(METAL7*(1.-smoothstep(.05,.24,mx7-mn7))*smoothstep(.26,.6,mx7)*pow(s7,24.)*.75+uCl7.x*max(0.,c7)*pow(s7,40.)*.5);}
+#endif
+if(uCl7.x+uCl7.y>.01){outgoingLight*=1.-uCl7.x*.2*max(0.,c7);outgoingLight=mix(outgoingLight,vec3(.8,.86,.95)*(.55+.45*max(0.,c7)),uCl7.y*smoothstep(.55,.95,c7)*.62);}}}
+#include <output_fragment>`,GLSL7='uniform vec4 uLz7[4];uniform vec3 uLc7[4];uniform vec3 uRim7;uniform vec4 uCl7;\n';
+function luz7S(s,metal){if(!/LAMBERT/.test(s.fragmentShader))return;s.uniforms.uLz7=uG7.lz;s.uniforms.uLc7=uG7.lc;s.uniforms.uRim7=uG7.rim;s.uniforms.uCl7=uG7.cl;s.fragmentShader=s.fragmentShader.replace('#include <common>',GLSL7+'#include <common>').replace('#include <output_fragment>',LUZ7.replace(/METAL7/g,metal.toFixed(1)))}
+function texturiza(m,forca=1){m.onBeforeCompile=s=>{luz7S(s,forca<.6?1:0);if(!SOMBRIO)return;
  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=position;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
 varying vec3 vPl;
@@ -14,7 +27,7 @@ diffuseColor.rgb=mix(vec3(l),diffuseColor.rgb,${(1-.12*forca).toFixed(2)})*(${(1
 texturiza(matV);
 // tempo compartilhado pelos materiais que se mexem
 const uTempo={value:0};
-function mexe(m,tipo){const a=m.onBeforeCompile;m.onBeforeCompile=s=>{a(s);s.uniforms.uTempo=uTempo;if(tipo==='vento')s.vertexShader='uniform float uTempo;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat vt=max(0.,position.y);transformed.x+=sin(uTempo*1.9+instanceMatrix[3][0]*.6+instanceMatrix[3][2]*.35)*.16*vt;transformed.z+=cos(uTempo*1.4+instanceMatrix[3][2]*.5)*.09*vt;\n#endif');else if(SOMBRIO)s.fragmentShader='uniform float uTempo;\n'+s.fragmentShader.replace('#include <alphamap_fragment>','if(vPl.y<-.07){float w=n3(vec3(vPl.x*.8+uTempo*.35,uTempo*.25,vPl.z*.8-uTempo*.2));diffuseColor.rgb*=.72+w*.75;}\n#include <alphamap_fragment>')};m.customProgramCacheKey=()=>tipo+SOMBRIO;return m}
+function mexe(m,tipo){const a=m.onBeforeCompile;m.onBeforeCompile=s=>{a(s);s.uniforms.uTempo=uTempo;if(tipo==='vento')s.vertexShader='uniform float uTempo;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat vt=max(0.,position.y);transformed.x+=sin(uTempo*1.9+instanceMatrix[3][0]*.6+instanceMatrix[3][2]*.35)*.16*vt;transformed.z+=cos(uTempo*1.4+instanceMatrix[3][2]*.5)*.09*vt;\n#endif');else if(SOMBRIO)s.fragmentShader='uniform float uTempo;\n'+s.fragmentShader.replace('#include <alphamap_fragment>','float ag7=0.;if(vPl.y<-.07){float w=n3(vec3(vPl.x*.8+uTempo*.35,uTempo*.25,vPl.z*.8-uTempo*.2)),w2=n3(vec3(vPl.x*2.3-uTempo*.5,uTempo*.4,vPl.z*2.3+uTempo*.3));diffuseColor.rgb*=.66+w*.8;ag7=(.35+.65*w)*step(.02,diffuseColor.b-diffuseColor.r*.8);float bo7=smoothstep(-.24,-.09,vPl.y+w2*.07);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.94,.96),bo7*step(.52,w2)*.55*step(.02,ag7));float br7=pow(clamp(w*w2*1.9,0.,1.),7.);diffuseColor.rgb+=vec3(.9,.95,1.)*br7*ag7*1.6;}\n#include <alphamap_fragment>')};m.customProgramCacheKey=()=>tipo+SOMBRIO;return m}
 const matVento=mexe(texturiza(new T.MeshLambertMaterial({vertexColors:true})),'vento'),matAgua=mexe(texturiza(new T.MeshLambertMaterial({vertexColors:true})),'agua');
 const novoMat=()=>texturiza(new T.MeshLambertMaterial({vertexColors:true}));
 const matMetal=texturiza(new T.MeshStandardMaterial({vertexColors:true,metalness:.72,roughness:.36,envMapIntensity:1.1}),.5);
