@@ -36,3 +36,8 @@ for(const t of['heroi','pets','missoes','des','agora']){const f=Telas['t_'+t];Te
 // ---------- baixar tudo: antes o iPhone baixava sozinho, até no 4G ----------
 A.baixa9=()=>{if(!window.BAIXA9)return;BAIXA9();S.x.bx9=1;aviso('Baixando com calma. Pode continuar jogando.','ok')};
 {const a0=Telas.ajustesX;Telas.ajustesX=function(){return a0.call(this)+(window.PAGINA&&window.BAIXA9?`<div class="card"><b>Jogar sem internet</b><small>Baixa todos os modelos e músicas, uns 60 MB. Use no Wi-Fi.</small>${botao('baixa9','Baixar tudo',true,'s')}</div>`:'')}}
+// ---------- vender tudo de uma vez, com um tempo para voltar atrás ----------
+let dz9=null;const ganhoF9=(k,n)=>Math.max(1,Math.round(valF(k)*.8*n));
+const vendeu9=(t,volta)=>{dz9={t,volta,h:performance.now()};if(S)salva()};
+const faixa9=()=>dz9&&performance.now()-dz9.h<2e4?`<div class="card h dz9"><div class="m"><b>${dz9.t}</b></div><button class="bt s" data-a="desf9">Desfazer</button></div>`:'';
+A.desf9=()=>{if(!dz9)return;const e=dz9.volta();dz9=null;if(e)return aviso(e,'trava');som('equipa');salva()};
