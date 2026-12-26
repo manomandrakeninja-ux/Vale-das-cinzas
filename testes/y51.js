@@ -1,0 +1,8 @@
+// O Fosso: descer sozinho até o fim, com fotos
+const fs=require('fs');const sv=JSON.parse(fs.readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null;S.x.vil&&(S.x.vil.p=1e18);S.x.ab8.todas=1;for(const z of ORD)S.best[z]=S.max[z]=9;window.LOG=[];const a0=aviso;aviso=function(t,k){LOG.push(String(t));a0(t,k)}},sv.g);await p.waitForTimeout(1500);let k=1;
+await p.evaluate(()=>{A.fosso9()});await p.waitForTimeout(200);await s(k++);await p.evaluate(()=>{A.fosx9()});let t=0,ant='',andar=-1;const FT={0:[2,40,150],1:[3,120],2:[3,60]};let ini=0;
+for(let r=0;r<600;r++){const e=await p.evaluate(()=>{if(!FOS.sv)return null;for(let i=0;i<40;i++){tick(.05);if(!FOS.sv)return null}const b=document.querySelector('#evc button');if(b&&escF)b.click();if(gui)gui=null;return[FOS.sv.an,FOS.nome(),Object.keys(FOS.sv.lim).length,FOS.sv.ch,mobs.length,+H.x.toFixed(1),+H.z.toFixed(1),(H.hp/H.st.hp).toFixed(2),!!masm]});t+=2;if(!e){console.log('FIM',t,'s');break}if(e[0]!==andar){andar=e[0];ini=t;console.log('ANDAR',andar+1,'em',t)}const c=e.slice(0,4).join('|');if(c!==ant){ant=c;if(process.env.V)console.log(t,c)}
+ if(FT[andar]&&FT[andar].includes(t-ini)){for(let i=0;i<4;i++)await p.evaluate(()=>{Mundo.quadro(.05);quadroX(.05);Telas.hud();Telas.luta()});await p.waitForTimeout(120);await s(k++)}
+ if(r===599)console.log('PRESO',JSON.stringify(e))}
+await p.waitForTimeout(4200);for(let i=0;i<4;i++)await p.evaluate(()=>{Mundo.quadro(.05);quadroX(.05)});await s(k++);console.log(await p.evaluate(()=>JSON.stringify([S.x.fos9,LOG.slice(-30)])))};

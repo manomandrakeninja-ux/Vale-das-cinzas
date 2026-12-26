@@ -732,4 +732,442 @@ Rosa de Gelo|Ice Rose|Rosa de Hielo
 Dia # de #|Day # of #|Día # de #
 Regar|Water|Regar
 +6% de ouro|+6% gold|+6% de oro
-Nível #|Level #|Nivel #`;
+Nível #|Level #|Nivel #
+Fumaça de chaminé|Chimney smoke|Humo de chimenea
+Vimos fumaça subindo. Fumaça fina, de comida.|We saw smoke rising. Thin smoke, the cooking kind.|Vimos humo subir. Humo fino, de comida.
+Então vocês chegaram na hora certa. Tem sopa.|Then you came at the right time. There is soup.|Entonces llegaron a tiempo. Hay sopa.
+A gente achou que aqui não morava mais ninguém.|We thought no one lived here anymore.|Creíamos que aquí ya no vivía nadie.
+Até ontem, não morava.|Until yesterday, no one did.|Hasta ayer, nadie.
+Troco|Change|Cambio
+Um pão. Quanto é?|One loaf. How much?|Un pan. ¿Cuánto es?
+Ninguém respondeu. Fazia muito tempo que ninguém ali vendia nada.|Nobody answered. It had been a long time since anyone there had sold anything.|Nadie respondió. Hacía mucho que allí nadie vendía nada.
+Uma moeda. E um bom-dia.|One coin. And a good morning.|Una moneda. Y un buenos días.
+Bom dia. Fica com o troco.|Good morning. Keep the change.|Buenos días. Quédate con el cambio.
+Pegadas|Footprints|Huellas
+Estas pegadas vão e voltam. Três vezes.|These footprints go and come back. Three times.|Estas huellas van y vuelven. Tres veces.
+Alguém perdido?|Someone lost?|¿Alguien perdido?
+Não. Alguém sem coragem de continuar.|No. Someone without the courage to go on.|No. Alguien sin valor para seguir.
+Na quarta vez, as pegadas foram, e não voltaram mais.|The fourth time, the footprints went and never came back.|A la cuarta vez, las huellas fueron y ya no volvieron.
+O que a mina viu|What the mine saw|Lo que vio la mina
+Ele passou de noite. A luz atravessava a mão dele.|He came by at night. The light went through his hand.|Pasó de noche. La luz le atravesaba la mano.
+Ofereci água. Ele disse: "Não posso parar. Se eu parar, ela esfria."|I offered him water. He said: "I can't stop. If I stop, she goes cold."|Le ofrecí agua. Dijo: "No puedo parar. Si paro, ella se enfría."
+Ela?|She?|¿Ella?
+Achei que ele falava da brasa.|I thought he meant the ember.|Pensé que hablaba de la brasa.
+Fogueira apagada|Dead campfire|Hoguera apagada
+Não chegue perto. Se ela apagar de vez, a gente acaba.|Don't come close. If it dies for good, so do we.|No te acerques. Si se apaga del todo, se acabó.
+Era uma fogueira sem lenha. Só cinza, e doze pessoas em volta soprando.|It was a fire with no wood. Only ash, and twelve people around it, blowing.|Era una hoguera sin leña. Solo ceniza, y doce personas alrededor soplando.
+Posso tentar?|Can I try?|¿Puedo probar?
+Ela se abaixou. A cinza ficou vermelha. Ninguém perguntou como.|She crouched. The ash turned red. Nobody asked how.|Ella se agachó. La ceniza se puso roja. Nadie preguntó cómo.
+Móveis|Furniture|Muebles
+Hoje queima o berço.|Tonight we burn the crib.|Hoy se quema la cuna.
+Ainda não. Queima a mesa.|Not yet. Burn the table.|Todavía no. Quema la mesa.
+A mesa foi ontem.|The table was yesterday.|La mesa fue ayer.
+Trouxe lenha.|I brought wood.|Traje leña.
+O berço ainda está lá. Hoje tem alguém dentro.|The crib is still there. Today there is someone in it.|La cuna sigue ahí. Hoy hay alguien dentro.
+Estribo|Stirrup|Estribo
+Forjei dois estribos. O segundo é para você poder descer.|I forged two stirrups. The second one is so you can get down.|Forjé dos estribos. El segundo es para que puedas bajar.
+Todo estribo serve para isso.|Every stirrup does that.|Todos los estribos sirven para eso.
+Eu sei. Mas eu fico mais tranquilo falando.|I know. But I feel better saying it.|Lo sé. Pero me quedo más tranquilo diciéndolo.
+Medo de altura|Fear of heights|Miedo a las alturas
+Suba nas minhas costas, menina. Ou nas suas próprias asas, quando nascerem.|Climb on my back, girl. Or on your own wings, once they grow.|Súbete a mi espalda, niña. O a tus propias alas, cuando te salgan.
+Vão nascer?|Will they grow?|¿Me van a salir?
+Não faço ideia. Nunca tive uma neta metade gente.|No idea. I never had a half-human granddaughter.|Ni idea. Nunca tuve una nieta mitad humana.
+Eu queria falar que tenho medo de altura.|I would like to say that I am afraid of heights.|Quisiera decir que tengo miedo a las alturas.
+Um pedaço da canção|A piece of the song|Un trozo de la canción
+Vim até aqui atrás do resto da música. Os cogumelos repetem o que escutam.|I came all this way for the rest of the song. The mushrooms repeat what they hear.|Vine hasta aquí por el resto de la canción. Las setas repiten lo que oyen.
+Do fundo do vale veio uma voz de homem, cansada, ninando duas crianças.|From deep in the valley came a man's voice, tired, singing two children to sleep.|Desde el fondo del valle llegó una voz de hombre, cansada, arrullando a dos niños.
+Ele cantava para dois.|He was singing for two.|Cantaba para dos.
+A parte que eu esqueci era o nome do segundo.|The part I had forgotten was the second one's name.|La parte que olvidé era el nombre del segundo.
+Quem olha de lá|Who looks back|Quien mira desde allá
+No espelho do chão, você viu o céu, as nuvens e as suas botas.|In the mirror of the ground you saw the sky, the clouds and your boots.|En el espejo del suelo viste el cielo, las nubes y tus botas.
+Você não estava em cima delas.|You were not standing in them.|Tú no estabas encima de ellas.
+Ei.|Hey.|Eh.
+Lá embaixo, um menino pequeno levantou a mão. Depois, você voltou.|Down there, a small boy raised his hand. Then you came back.|Allá abajo, un niño pequeño levantó la mano. Después, volviste tú.
+O nome que volta|The name that comes back|El nombre que vuelve
+(Você grita o seu nome para o cânion.)|(You shout your name into the canyon.)|(Gritas tu nombre al cañón.)
+O cânion pensou um pouco. E respondeu: "Já jantou?"|The canyon thought about it. And answered: "Have you had dinner yet?"|El cañón lo pensó un poco. Y respondió: "¿Ya cenaste?"
+Eu dizia isso toda noite. Da porta. Para dentro.|I used to say that every night. From the door. To someone inside.|Yo decía eso cada noche. Desde la puerta. Hacia adentro.
+Nina jantava comigo, na mesa. Então... para quem?|Nina ate with me, at the table. So... who was it for?|Nina cenaba conmigo, en la mesa. Entonces... ¿para quién?
+A lanterna que sobra|The spare lantern|El farol que sobra
+Contei de novo. Quarenta e uma pessoas, quarenta e duas lanternas.|I counted again. Forty-one people, forty-two lanterns.|Conté otra vez. Cuarenta y una personas, cuarenta y dos faroles.
+Apaguem uma.|Put one out.|Apaguen uno.
+A gente tentou. Dá um aperto aqui.|We tried. It hurts right here.|Lo intentamos. Da una punzada aquí.
+Então deixa acesa. Quem quer que seja, está voltando para casa.|Then leave it lit. Whoever it is, they are on their way home.|Entonces déjenlo encendido. Sea quien sea, está volviendo a casa.
+O cristal vazio|The empty crystal|El cristal vacío
+Cida. Tomé. Hilda. O padeiro. Cada cristal, um rosto da vila.|Cida. Tomé. Hilda. The baker. Every crystal, a face from the village.|Cida. Tomé. Hilda. El panadero. En cada cristal, un rostro de la aldea.
+Este aqui não tem ninguém.|This one has no one in it.|Este no tiene a nadie.
+Tem, sim. Olhe a altura. Era ali que ele media o quanto cresceu.|It does. Look how high. That was where he measured how much he had grown.|Sí tiene. Mira la altura. Ahí medía él cuánto había crecido.
+Ele.|He.|Él.
+Eu disse "ele".|I said "he".|Dije "él".
+Sabe o que eu mais sinto falta? Do barulho.|You know what I miss most? The noise.|¿Sabes qué es lo que más extraño? El ruido.
+Você martela o dia inteiro.|You hammer all day long.|Martillas todo el día.
+Do barulho dos outros.|Other people's noise.|El ruido de los demás.
+Dona Cida, como a senhora sabe que a sopa está pronta?|Miss Cida, how do you know the soup is ready?|Doña Cida, ¿cómo sabe que la sopa está lista?
+Quando alguém pergunta.|When somebody asks.|Cuando alguien pregunta.
+Aposto que eu corro mais que o seu herói.|I bet I can run faster than your hero.|Apuesto a que corro más que tu héroe.
+Ele correu do urso ontem.|He ran from the bear yesterday.|Ayer corrió del oso.
+Então ele treina.|So he trains.|Entonces entrena.
+Enterrei meu dinheiro no quintal, por segurança.|I buried my money in the yard, for safety.|Enterré mi dinero en el patio, por seguridad.
+Em que lugar?|Where?|¿En qué lugar?
+Aí é que está.|That's the trouble.|Ahí está el problema.
+O padeiro perguntou por você três vezes hoje.|The baker asked about you three times today.|El panadero preguntó por ti tres veces hoy.
+Ele quer uma faca nova.|He wants a new knife.|Quiere un cuchillo nuevo.
+Ele já tem onze facas, Tomé.|He already has eleven knives, Tomé.|Ya tiene once cuchillos, Tomé.
+Proponho uma reunião para decidir o dia da reunião.|I propose a meeting to decide the day of the meeting.|Propongo una reunión para decidir el día de la reunión.
+Aprovado.|Approved.|Aprobado.
+Espere, ainda não abri a sessão.|Wait, I haven't opened the session yet.|Espera, aún no abrí la sesión.
+Às vezes eu sonho com uma casa que tem uma janela a mais.|Sometimes I dream of a house with one window too many.|A veces sueño con una casa que tiene una ventana de más.
+E quem mora nesse quarto?|And who lives in that room?|¿Y quién vive en ese cuarto?
+Eu acordo antes de abrir a porta.|I wake up before I open the door.|Me despierto antes de abrir la puerta.
+O portão fecha às dez.|The gate closes at ten.|El portón cierra a las diez.
+E se eu chegar às dez e um?|And if I come at one minute past?|¿Y si llego a las diez y uno?
+Aí eu fecho às dez e dois.|Then I close it at two minutes past.|Entonces cierro a las diez y dos.
+Plantei cebola e nasceu cenoura.|I planted onions and carrots came up.|Planté cebolla y nació zanahoria.
+Milagre.|A miracle.|Milagro.
+Milagre nada. Foi você quem trocou os potes.|Miracle nothing. You swapped the jars.|Nada de milagro. Tú cambiaste los frascos.
+Fiz uma chave hoje. Sem encomenda.|I made a key today. Nobody ordered it.|Hoy hice una llave. Sin encargo.
+Para qual porta?|For which door?|¿Para qué puerta?
+A minha mão sabia. Eu, não.|My hand knew. I didn't.|Mi mano lo sabía. Yo no.
+Quanto custa essa tristeza aí na sua cara?|How much for that sadness on your face?|¿Cuánto cuesta esa tristeza que llevas en la cara?
+Não está à venda.|It's not for sale.|No está en venta.
+Melhor. Eu ia pechinchar.|Good. I was going to haggle.|Mejor. Iba a regatear.
+Sobrou um prato.|There is a plate left over.|Sobró un plato.
+A senhora sempre põe um a mais.|You always set one too many.|Usted siempre pone uno de más.
+Ponho. E nunca me lembro do motivo.|I do. And I never remember why.|Lo pongo. Y nunca recuerdo por qué.
+Quando eu crescer, vou ser herói.|When I grow up, I'm going to be a hero.|Cuando crezca, voy a ser héroe.
+E o que um herói faz?|And what does a hero do?|¿Y qué hace un héroe?
+Anda em círculo e apanha coisa do chão.|He walks in circles and picks things up off the ground.|Camina en círculos y recoge cosas del suelo.
+Você acha que ele volta?|Do you think he'll come back?|¿Crees que vuelva?
+Quem?|Who?|¿Quién?
+Não sei. Mas você também olhou para a estrada.|I don't know. But you looked at the road too.|No sé. Pero tú también miraste el camino.
+O lenhador e o Ent|The lumberjack and the Ent|El leñador y el Ent
+Meu marido corta árvore para a vila. O Ent pediu para ele parar.|My husband cuts trees for the village. The Ent asked him to stop.|Mi marido corta árboles para la aldea. El Ent le pidió que parara.
+Sem lenha, a gente passa frio. Com lenha, a mata fica com raiva. Decide você.|No wood, we freeze. With wood, the forest gets angry. You decide.|Sin leña pasamos frío. Con leña, el bosque se enoja. Decide tú.
+Cortar só o que já caiu|Cut only what has fallen|Cortar solo lo que ya cayó
++3% de recursos|+3% resources|+3% de recursos
+Dá mais trabalho. Mas a mata abriu a trilha para ele passar.|It is more work. But the forest opened the trail for him.|Da más trabajo. Pero el bosque le abrió el sendero.
+O Ent deixou um galho seco na porta de Hilda. Todo dia, um. Ela já tem lenha para dois invernos.|The Ent leaves a dry branch at Hilda's door. One every day. She has wood for two winters.|El Ent deja una rama seca en la puerta de Hilda. Una cada día. Ya tiene leña para dos inviernos.
+A vila vem primeiro|The village comes first|La aldea va primero
++2% de ouro|+2% gold|+2% de oro
+A serraria trabalhou a noite inteira. De manhã, a mata estava mais longe.|The sawmill worked all night. By morning, the forest was farther away.|El aserradero trabajó toda la noche. Por la mañana, el bosque estaba más lejos.
+A vila vendeu madeira e comprou telhas. Os lobos agora chegam mais perto das casas.|The village sold wood and bought roof tiles. Wolves now come closer to the houses.|La aldea vendió madera y compró tejas. Los lobos ahora se acercan más a las casas.
+Dívida de água|Water debt|Deuda de agua
+Aquela família bebe do meu poço há um mês e não paga.|That family has been drinking from my well for a month without paying.|Esa familia bebe de mi pozo hace un mes y no paga.
+Se eu perdoo um, perdoo todos. E água não nasce de perdão.|If I forgive one, I forgive all. And water doesn't spring from forgiveness.|Si perdono a uno, perdono a todos. Y el agua no nace del perdón.
+Pague com trabalho|Pay with work|Que paguen con trabajo
++2% de defesa|+2% defense|+2% de defensa
+Eles cavam o segundo poço. Samir finge que vigia e leva sombra.|They dig a second well. Samir pretends to guard them and brings shade.|Cavan el segundo pozo. Samir finge vigilar y les lleva sombra.
+O segundo poço deu água doce. Samir pôs o nome da família nele e jura que foi erro de quem escreveu.|The second well gave sweet water. Samir named it after the family and swears it was a spelling mistake.|El segundo pozo dio agua dulce. Samir le puso el nombre de la familia y jura que fue error del que escribió.
+Água não se cobra|You don't charge for water|El agua no se cobra
++3% de vida|+3% health|+3% de vida
+Samir ficou bravo. Depois ficou com sede de razão e bebeu junto.|Samir got angry. Then he got thirsty for being right and drank with them.|Samir se enojó. Después le dio sed de tener razón y bebió con ellos.
+O poço virou ponto de encontro. Samir agora vende tâmara para quem espera e ganha o dobro.|The well became a meeting place. Samir now sells dates to those who wait and earns double.|El pozo se volvió punto de encuentro. Samir ahora vende dátiles a quien espera y gana el doble.
+O desertor|The deserter|El desertor
+Este soldado largou o posto na nevasca. Um homem morreu por isso.|This soldier left his post in the blizzard. A man died because of it.|Este soldado dejó su puesto en la ventisca. Un hombre murió por eso.
+Ele diz que ouviu a filha chamar. A filha dele mora a três dias daqui.|He says he heard his daughter calling. His daughter lives three days away.|Dice que oyó a su hija llamarlo. Su hija vive a tres días de aquí.
+Que cumpra a pena|Let him serve his sentence|Que cumpla la pena
+Ele não reclamou. Pediu só para ficar de guarda no mesmo lugar.|He did not complain. He only asked to stand guard at the same spot.|No se quejó. Solo pidió hacer guardia en el mismo lugar.
+Ninguém mais dormiu no posto. Toda noite ele acende duas tochas: uma é do homem que morreu.|No one has slept on watch since. Every night he lights two torches: one is for the man who died.|Nadie más se durmió en el puesto. Cada noche enciende dos antorchas: una es del hombre que murió.
+Deixe ele ir para casa|Let him go home|Déjalo ir a casa
++3% de experiência|+3% experience|+3% de experiencia
+Borin abriu o portão sem olhar. "Vento", disse ele, dos olhos molhados.|Borin opened the gate without looking. "The wind", he said about his wet eyes.|Borin abrió el portón sin mirar. "El viento", dijo de sus ojos mojados.
+Chegou carta. A filha estava mesmo chamando: a casa tinha caído com a neve. Ele chegou a tempo.|A letter came. His daughter really was calling: the house had collapsed under the snow. He got there in time.|Llegó una carta. La hija sí estaba llamando: la casa se había caído con la nieve. Llegó a tiempo.
+O remédio de um só|Medicine for one|Remedio para uno
+Tenho erva para uma pessoa e duas com febre.|I have herbs for one person and two with fever.|Tengo hierba para una persona y dos con fiebre.
+Uma é a parteira. A outra é um ladrão. As duas mães me olharam igual.|One is the midwife. The other is a thief. Both mothers looked at me the same way.|Una es la partera. El otro es un ladrón. Las dos madres me miraron igual.
+Dividir em dois|Split it in two|Partirlo en dos
++0,1 de regeneração|+0.1 regeneration|+0,1 de regeneración
+Meia dose para cada um. A noite foi comprida para todo mundo.|Half a dose each. It was a long night for everyone.|Media dosis para cada uno. La noche fue larga para todos.
+Os dois viveram, mais devagar. O ladrão agora carrega a bolsa da parteira. Ela confere no fim do dia.|They both lived, more slowly. The thief now carries the midwife's bag. She checks it at the end of the day.|Los dos vivieron, más despacio. El ladrón ahora lleva la bolsa de la partera. Ella la revisa al final del día.
+A parteira salva outros|The midwife saves others|La partera salva a otros
+Vó Sapa concordou com a cabeça e foi sentar do lado do ladrão.|Granny Toad nodded and went to sit beside the thief.|La abuela Sapa asintió y fue a sentarse junto al ladrón.
+Nasceram quatro crianças este mês. Na cova do ladrão, alguém deixa uma galinha de barro toda semana.|Four babies were born this month. On the thief's grave, someone leaves a clay hen every week.|Nacieron cuatro niños este mes. En la tumba del ladrón, alguien deja una gallina de barro cada semana.
+A forja que canta|The singing forge|La fragua que canta
+Achei uma forja antiga. O aço dela é o melhor que já vi.|I found an ancient forge. Its steel is the best I have ever seen.|Encontré una fragua antigua. Su acero es el mejor que he visto.
+Só que ela canta quando esquenta. E a canção é de alguém preso lá dentro.|But it sings when it heats up. And the song is of someone trapped inside.|Pero canta cuando se calienta. Y la canción es de alguien atrapado adentro.
+Apagar e abrir|Put it out and open it|Apagarla y abrirla
+Saiu uma fagulha do tamanho de um gato. Ela espirrou e foi embora.|A spark the size of a cat came out. It sneezed and left.|Salió una chispa del tamaño de un gato. Estornudó y se fue.
+A forja virou forja comum. Mas toda noite alguém acende o fogo de Brasano antes dele acordar.|The forge is an ordinary forge now. But every night someone lights Brasano's fire before he wakes.|La fragua quedó en fragua común. Pero cada noche alguien enciende el fuego de Brasano antes de que despierte.
+Usar mais uma vez|Use it one more time|Usarla una vez más
++2% de dano|+2% damage|+2% de daño
+A lâmina saiu perfeita. A canção saiu mais curta.|The blade came out perfect. The song came out shorter.|La hoja salió perfecta. La canción salió más corta.
+Uma vez viraram doze. A forja parou de cantar. Brasano não gosta mais do silêncio.|One time became twelve. The forge stopped singing. Brasano no longer likes the silence.|Una vez fueron doce. La fragua dejó de cantar. A Brasano ya no le gusta el silencio.
+Cortar a corda|Cut the rope|Cortar la cuerda
+A ilha dos meus avós está caindo devagar e puxa a nossa pela corda.|My grandparents' island is slowly falling, and the rope is pulling ours down.|La isla de mis abuelos se está cayendo despacio y jala la nuestra por la cuerda.
+Não mora mais ninguém lá. Só está tudo que eu lembro.|No one lives there anymore. Only everything I remember.|Ya no vive nadie allí. Solo está todo lo que recuerdo.
+Cortar agora|Cut it now|Cortarla ahora
++2% de velocidade|+2% speed|+2% de velocidad
+Ela cortou de olhos fechados. A nossa ilha subiu um palmo.|She cut it with her eyes closed. Our island rose by a hand.|La cortó con los ojos cerrados. Nuestra isla subió un palmo.
+Viajantes acharam a ilha pousada em um lago, inteira. A chaleira ainda estava no fogão.|Travelers found the island resting on a lake, whole. The kettle was still on the stove.|Unos viajeros hallaron la isla posada en un lago, entera. La tetera seguía en la cocina.
+Buscar as coisas antes|Fetch her things first|Ir antes por las cosas
++4% de sorte|+4% luck|+4% de suerte
+Foram três viagens. Na última, a corda já estava cantando.|It took three trips. On the last one the rope was already humming.|Fueron tres viajes. En el último, la cuerda ya estaba cantando.
+A cadeira de balanço da avó balança sozinha na varanda dela. Lia diz que é o vento. Aqui não venta.|Her grandmother's rocking chair rocks by itself on the porch. Lia says it is the wind. There is no wind here.|La mecedora de la abuela se mece sola en su porche. Lia dice que es el viento. Aquí no hay viento.
+O livro proibido|The forbidden book|El libro prohibido
+Este livro ensina a chamar os mortos de volta. Funciona. Eu testei com um rato.|This book teaches how to call back the dead. It works. I tried it on a rat.|Este libro enseña a llamar de vuelta a los muertos. Funciona. Lo probé con una rata.
+O rato voltou. Mas não me reconheceu mais.|The rat came back. But it no longer recognized me.|La rata volvió. Pero ya no me reconoció.
+Queimar o livro|Burn the book|Quemar el libro
++3% de defesa|+3% defense|+3% de defensa
+Anselmo chorou como quem perde um filho. E dormiu como quem não dormia há anos.|Anselmo cried like a man losing a child. And slept like a man who had not slept in years.|Anselmo lloró como quien pierde un hijo. Y durmió como quien no dormía hace años.
+Ele escreve outro livro: tudo o que os mortos disseram enquanto estavam vivos. Já tem três volumes.|He is writing another book: everything the dead said while they were alive. Three volumes so far.|Está escribiendo otro libro: todo lo que los muertos dijeron cuando vivían. Ya lleva tres tomos.
+Trancar e estudar|Lock it up and study|Guardarlo y estudiar
+Três cadeados e uma promessa. Os cadeados são bons.|Three padlocks and a promise. The padlocks are good.|Tres candados y una promesa. Los candados son buenos.
+Uma viúva achou a chave. O marido voltou para o jantar. Ele pergunta todo dia quem ela é.|A widow found the key. Her husband came back for dinner. Every day he asks her who she is.|Una viuda encontró la llave. El marido volvió para cenar. Cada día le pregunta quién es ella.
+A onça e o menino|The jaguar and the boy|El jaguar y el niño
+A onça levou um bezerro. Os homens querem o couro dela.|The jaguar took a calf. The men want her hide.|El jaguar se llevó un becerro. Los hombres quieren su piel.
+Meu neto diz que ela tem filhote. Ele também diz que sonhou com ela.|My grandson says she has a cub. He also says he dreamed about her.|Mi nieto dice que tiene cachorro. También dice que soñó con ella.
+Dar um bezerro por mês|Give her one calf a month|Darle un becerro al mes
+Os homens acharam loucura. A onça achou justo.|The men thought it was madness. The jaguar thought it was fair.|Los hombres creyeron que era una locura. El jaguar creyó que era justo.
+No mês passado ela não veio buscar o bezerro. Veio buscar o menino perdido, e deixou ele na porta.|Last month she did not come for the calf. She came with the lost boy and left him at the door.|El mes pasado no vino por el becerro. Trajo al niño perdido y lo dejó en la puerta.
+Caçar a onça|Hunt the jaguar|Cazar al jaguar
+Foi rápido. O silêncio depois é que demorou.|It was quick. The silence afterward took longer.|Fue rápido. Lo que tardó fue el silencio después.
+Sem onça, os porcos-do-mato comeram metade da roça. O menino cria um gato pintado, escondido.|With no jaguar, wild pigs ate half the crops. The boy is secretly raising a spotted cat.|Sin jaguar, los jabalíes se comieron media siembra. El niño cría a escondidas un gato manchado.
+Duas flores|Two flowers|Dos flores
+Um rico quer comprar o lugar de um pobre, perto da capela.|A rich man wants to buy a poor man's spot, near the chapel.|Un rico quiere comprar el lugar de un pobre, cerca de la capilla.
+Os dois já morreram. O ouro ia consertar o muro inteiro.|They are both dead already. The gold would fix the whole wall.|Los dos ya murieron. El oro arreglaría el muro entero.
+Aceitar o ouro|Take the gold|Aceptar el oro
++3% de ouro|+3% gold|+3% de oro
+Joaquim mudou o pobre de lugar à noite, pedindo desculpa a cada pá.|Joaquim moved the poor man at night, apologizing with every shovelful.|Joaquim movió al pobre de noche, pidiendo perdón con cada palada.
+O muro ficou lindo. O rico reclama toda noite que o vizinho novo ronca.|The wall looks beautiful. Every night the rich man complains that his new neighbor snores.|El muro quedó hermoso. Cada noche el rico se queja de que su nuevo vecino ronca.
+Quem chegou primeiro fica|First come, first served|Quien llegó primero se queda
+O rico foi para o lado do muro quebrado. Tem vista para o rio.|The rich man went beside the broken wall. It has a view of the river.|El rico fue junto al muro roto. Tiene vista al río.
+A família do rico consertou o muro só no pedaço dele. O pessoal chama de "a janela".|The rich family repaired the wall only at his spot. People call it "the window".|La familia del rico arregló el muro solo en su pedazo. La gente lo llama "la ventana".
+O sino do navio|The ship's bell|La campana del barco
+Achei o sino do Santa Rita. Afundou com quarenta homens.|I found the bell of the Santa Rita. She sank with forty men.|Encontré la campana del Santa Rita. Se hundió con cuarenta hombres.
+Vale uma fortuna. Mas toda vez que mexo nele, alguém responde.|It is worth a fortune. But whenever I touch it, someone answers.|Vale una fortuna. Pero cada vez que la toco, alguien responde.
+Tocar quarenta vezes|Ring it forty times|Tocarla cuarenta veces
+Na última, o mar ficou liso. Mestre Concha tirou o chapéu.|On the last toll the sea went flat. Master Shell took off his hat.|En la última, el mar quedó liso. El maestro Concha se quitó el sombrero.
+Ninguém mais naufragou naquele ponto. Os barcos escutam um sino e desviam.|No one has been wrecked there since. Ships hear a bell and steer away.|Nadie más naufragó en ese punto. Los barcos oyen una campana y se desvían.
+Vender em Brasaluz|Sell it in Brasaluz|Venderla en Brasaluz
+O leiloeiro perguntou de quem eram as vozes. Ninguém quis dizer.|The auctioneer asked whose voices those were. No one would say.|El subastador preguntó de quién eran las voces. Nadie quiso decirlo.
+O sino toca sozinho no palácio, às quatro da manhã. Já foi vendido cinco vezes.|The bell rings by itself in the palace at four in the morning. It has been sold five times.|La campana suena sola en el palacio, a las cuatro de la mañana. Ya se vendió cinco veces.
+A última maçã|The last apple|La última manzana
+Duas famílias disputam a mesma macieira há três gerações.|Two families have been fighting over the same apple tree for three generations.|Dos familias pelean por el mismo manzano hace tres generaciones.
+Hoje ela deu uma maçã. Uma só. Já tem gente com foice.|Today it gave one apple. Just one. People are already holding scythes.|Hoy dio una manzana. Una sola. Ya hay gente con hoz.
+Plantar as sementes|Plant the seeds|Plantar las semillas
+Comeram metade cada um, de cara fechada, e cuspiram no mesmo buraco.|They ate half each, scowling, and spat into the same hole.|Se comieron media cada uno, de mala cara, y escupieron en el mismo hoyo.
+São seis mudas. As famílias agora disputam quem rega mais.|There are six saplings. The families now fight over who waters more.|Son seis brotes. Las familias ahora pelean por quién riega más.
+Cerca no meio|A fence down the middle|Una cerca en el medio
+A cerca ficou reta. A árvore ficou torta, para os dois lados.|The fence came out straight. The tree grew crooked, to both sides.|La cerca quedó derecha. El árbol quedó torcido, hacia los dos lados.
+Os filhos fizeram um buraco na cerca. Os pais fingem que é cupim.|The children made a hole in the fence. The parents pretend it is termites.|Los hijos hicieron un hueco en la cerca. Los padres fingen que son termitas.
+O cogumelo que fala|The talking mushroom|La seta que habla
+Meu amigo é um cogumelo. Ele conta o futuro. Só coisa ruim.|My friend is a mushroom. He tells the future. Only bad things.|Mi amigo es una seta. Cuenta el futuro. Solo cosas malas.
+O pessoal quer arrancar ele. Diz que é ele que faz acontecer.|People want to pull him out. They say he makes it happen.|La gente quiere arrancarlo. Dicen que él lo provoca.
+Perguntar outra coisa|Ask him something else|Preguntarle otra cosa
+Você perguntou o que ia dar certo. Ele ficou quieto. Ninguém nunca tinha perguntado.|You asked what would go right. He went quiet. No one had ever asked.|Le preguntaste qué saldría bien. Se quedó callado. Nadie se lo había preguntado.
+Agora ele só fala coisa boa. Metade é mentira, e a vila inteira anda melhor.|Now he only says good things. Half of it is lies, and the whole village is doing better.|Ahora solo dice cosas buenas. La mitad es mentira, y toda la aldea anda mejor.
+Mudar para longe|Move him far away|Mudarlo lejos
+Miúdo carregou o amigo em um balde, conversando o caminho todo.|Tiny carried his friend in a bucket, chatting the whole way.|Peque llevó a su amigo en un cubo, conversando todo el camino.
+As coisas ruins continuaram acontecendo. Agora, sem aviso.|Bad things kept happening. Now, without warning.|Las cosas malas siguieron pasando. Ahora, sin aviso.
+O espelho e a irmã|The mirror and the sister|El espejo y la hermana
+Minha irmã mora do outro lado do espelho. Ela quer trocar comigo por um dia.|My sister lives on the other side of the mirror. She wants to trade places for a day.|Mi hermana vive del otro lado del espejo. Quiere cambiar conmigo por un día.
+Um dia dela dura quanto, você sabe?|How long does a day of hers last, do you know?|¿Sabes cuánto dura un día de ella?
+Trocar. É sua irmã|Trade. She is your sister|Cambia. Es tu hermana
+Salomé entrou no chão como quem entra em casa.|Salomé stepped into the ground like someone coming home.|Salomé entró en el suelo como quien entra a su casa.
+Voltou no dia seguinte, com o cabelo branco e um sorriso. "Foram uns anos bons", disse ela.|She came back the next day with white hair and a smile. "Those were some good years", she said.|Volvió al día siguiente, con el pelo blanco y una sonrisa. "Fueron unos buenos años", dijo.
+Conversem pelo vidro|Talk through the glass|Hablen por el vidrio
+As duas sentaram, uma embaixo da outra, e falaram até escurecer.|They sat, one beneath the other, and talked until dark.|Se sentaron, una debajo de la otra, y hablaron hasta oscurecer.
+Elas jogam cartas toda quarta. Empatam sempre.|They play cards every Wednesday. It is always a tie.|Juegan a las cartas cada miércoles. Siempre empatan.
+A baleia presa|The trapped whale|La ballena atrapada
+Tem uma baleia presa no gelo. Dá carne para o inverno inteiro.|There is a whale trapped in the ice. That is meat for the whole winter.|Hay una ballena atrapada en el hielo. Da carne para todo el invierno.
+Ela canta de noite. As crianças já deram nome.|She sings at night. The children have already named her.|Canta de noche. Los niños ya le pusieron nombre.
+Abrir o gelo|Break the ice|Abrir el hielo
+Levou a noite toda. Ela foi embora sem olhar para trás, como deve ser.|It took all night. She left without looking back, as it should be.|Llevó toda la noche. Se fue sin mirar atrás, como debe ser.
+Na semana seguinte o mar trouxe tanto peixe que faltou sal. Nanuk diz que foi o troco.|The next week the sea brought so much fish that they ran out of salt. Nanuk says it was the change.|A la semana siguiente el mar trajo tanto pez que faltó sal. Nanuk dice que fue el vuelto.
+O inverno é longo|Winter is long|El invierno es largo
+Comeram em silêncio. As crianças não foram.|They ate in silence. The children did not come.|Comieron en silencio. Los niños no fueron.
+Ninguém passou fome. Fizeram um arco com as costelas, e as crianças passam por baixo cantando.|No one went hungry. They built an arch from her ribs, and the children walk under it singing.|Nadie pasó hambre. Hicieron un arco con las costillas, y los niños pasan por debajo cantando.
+O forasteiro|The outsider|El forastero
+Roubaram o cofre. Todo mundo aponta para o forasteiro.|The safe was robbed. Everyone points at the outsider.|Robaron la caja fuerte. Todos señalan al forastero.
+Eu acho que foi o filho do banqueiro. Achar não é prova.|I think it was the banker's son. Thinking is not proof.|Yo creo que fue el hijo del banquero. Creer no es prueba.
+Soltar por falta de prova|Release him for lack of proof|Soltarlo por falta de pruebas
+A cidade cuspiu no chão. O forasteiro ajeitou o chapéu e ficou.|The town spat on the ground. The outsider straightened his hat and stayed.|El pueblo escupió en el suelo. El forastero se acomodó el sombrero y se quedó.
+O filho do banqueiro devolveu o ouro, à noite, sem bilhete. O forasteiro virou ajudante da xerife.|The banker's son returned the gold at night, without a note. The outsider became the sheriff's deputy.|El hijo del banquero devolvió el oro de noche, sin nota. El forastero es ahora ayudante de la sheriff.
+Fazer ele ir embora|Make him leave|Hacer que se vaya
+Ele foi. Deixou pago o quarto e a cocheira.|He went. He left the room and the stable paid.|Se fue. Dejó pagados el cuarto y el establo.
+O cofre foi roubado de novo. Desta vez não tinha forasteiro para apontar.|The safe was robbed again. This time there was no outsider to point at.|Volvieron a robar la caja. Esta vez no había forastero a quien señalar.
+A lanterna do afogado|The drowned man's lantern|El farol del ahogado
+Se eu apago a lanterna do meu marido, posso acender outra. Não tem óleo para duas.|If I put out my husband's lantern, I can light another. There is no oil for two.|Si apago el farol de mi marido, puedo encender otro. No hay aceite para dos.
+Faz sete anos. E o Bento, da balsa, é um homem bom.|It has been seven years. And Bento, from the ferry, is a good man.|Hace siete años. Y Bento, el de la balsa, es un buen hombre.
+Acenda uma com a outra|Light one from the other|Enciende una con la otra
+A chama passou de um pavio para o outro. Por um instante, foram duas.|The flame passed from one wick to the other. For an instant, there were two.|La llama pasó de una mecha a la otra. Por un instante, fueron dos.
+Bento carrega as duas na balsa: a acesa e a apagada. Diz que o peso equilibra.|Bento carries both on the ferry: the lit one and the dark one. He says the weight balances out.|Bento lleva los dos en la balsa: el encendido y el apagado. Dice que el peso se equilibra.
+Espere mais um pouco|Wait a little longer|Espera un poco más
+Ela sorriu, aliviada de alguém pedir isso.|She smiled, relieved that someone had asked for it.|Sonrió, aliviada de que alguien se lo pidiera.
+Bento esperou também. Traz óleo toda sexta. Para a lanterna do outro.|Bento waited too. He brings oil every Friday. For the other man's lantern.|Bento también esperó. Trae aceite cada viernes. Para el farol del otro.
+A máquina cansada|The tired machine|La máquina cansada
+O autômato da padaria pediu folga. Não sei nem como ele aprendeu a palavra.|The bakery automaton asked for a day off. I don't even know how it learned the word.|El autómata de la panadería pidió un día libre. Ni sé cómo aprendió la palabra.
+Se ele para, a cidade fica sem pão. Se não para, ele disse "por favor" de novo.|If it stops, the city has no bread. If it doesn't, it said "please" again.|Si para, la ciudad se queda sin pan. Si no para, volvió a decir "por favor".
+Dar a folga|Give it the day off|Darle el día
+Ele sentou no banco da praça e olhou os pombos por nove horas.|It sat on a bench in the square and watched the pigeons for nine hours.|Se sentó en un banco de la plaza y miró las palomas nueve horas.
+O pão de segunda ficou mais gostoso. Os outros autômatos também pediram. Domingo a cidade fica em silêncio.|Monday's bread tastes better. The other automatons asked too. On Sundays the city is silent.|El pan del lunes sabe mejor. Los otros autómatas también lo pidieron. Los domingos la ciudad calla.
+Apagar essa palavra|Erase that word|Borrar esa palabra
+Uma volta de chave. Ele voltou a sovar a massa. Mais rápido, até.|One turn of the key. It went back to kneading. Faster, even.|Una vuelta de llave. Volvió a amasar. Hasta más rápido.
+O pão nunca mais queimou. Também nunca mais ninguém ouviu ele assobiar.|The bread never burned again. No one ever heard it whistle again, either.|El pan nunca más se quemó. Tampoco nadie volvió a oírlo silbar.
+Reconstruir ou lembrar|Rebuild or remember|Reconstruir o recordar
+Dá para levantar casas novas em cima das antigas. A pedra é boa.|We could raise new houses on top of the old ones. The stone is good.|Se pueden levantar casas nuevas sobre las viejas. La piedra es buena.
+Mas aí ninguém mais vai saber onde ficava a cozinha de quem.|But then no one will know whose kitchen was where.|Pero entonces nadie sabrá dónde estaba la cocina de quién.
+Construir ao lado|Build beside them|Construir al lado
+A vila nova olha para a velha pela janela. É assim que se conversa com quem foi.|The new village looks at the old one through the window. That is how you talk to those who are gone.|La aldea nueva mira a la vieja por la ventana. Así se conversa con quien se fue.
+As ruínas criaram flor. Os casais agora marcam encontro na cozinha de quem ninguém lembra.|Flowers grew in the ruins. Couples now meet in the kitchen of someone nobody remembers.|En las ruinas brotaron flores. Las parejas ahora se citan en la cocina de alguien que nadie recuerda.
+Usar a pedra|Use the stone|Usar la piedra
+Em um mês havia doze telhados. O vento parou de assobiar.|Within a month there were twelve roofs. The wind stopped whistling.|En un mes había doce techos. El viento dejó de silbar.
+Uma parede da casa nova tem riscos de altura de criança. Ninguém ali tem filho. Ninguém pinta por cima.|One wall of a new house has a child's height marks. No one there has children. No one paints over it.|Una pared de la casa nueva tiene marcas de altura de niño. Nadie allí tiene hijos. Nadie las pinta.
+A memória à venda|Memory for sale|Memoria en venta
+Este cristal guarda a pior noite da vida de uma mulher. Ela quer que eu quebre.|This crystal holds the worst night of a woman's life. She wants me to break it.|Este cristal guarda la peor noche de la vida de una mujer. Quiere que lo rompa.
+Foi a noite em que ela perdeu o filho. E também a última em que segurou ele.|It was the night she lost her son. And the last night she held him.|Fue la noche en que perdió a su hijo. Y también la última en que lo sostuvo.
+Guardar para quando ela pedir|Keep it until she asks|Guardarlo hasta que lo pida
+A guardiã pôs o cristal no fundo da prateleira, virado para a parede.|The keeper placed the crystal at the back of the shelf, facing the wall.|La guardiana puso el cristal al fondo del estante, mirando a la pared.
+Ela voltou. Pediu só o último minuto: o da mão dele na dela. O resto continua na prateleira.|She came back. She asked for only the last minute: his hand in hers. The rest is still on the shelf.|Volvió. Pidió solo el último minuto: el de la mano de él en la suya. El resto sigue en el estante.
+Quebrar. A dor é dela|Break it. The pain is hers|Romperlo. El dolor es suyo
+O cristal fez um som de gelo no copo. Ela saiu leve, procurando alguma coisa nos bolsos.|The crystal made a sound like ice in a glass. She left lightly, searching her pockets for something.|El cristal sonó como hielo en un vaso. Ella salió ligera, buscando algo en los bolsillos.
+Ela dorme bem. Compra sapatos de menino toda primavera e não sabe para quem.|She sleeps well. Every spring she buys a boy's shoes and does not know for whom.|Duerme bien. Cada primavera compra zapatos de niño y no sabe para quién.
+O que fazer com o vazio|What to do with the void|Qué hacer con el vacío
+A fenda está quieta. Dá para fechar para sempre.|The rift is quiet. We could close it for good.|La grieta está quieta. Se puede cerrar para siempre.
+Mas foi por ela que ele voltou. E pode ter mais gente esquecida lá dentro.|But it is how he came back. And there may be more forgotten people inside.|Pero por ella volvió él. Y puede haber más gente olvidada ahí adentro.
+Deixar uma luz na borda|Leave a light at the edge|Dejar una luz en el borde
+Nina pendurou uma lanterna. O vazio olhou para ela, sem saber o que era.|Nina hung a lantern. The void looked at it, not knowing what it was.|Nina colgó un farol. El vacío lo miró, sin saber qué era.
+Esta semana saíram dois: um padeiro de cem anos atrás e um cachorro. O cachorro sabia o caminho.|Two came out this week: a baker from a hundred years ago and a dog. The dog knew the way.|Esta semana salieron dos: un panadero de hace cien años y un perro. El perro conocía el camino.
+Fechar e vigiar|Close it and keep watch|Cerrarla y vigilar
+A porta fechou sem barulho. Nina encostou o ouvido nela por um bom tempo.|The door closed without a sound. Nina kept her ear against it for a long while.|La puerta se cerró sin ruido. Nina apoyó el oído en ella un buen rato.
+Nada mais saiu dali. Às vezes batem, três vezes, com educação.|Nothing has come out since. Sometimes there is a knock, three times, politely.|Nada más salió de allí. A veces golpean, tres veces, con educación.
+O inverno que devia dinheiro|The winter that owed money|El invierno que debía dinero
+O inverno me deve três cobertores e um casaco. Tenho recibo.|Winter owes me three blankets and a coat. I have a receipt.|El invierno me debe tres mantas y un abrigo. Tengo recibo.
+Quem assinou?|Who signed it?|¿Quién lo firmó?
+Uma mão gelada. A letra é ótima.|A frozen hand. Lovely handwriting.|Una mano helada. La letra es preciosa.
+Achei o endereço. Fica onde a neve não derrete.|I found the address. It is where the snow never melts.|Encontré la dirección. Está donde la nieve no se derrite.
+Você cobra. Eu fico aqui, sendo educado.|You collect. I will stay here, being polite.|Tú cobras. Yo me quedo aquí, siendo educado.
+O Devedor Branco|The White Debtor|El Deudor Blanco
+Ele devolveu os cobertores. E pediu mais um mês.|He gave back the blankets. And asked for one more month.|Devolvió las mantas. Y pidió un mes más.
+Dei duas semanas. Sou comerciante, não sou primavera.|I gave him two weeks. I am a merchant, not spring.|Le di dos semanas. Soy comerciante, no primavera.
+A mulher que colecionava portas|The woman who collected doors|La mujer que coleccionaba puertas
+Uma mulher compra portas velhas. Só as que ninguém abriu.|A woman buys old doors. Only the ones no one ever opened.|Una mujer compra puertas viejas. Solo las que nadie abrió.
+E o que ela faz com elas?|And what does she do with them?|¿Y qué hace con ellas?
+Espera.|She waits.|Espera.
+Bateram em uma delas ontem. Do lado de dentro.|Someone knocked on one of them yesterday. From the inside.|Ayer golpearon una de ellas. Desde adentro.
+Ela me pediu para abrir. Eu pedi para você.|She asked me to open it. I am asking you.|Me pidió que la abriera. Yo te lo pido a ti.
+Quem Bateu|The One Who Knocked|Quien Golpeó
+Era o filho dela. Trinta anos atrasado para o almoço.|It was her son. Thirty years late for lunch.|Era su hijo. Treinta años tarde para el almuerzo.
+Ela agora dá as portas de presente. Abertas.|Now she gives the doors away as gifts. Open.|Ahora regala las puertas. Abiertas.
+O dia em que a sombra atrasou|The day the shadow ran late|El día que la sombra se atrasó
+Repara na minha sombra. Ela está um passo atrás.|Look at my shadow. It is one step behind.|Fíjate en mi sombra. Va un paso atrás.
+Você anda rápido.|You walk fast.|Caminas rápido.
+Eu estou parada.|I am standing still.|Estoy parada.
+Ela cansou de me imitar. Quer ir na frente uma vez.|It is tired of copying me. It wants to go first for once.|Se cansó de imitarme. Quiere ir adelante una vez.
+Eu deixei. Ela não voltou.|I let it. It did not come back.|La dejé. No volvió.
+A Que Foi na Frente|The One Who Went Ahead|La Que Fue Adelante
+Fizemos um acordo. De noite, eu imito ela.|We made a deal. At night, I copy her.|Hicimos un trato. De noche, yo la imito a ella.
+É mais difícil do que parece.|It is harder than it looks.|Es más difícil de lo que parece.
+Concurso de abóbora|Pumpkin contest|Concurso de calabazas
+Minha abóbora vai ganhar este ano. Ela já fala.|My pumpkin will win this year. It already talks.|Mi calabaza va a ganar este año. Ya habla.
+E o que ela diz?|What does it say?|¿Y qué dice?
+Que não quer participar.|That it does not want to enter.|Que no quiere participar.
+Ela fugiu! Levou o carrinho e a faixa de campeã.|It ran away! It took the cart and the champion's sash.|¡Se escapó! Se llevó el carrito y la banda de campeona.
+E está maior.|And it is bigger.|Y está más grande.
+A Campeã|The Champion|La Campeona
+Ela aceitou ser jurada.|She agreed to be a judge.|Aceptó ser jueza.
+Desclassificou todo mundo. Chorei de orgulho.|She disqualified everyone. I cried with pride.|Descalificó a todos. Lloré de orgullo.
+A guerra dos dois sinos|The war of the two bells|La guerra de las dos campanas
+Duas capelas, dois sinos, a mesma hora. Eles competem.|Two chapels, two bells, the same hour. They compete.|Dos capillas, dos campanas, la misma hora. Compiten.
+Quem está ganhando?|Who is winning?|¿Quién va ganando?
+Quem dorme, não.|Not the ones trying to sleep.|Los que duermen, no.
+Ontem um tocou treze vezes. O outro respondeu catorze.|Yesterday one rang thirteen times. The other answered with fourteen.|Ayer una tocó trece veces. La otra respondió catorce.
+Na décima quarta, alguma coisa acordou para reclamar.|At the fourteenth, something woke up to complain.|A la decimocuarta, algo despertó para quejarse.
+O Vizinho de Baixo|The Downstairs Neighbor|El Vecino de Abajo
+Combinamos: um toca de dia, o outro de noite.|We agreed: one rings by day, the other by night.|Acordamos: una toca de día, la otra de noche.
+E ao meio-dia, os dois, baixinho. Ficou bonito.|And at noon both, softly. It came out beautiful.|Y al mediodía las dos, bajito. Quedó hermoso.
+O mapa que desenha você|The map that draws you|El mapa que te dibuja
+Comprei um mapa em branco. Quando acordei, tinha uma casinha desenhada.|I bought a blank map. When I woke up, there was a little house drawn on it.|Compré un mapa en blanco. Cuando desperté, tenía una casita dibujada.
+Que casinha?|What little house?|¿Qué casita?
+A minha. Comigo dormindo dentro.|Mine. With me asleep inside.|La mía. Conmigo durmiendo adentro.
+Agora ele desenha onde eu vou estar amanhã.|Now it draws where I will be tomorrow.|Ahora dibuja dónde voy a estar mañana.
+Amanhã eu estou dentro de uma barriga.|Tomorrow I am inside a belly.|Mañana estoy dentro de una barriga.
+Barriga de Amanhã|Tomorrow's Belly|Barriga de Mañana
+O mapa ficou em branco de novo.|The map is blank again.|El mapa volvió a quedar en blanco.
+Desenhei um ponto de interrogação. Ele gostou.|I drew a question mark. It liked that.|Dibujé un signo de pregunta. Le gustó.
+Carta para quem ainda não nasceu|Letter to someone not yet born|Carta para quien aún no nació
+A filha da Hilda está grávida. Todo mundo escreveu uma carta para o bebê.|Hilda's daughter is pregnant. Everyone wrote a letter to the baby.|La hija de Hilda está embarazada. Todos le escribieron una carta al bebé.
+E qual é o problema?|What is the problem?|¿Y cuál es el problema?
+Ele respondeu.|The baby wrote back.|Respondió.
+A resposta pede uma coisa: que apaguem a luz verde, porque ela não deixa dormir.|The reply asks for one thing: turn off the green light, it keeps me awake.|La respuesta pide una cosa: que apaguen la luz verde, porque no deja dormir.
+A aurora. Ele quer que apaguem a aurora.|The aurora. The baby wants the aurora turned off.|La aurora. Quiere que apaguen la aurora.
+Luz Acesa|Light Left On|Luz Encendida
+Nasceu. Dormiu a noite inteira.|Born. Slept the whole night.|Nació. Durmió toda la noche.
+O nome é o seu. Eu sei, eu também chorei.|The name is yours. I know, I cried too.|El nombre es el tuyo. Lo sé, yo también lloré.
+O peixe que pescava|The fish that fished|El pez que pescaba
+Puxei a linha e veio um anzol. Com isca. Isca de gente.|I pulled the line and up came a hook. With bait. People bait.|Jalé la línea y vino un anzuelo. Con carnada. Carnada de gente.
+Que isca é essa?|What kind of bait is that?|¿Qué carnada es esa?
+Um bolo. Eu quase mordi.|A cake. I almost took a bite.|Un pastel. Casi lo muerdo.
+Levaram o meu cunhado. Ele não resiste a coxinha.|They took my brother-in-law. He can't resist a snack.|Se llevaron a mi cuñado. No se resiste a una empanada.
+Desce lá e negocia.|Go down there and negotiate.|Baja y negocia.
+A Pescadora|The Fisherwoman|La Pescadora
+Ela devolveu. Disse que era pequeno demais.|She threw him back. Said he was too small.|Lo devolvió. Dijo que era demasiado pequeño.
+Ele está ofendido até hoje.|He is still offended.|Sigue ofendido hasta hoy.
+A fila|The line|La fila
+Tem uma fila na praça há quatro dias. Ninguém sabe para quê.|There has been a line in the square for four days. No one knows what for.|Hay una fila en la plaza hace cuatro días. Nadie sabe para qué.
+E você?|What about you?|¿Y tú?
+Sou o décimo segundo.|I am twelfth.|Soy el decimosegundo.
+Cheguei na frente. Tem uma máquina que carimba.|I got to the front. There is a machine that stamps.|Llegué adelante. Hay una máquina que sella.
+Ela carimbou "volte amanhã" na minha testa.|It stamped "come back tomorrow" on my forehead.|Me selló "vuelva mañana" en la frente.
+O Guichê|The Counter|La Ventanilla
+Desligaram. A fila continuou mais dois dias.|They switched it off. The line went on for two more days.|La apagaron. La fila siguió dos días más.
+Ficou todo mundo amigo.|Everyone became friends.|Todos se hicieron amigos.
+O rei de ninguém|The king of nobody|El rey de nadie
+Um rei montou o trono no meio do sal. Sem povo, sem castelo.|A king set up his throne in the middle of the salt. No people, no castle.|Un rey puso su trono en medio de la sal. Sin pueblo, sin castillo.
+E quem coroou?|Who crowned him?|¿Y quién lo coronó?
+Ele mesmo. A coroa é de papel, mas o peso é o mesmo.|He did. The crown is paper, but it weighs the same.|Él mismo. La corona es de papel, pero pesa igual.
+Ele assinou a primeira lei: é proibido ir embora.|He signed the first law: it is forbidden to leave.|Firmó la primera ley: está prohibido irse.
+Só tinha eu para obedecer.|There was only me to obey it.|Solo estaba yo para obedecer.
+Majestade Sozinha|Lonely Majesty|Majestad Solitaria
+Ele largou a coroa e perguntou se eu jogava dominó.|He put down the crown and asked if I played dominoes.|Dejó la corona y me preguntó si jugaba dominó.
+Reino de dois já dá partida.|A kingdom of two is enough for a game.|Un reino de dos ya alcanza para una partida.
+A noite mais curta|The shortest night|La noche más corta
+Este ano a noite mais curta vai durar o tempo de um bocejo.|This year the shortest night will last as long as a yawn.|Este año la noche más corta durará lo que un bostezo.
+E quem trabalha de noite?|And those who work at night?|¿Y quien trabaja de noche?
+As estrelas entraram em greve.|The stars have gone on strike.|Las estrellas se declararon en huelga.
+Elas querem um minuto a mais, por estrela.|They want one more minute, per star.|Quieren un minuto más, por estrella.
+O sol disse não. Ele tem gente grande do lado dele.|The sun said no. He has big people on his side.|El sol dijo que no. Tiene gente grande de su lado.
+Meio-Dia|High Noon|Mediodía
+Fecharam em trinta segundos cada.|They settled on thirty seconds each.|Quedaron en treinta segundos cada una.
+Deu para fazer um pedido. Fiz por você.|Enough for a wish. I made one for you.|Alcanzó para pedir un deseo. Pedí por ti.
+A última página|The last page|La última página
+Escrevi um livro com tudo que aconteceu. Falta a última página.|I wrote a book with everything that happened. The last page is missing.|Escribí un libro con todo lo que pasó. Falta la última página.
+E o que falta contar?|What is left to tell?|¿Y qué falta contar?
+Isso. O que a gente está fazendo agora.|This. What we are doing right now.|Esto. Lo que estamos haciendo ahora.
+Tem alguém lendo por cima do ombro dele. Lendo para apagar.|Someone is reading over his shoulder. Reading in order to erase.|Alguien lee por encima de su hombro. Lee para borrar.
+Não deixa ele chegar no fim antes da gente.|Don't let him get to the end before us.|No dejes que llegue al final antes que nosotros.
+O Leitor|The Reader|El Lector
+Acabei. Quer ouvir como termina?|I finished. Do you want to hear how it ends?|Terminé. ¿Quieres oír cómo termina?
+Todo mundo na mesa. Dezoito cadeiras. E sobra uma, para quem chegar.|Everyone at the table. Eighteen chairs. And one to spare, for whoever comes.|Todos a la mesa. Dieciocho sillas. Y sobra una, para quien llegue.
+Mina que Respira|The Breathing Mine|La Mina que Respira
+Capataz de Mil Dentes|Foreman of a Thousand Teeth|Capataz de Mil Dientes
+Coluna Mestra|The Main Pillar|Columna Maestra
+Grisu, o Último Suspiro|Firedamp, the Last Breath|Grisú, el Último Suspiro
+Teatro Vazio|The Empty Theater|El Teatro Vacío
+O Ponto|The Prompter|El Apuntador
+Atriz sem Rosto|The Faceless Actress|Actriz sin Rostro
+O Diretor|The Director|El Director
+Jardim de Vidro|The Glass Garden|El Jardín de Vidrio
+Hera Transparente|Transparent Ivy|Hiedra Transparente
+Jardineira Parada|The Still Gardener|Jardinera Inmóvil
+Estufa, a que Guarda o Calor|Greenhouse, Keeper of Heat|Invernadero, el que Guarda el Calor
+Navio de Neblina|The Ship of Fog|El Barco de Niebla
+Âncora com Patas|The Anchor with Legs|Ancla con Patas
+Tripulação do Nunca|Crew of Never|Tripulación del Nunca
+Capitã Bruma|Captain Mist|Capitana Bruma
+Torre dos Espelhos|The Tower of Mirrors|La Torre de los Espejos
+Reflexo Torto|Crooked Reflection|Reflejo Torcido
+Quem Você Quase Foi|Who You Almost Were|Quien Casi Fuiste
+A Moldura|The Frame|El Marco
+Pântano Suspenso|The Hanging Swamp|El Pantano Suspendido
+Coral das Gordas|The Fat Choir|Coro de las Gordas
+Tronco que Pisca|The Blinking Log|Tronco que Parpadea
+Mãe-Lodo|Mother Sludge|Madre Lodo
+Coração do Relâmpago|The Heart of Lightning|El Corazón del Relámpago
+Rebanho Elétrico|Electric Herd|Rebaño Eléctrico
+Asa que Estala|The Crackling Wing|Ala que Chasquea
+Zura, a Que Chega Antes do Som|Zura, Who Arrives Before the Sound|Zura, la Que Llega Antes del Sonido
+Biblioteca Afogada|The Drowned Library|La Biblioteca Ahogada
+Traça das Profundezas|Moth of the Deep|Polilla de las Profundidades
+O Último Leitor|The Last Reader|El Último Lector
+Index, o Livro que Lê Você|Index, the Book That Reads You|Index, el Libro que Te Lee`;

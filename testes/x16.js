@@ -1,0 +1,1 @@
+module.exports=async(p,s)=>{const r=await p.evaluate(()=>{const o=[];HIST.forEach((h,i)=>o.push(i+' ['+(CENH[i]||'-')+'] '+h.t+' :: '+h.h+' :: '+h.o));for(const k in CENAS)o.push('CENA '+k+' s='+CENAS[k].s+' '+CENAS[k].t+' | '+CENAS[k].l.map(l=>l[0]+': '+l[1]).join(' / '));o.push('ATOS '+JSON.stringify(ATOS7));return o.join('\n')});console.log(r)};
