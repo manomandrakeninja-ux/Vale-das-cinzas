@@ -56,8 +56,8 @@ function monta(gr,cena,AREA){G=gr.fosso9=new T.Group();G.position.x=AREA.fosso9;
 LUG7F.fosso9=monta;
 // ---------- jogo ----------
 const nota=()=>{const k=sv.an*2+(sv.nt===sv.an*2?1:0);if(NOTAS[k]&&sv.nt!==k){sv.nt=k;legenda7('Riscado na parede',NOTAS[k],6)}};
-const pro=(r,m)=>{premia(r);som('loot');if(m)aviso(m,'item')};
-const abre=(k,t)=>{if(!sv.ab.includes(k))sv.ab.push(k);som('dourado');if(t)aviso(t,'chave');Mundo.fxi.treme(.25);salva()};
+const pro=(r,m)=>{premia(r);som(m?'bau':'loot');if(m)aviso(m,'item')};
+const abre=(k,t)=>{if(!sv.ab.includes(k))sv.ab.push(k);som('porta');if(t)aviso(t,'chave');Mundo.fxi.treme(.25);salva()};
 // a força acompanha a sua: cada bicho aguenta alguns segundos do seu dano, em qualquer nível
 const dps=()=>H.st.atk/H.st.int*(1+Math.min(100,H.st.b.crit)/100*H.st.b.critd/100),mede=(q,v,d)=>{q.hp=q.max=dps()*v;q.d=H.st.hp*d};
 const luta=(i,n,el=0)=>{const[x,z]=cen(i),D=A_(),gg=++idm;for(let j=0;j<n;j++){const a=j*6.28/n+R(),k=pick(D.b.filter(b=>BICHOS[b])),m=cria(k,x+Math.sin(a)*3,z-1+Math.cos(a)*2.6,{dorme:0,g:gg,hx:x,hz:z,fs9:i});const q=m||mobs[mobs.length-1];q.fs9=i;q.dorme=0;mede(q,2.6*(1+sv.an*.18),.02*(1+sv.an*.14));if(j<el&&!q.elite){q.elite=pick(Object.keys(ELITE));q.tam*=1.3;q.hp=q.max=q.max*3.2;q.d*=1.5;q.ouro*=4;q.xp*=3;q.te=2}}};
@@ -68,10 +68,10 @@ const limpa=i=>{sv.lim[i]=1;salva()};
 function vazia(i){const q=A_().q[i],t=q[3],v=viu[i];if(sv.lim[i])return;{const lv={luta:2,elite:1,chave:1,alav:1,teso:1}[t]||0;if((v.o||0)<lv){v.o++;v.t=.8;return}}if(t==='luta'||t==='elite'){limpa(i);S.po+=10;if(t==='elite')pro({runa:R()<.4?1:0,po:20});return}
  if(t==='ent'){limpa(i);return}
  if(t==='chefe'){limpa(i);const p=[{runa:1,item:3,po:80},{item:4,chave:2,po:120},{item:5,runa:3,honra7:40,po:200}][sv.an],pr=S.x.fos9.f!==semanaF()&&!sv.pg[sv.an];sv.pg[sv.an]=1;S.c.fosso=(S.c.fosso||0)+1;ob[i].h.visible=true;if(pr)pro({...p,ouro:oModo(120+sv.an*90)});else pro({ouro:oModo(40),po:30});if(sv.an===2)return fimF();aviso('A escada para '+AN[sv.an+1].n+' está aberta','portal');salva()}}
-function usa(i){const q=A_().q[i],t=q[3],o=ob[i];if(sv.lim[i]&&t!=='chefe')return;if(t==='alav'){sv.al[q[4]]=1;limpa(i);som('dourado');Mundo.fxi.treme(.4);aviso('Uma grade se abriu longe daqui','ok')}
+function usa(i){const q=A_().q[i],t=q[3],o=ob[i];if(sv.lim[i]&&t!=='chefe')return;if(t==='alav'){sv.al[q[4]]=1;limpa(i);som('alavanca');Mundo.fxi.treme(.4);aviso('Uma grade se abriu longe daqui','ok')}
  else if(t==='teso'||t==='arm'){limpa(i);pro({ouro:oModo(70),item:t==='teso'?4:3,po:40,...(t==='teso'?{runa:1}:{})},t==='teso'?'Baú do Fosso':'')}
- else if(t==='chave'){limpa(i);sv.ch++;pro({po:25});aviso('Você pegou uma chave do Fosso','chave');som('nivel')}
- else if(t==='fonte'){limpa(i);cura(1);H.sk=H.sk.map(()=>0);som('nivel');aviso('A água é morna. Tudo voltou. Se cair, você recomeça daqui.','coracao');sv.fo=i;fx('nivelFx')}
+ else if(t==='chave'){limpa(i);sv.ch++;pro({po:25});aviso('Você pegou uma chave do Fosso','chave');som('chave')}
+ else if(t==='fonte'){limpa(i);cura(1);H.sk=H.sk.map(()=>0);som('cura');aviso('A água é morna. Tudo voltou. Se cair, você recomeça daqui.','coracao');sv.fo=i;fx('nivelFx')}
  else if(t==='chefe'&&sv.lim[i]&&sv.an<2){sv.an++;sv.lim={};sv.al={};sv.ab=[];sv.ch=0;delete sv.fo;desce()}}
 function desce(){viu={};seq=null;ult=-1;mobs.slice().forEach(m=>fx('some',m));mobs.length=0;chefao=null;limpaTrecho();montada=true;espera=1e9;fila=[];refaz7('fosso9');const i=sv.fo!==undefined?sv.fo:0,[x,z]=cen(i);H.x=x;H.z=z+3;H.ir=null;H.y7=0;Mundo.poeVista('luta');fx('salto');chega5(A_().n,'Andar '+(sv.an+1)+' de 3');salva()}
 function fimF(){const X=S.x.fos9,pr=X.f!==semanaF();X.f=semanaF();X.n++;X.sv=null;diario('Chegou ao fundo do Fosso e voltou');setTimeout(()=>{if(!masm||!masm.fos)return;sv=null;saiMasm(true);Telas.modal(`<div class="cx"><h2>O Fosso ficou quieto</h2><p>A Fome não morreu. Ela dormiu, pela primeira vez, sem sonhar com comida.</p>${premio({ouro:oModo(160),...(pr?{runa:2,honra7:30}:{po:60})}).replace('custo"','custo" style="justify-content:center"')}<button class="bt w" data-a="ok">Subir</button></div>`);premia({ouro:oModo(160),...(pr?{runa:2,honra7:30}:{po:60})})},3200)}
@@ -86,8 +86,8 @@ function tickF(dt){if(!masm||!masm.fos||!sv)return;espera=1e9;montada=true;const
  if(den&&!viu[i])entra(i);const v=viu[i],q=A_().q[i],n=mobs.filter(m=>m.fs9===i&&m.hp>0).length;if(v&&!n){if(v.t>0){if((v.t-=dt)<=0)luta(i,q[3]==='luta'?5+v.o:q[3]==='elite'?6:5,q[3]==='elite'?1:v.o>1?1:0)}else vazia(i)}
  // enigma das lamparinas
  if(q[3]==='enig'&&v&&!n&&!sv.lim[i]&&lam){if(!seq){const o=[0,1,2,3].sort(()=>R()-.5);seq={s:o,p:0,m:1,t:0,e:0};legenda7(q[0],'Elas acendem em uma ordem. Pise nelas na mesma ordem.',5)}
-  if(seq.m){seq.t+=dt;const k=Math.floor(seq.t/.7);lam.l.forEach((l,j)=>l.m.scale.setScalar(seq.s[k]===j?1.9:.8));if(k!==seq.u&&k<4){seq.u=k;som('toque')}if(seq.t>3.2){seq.m=0;lam.l.forEach(l=>l.m.scale.setScalar(1))}}
-  else{const k=lam.l.findIndex(l=>Math.hypot(l.x-H.x,l.z-H.z)<1.15);if(k<0)seq.k=-1;else if(k!==seq.k){seq.k=k;if(k===seq.s[seq.p]){lam.l[k].m.scale.setScalar(1.7);som('dourado');if(++seq.p>=4){sv.al.p=1;limpa(i);if(!seq.e&&(H.livre>0||JOY.on))pro({runa:1,po:30},'De primeira! +1 runa');aviso('As quatro lamparinas ficaram acesas. Uma grade se abriu.','ok');Mundo.fxi.treme(.4)}}else if(seq.s.indexOf(k)>=seq.p){seq.e++;seq.p=0;seq.m=1;seq.t=0;seq.u=-1;som('erro');legenda7(q[0],'Apagaram. Olhe a ordem outra vez.',3);luta(i,2)}}}}
+  if(seq.m){seq.t+=dt;const k=Math.floor(seq.t/.7);lam.l.forEach((l,j)=>l.m.scale.setScalar(seq.s[k]===j?1.9:.8));if(k!==seq.u&&k<4){seq.u=k;Audio3.toca('gota',.8,[.75,1,1.26,1.5][seq.s[k]])}if(seq.t>3.2){seq.m=0;lam.l.forEach(l=>l.m.scale.setScalar(1))}}
+  else{const k=lam.l.findIndex(l=>Math.hypot(l.x-H.x,l.z-H.z)<1.15);if(k<0)seq.k=-1;else if(k!==seq.k){seq.k=k;if(k===seq.s[seq.p]){lam.l[k].m.scale.setScalar(1.7);som('chama');if(++seq.p>=4){sv.al.p=1;limpa(i);if(!seq.e&&(H.livre>0||JOY.on))pro({runa:1,po:30},'De primeira! +1 runa');aviso('As quatro lamparinas ficaram acesas. Uma grade se abriu.','ok');Mundo.fxi.treme(.4)}}else if(seq.s.indexOf(k)>=seq.p){seq.e++;seq.p=0;seq.m=1;seq.t=0;seq.u=-1;som('erro');legenda7(q[0],'Apagaram. Olhe a ordem outra vez.',3);luta(i,2)}}}}
  // corredor das armadilhas
  if(q[3]==='arm'&&den&&!sv.lim[i]&&(armT-=dt)<=0){armT=1.5;const f=(relogio*.8|0)%3,m0={k:null,hp:1,d:H.st.hp*.07,x,z,tam:1,cd:9};if(f<2)for(const k of f?[-1,1]:[0])perigo({...m0,x:x-L},'linha',{x:x-L,z:z+k*3,a:1.5708,r:L*2,w:1.2,t:1.15,d:1,solo:1,cor:'#ff9a4a'});else perigo({...m0,x:H.x,z:H.z},'c',{x:H.x,z:H.z,r:1.7,t:1.1,d:1,solo:1,cor:'#ff9a4a'})}
  if(!n&&v){const o=ob[i];if(o&&Math.hypot(o.x-H.x,o.z-H.z)<(q[3]==='fonte'?2.3:1.75)&&q[3]!=='enig'&&!(v.t>0))usa(i);if(!sv)return}

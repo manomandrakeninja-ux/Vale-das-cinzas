@@ -1,0 +1,1 @@
+module.exports=async(p,s)=>{console.log(await p.evaluate(()=>{const o=[];for(const c of['monge','druida']){o.push(CLS[c].n);for(const q of CLS[c].sk)o.push(q.n,q.d);for(const e of Object.values(ESP[c]||{}))if(e&&e.n)o.push(e.n,e.d||'')}return o.join('\n')}).catch(e=>e.message));await s(1)};

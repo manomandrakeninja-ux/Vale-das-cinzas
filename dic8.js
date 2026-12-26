@@ -1170,4 +1170,241 @@ Zura, a Que Chega Antes do Som|Zura, Who Arrives Before the Sound|Zura, la Que L
 Biblioteca Afogada|The Drowned Library|La Biblioteca Ahogada
 Traça das Profundezas|Moth of the Deep|Polilla de las Profundidades
 O Último Leitor|The Last Reader|El Último Lector
-Index, o Livro que Lê Você|Index, the Book That Reads You|Index, el Libro que Te Lee`;
+Index, o Livro que Lê Você|Index, the Book That Reads You|Index, el Libro que Te Lee
+Monge|Monk|Monje
+Druida|Druid|Druida
+Palma do trovão|Thunder Palm|Palma del trueno
+Acerta e empurra todos em volta|Hits and pushes everyone nearby|Golpea y empuja a todos alrededor
+Voadora|Flying Kick|Patada voladora
+Um chute que cruza o campo e atordoa|A kick that crosses the field and stuns|Una patada que cruza el campo y aturde
+Respiração|Breathing|Respiración
+Cura e acelera os golpes|Heals and speeds up your hits|Cura y acelera los golpes
+Palma do Céu|Palm of Heaven|Palma del Cielo
+Uma mão dourada desce das nuvens|A golden hand comes down from the clouds|Una mano dorada baja de las nubes
+Rajada de palmas|Palm Barrage|Ráfaga de palmas
+Oito palmas de vento que vão longe|Eight wind palms that travel far|Ocho palmas de viento que llegan lejos
+Redemoinho de bastão|Staff Whirlwind|Remolino de bastón
+Gira o bastão e puxa o bando para perto|Spins the staff and pulls the pack in|Gira el bastón y atrae a la manada
+Passo do vento|Wind Step|Paso del viento
+Some e bate em cinco inimigos seguidos|Vanishes and strikes five enemies in a row|Desaparece y golpea a cinco enemigos seguidos
+Sino da montanha|Mountain Bell|Campana de la montaña
+Um sino gigante cai e deixa todos tontos|A giant bell falls and dazes everyone|Una campana gigante cae y marea a todos
+Dedo de ferro|Iron Finger|Dedo de hierro
+Um toque só. Quebra a postura e dói demais|One touch. Breaks stance and hurts a lot|Un solo toque. Rompe la postura y duele mucho
+Corpo de pedra|Stone Body|Cuerpo de piedra
+Vira pedra por 7 segundos e devolve os golpes|Turns to stone for 7 seconds and returns hits|Se vuelve piedra 7 segundos y devuelve los golpes
+Punho de Fogo|Fist of Fire|Puño de Fuego
+Cada golpe seguido bate mais forte.|Each hit in a row lands harder.|Cada golpe seguido pega más fuerte.
+Montanha|Mountain|Montaña
+Firme como pedra: bloqueia e devolve.|Firm as rock: blocks and strikes back.|Firme como piedra: bloquea y devuelve.
+Raízes|Roots|Raíces
+Brotam do chão e prendem o bando|Sprout from the ground and hold the pack|Brotan del suelo y atrapan a la manada
+Enxame|Swarm|Enjambre
+Vespas picam quatro inimigos|Wasps sting four enemies|Avispas pican a cuatro enemigos
+Seiva|Sap|Savia
+Cura agora e continua curando|Heals now and keeps healing|Cura ahora y sigue curando
+Fúria da Mata|Fury of the Woods|Furia del Bosque
+Uma árvore antiga se levanta e esmaga tudo|An ancient tree rises and crushes everything|Un árbol antiguo se levanta y lo aplasta todo
+Espinheiro|Briar|Espino
+Uma fila de espinhos rasga o chão|A row of thorns tears the ground|Una fila de espinas rasga el suelo
+Forma de urso|Bear Form|Forma de oso
+Vira urso por 9 segundos: morde de perto e aguenta mais|Becomes a bear for 9 seconds: bites up close and endures more|Se vuelve oso 9 segundos: muerde de cerca y aguanta más
+Ventania|Gale|Vendaval
+Empurra e deixa lentos os que estão na frente|Pushes and slows those in front|Empuja y ralentiza a los de enfrente
+Chuva de vida|Rain of Life|Lluvia de vida
+Fere os bichos e cura quem ficar embaixo|Hurts monsters and heals whoever stands under it|Hiere a los bichos y cura a quien esté debajo
+Bote|Pounce|Zarpazo
+Salta no alvo com três garras e bebe a vida dele|Leaps at the target with three claws and drinks its life|Salta sobre el blanco con tres garras y bebe su vida
+Flor da vida|Flower of Life|Flor de la vida
+Uma flor abre e cura todos os aliados três vezes|A flower opens and heals all allies three times|Una flor se abre y cura a todos los aliados tres veces
+O urso fica mais tempo e morde mais fundo.|The bear stays longer and bites deeper.|El oso dura más y muerde más hondo.
+Jardineiro|Gardener|Jardinero
+Onde você pisa, a vida volta.|Where you step, life returns.|Donde pisas, la vida vuelve.
+O Fosso|The Pit|El Foso
+Fosso|Pit|Foso
+Uma masmorra só, com três andares feitos à mão: salas, chaves, alavancas, atalhos e três chefes. Leva uns 15 minutos. Pode sair quando quiser: o seu avanço fica guardado até o fim da semana.|One dungeon with three handmade floors: rooms, keys, levers, shortcuts and three bosses. It takes about 15 minutes. Leave whenever you want: your progress is kept until the end of the week.|Una sola mazmorra con tres pisos hechos a mano: salas, llaves, palancas, atajos y tres jefes. Lleva unos 15 minutos. Sal cuando quieras: tu avance se guarda hasta el fin de semana.
+Primeira vez na semana: um item lendário, um mítico, seis runas e honra.|First time each week: one legendary item, one mythic, six runes and honor.|Primera vez en la semana: un objeto legendario, uno mítico, seis runas y honor.
+Riscado na parede|Scratched on the wall|Rayado en la pared
+Uma grade se abriu longe daqui|A gate opened far from here|Una reja se abrió lejos de aquí
+Você pegou uma chave do Fosso|You picked up a Pit key|Recogiste una llave del Foso
+A água é morna. Tudo voltou. Se cair, você recomeça daqui.|The water is warm. Everything is back. If you fall, you restart here.|El agua está tibia. Todo volvió. Si caes, empiezas desde aquí.
+Andar # de 3|Floor # of 3|Piso # de 3
+Esta porta pede uma chave|This door asks for a key|Esta puerta pide una llave
+Só abre pelo outro lado|It only opens from the other side|Solo se abre por el otro lado
+As lamparinas abrem esta grade|The lamps open this gate|Las lámparas abren esta reja
+Uma alavanca abre esta grade|A lever opens this gate|Una palanca abre esta reja
+Elas acendem em uma ordem. Pise nelas na mesma ordem.|They light up in an order. Step on them in the same order.|Se encienden en un orden. Písalas en el mismo orden.
+As quatro lamparinas ficaram acesas. Uma grade se abriu.|All four lamps stayed lit. A gate opened.|Las cuatro lámparas quedaron encendidas. Una reja se abrió.
+Apagaram. Olhe a ordem outra vez.|They went out. Watch the order again.|Se apagaron. Mira el orden otra vez.
+As duas chaves giraram juntas|Both keys turned together|Las dos llaves giraron juntas
+Atalho aberto|Shortcut open|Atajo abierto
+Os Canais|The Canals|Los Canales
+As Celas|The Cells|Las Celdas
+O Fundo|The Bottom|El Fondo
+Boca do Fosso|Mouth of the Pit|Boca del Foso
+Cano velho|Old Pipe|Caño viejo
+Comporta|Floodgate|Compuerta
+Ninho|Nest|Nido
+Quatro lamparinas|Four Lamps|Cuatro lámparas
+Fonte morna|Warm Fountain|Fuente tibia
+Despensa|Pantry|Despensa
+Trono de Queijo|Cheese Throne|Trono de Queso
+Escada fria|Cold Stairs|Escalera fría
+Corredor das grades|Barred Hallway|Pasillo de rejas
+Guarita|Guardhouse|Garita
+Cela comum|Common Cell|Celda común
+Pátio sem sol|Sunless Yard|Patio sin sol
+Solitária|Solitary|Solitaria
+Capela riscada|Scratched Chapel|Capilla rayada
+Lamparinas do turno|Shift Lamps|Lámparas del turno
+Sala do molho|Key Ring Room|Sala del llavero
+Portão das almas|Gate of Souls|Portón de las almas
+Última lamparina|Last Lamp|Última lámpara
+Costela esquerda|Left Rib|Costilla izquierda
+Costela direita|Right Rib|Costilla derecha
+Garganta|Throat|Garganta
+O que ele comeu|What It Ate|Lo que comió
+Nervo|Nerve|Nervio
+Estômago|Stomach|Estómago
+Quatro batidas|Four Beats|Cuatro latidos
+Silêncio|Silence|Silencio
+A Fome|The Hunger|El Hambre
+Caminho do herói|Hero's Path|Camino del héroe
+Comércio|Trade|Comercio
+Mais da fazenda|More Farm|Más de la granja
+Amigos e história|Friends and Story|Amigos e historia
+Masmorras|Dungeons|Mazmorras
+Escalada|Climb|Escalada
+Procurados|Wanted|Buscados
+Jogos|Games|Juegos
+Passe|Pass|Pase
+Presença|Attendance|Asistencia
+Lugares|Places|Lugares
+Mentor|Mentor|Mentor
+Feira|Fair|Feria
+Roça a dois|Field for Two|Huerto a dos
+Visitas|Visits|Visitas
+Álbum|Album|Álbum
+Modelos|Layouts|Modelos
+Obras|Works|Obras
+Ruas|Streets|Calles
+Defesa|Defense|Defensa
+Jogadores|Players|Jugadores
+Gincana|Clan Games|Competencia
+Convidar|Invite|Invitar
+Aniversário|Birthday|Cumpleaños
+Enciclopédia|Encyclopedia|Enciclopedia
+Decisões|Decisions|Decisiones
+Capítulos|Chapters|Capítulos
+Segredos|Secrets|Secretos
+Descobertas|Discoveries|Descubrimientos
+Relatar|Report|Reportar
+Cópias|Backups|Copias
+Outros heróis|Other Heroes|Otros héroes
+Outros poderes · #|Other powers · #|Otros poderes · #
+Vestir para|Dress for|Vestir para
+Conjuntos prontos|Saved Sets|Conjuntos listos
+Quando usar|When to Use|Cuándo usar
+Cada região tem um problema sem resposta certa. O que você escolher muda o lugar e volta para você dias depois.|Each region has a problem with no right answer. What you choose changes the place and comes back to you days later.|Cada región tiene un problema sin respuesta correcta. Lo que elijas cambia el lugar y vuelve a ti días después.
+# de # decisões|# of # decisions|# de # decisiones
+Coração|Heart|Corazón
+Mão firme|Firm Hand|Mano firme
+Olho no amanhã|Eye on Tomorrow|Ojo en el mañana
+O vale lembra de você assim:|This is how the valley remembers you:|Así te recuerda el valle:
+Você escolhe as pessoas, mesmo quando sai caro.|You choose people, even when it costs you.|Eliges a las personas, aunque salga caro.
+Você escolhe a regra que protege todo mundo.|You choose the rule that protects everyone.|Eliges la regla que protege a todos.
+Você escolhe o que faz a vila crescer.|You choose what makes the village grow.|Eliges lo que hace crecer la aldea.
+Esperando você|Waiting for You|Esperándote
+O que você já decidiu|What You Already Decided|Lo que ya decidiste
+Ouvir as notícias|Hear the news|Escuchar las noticias
+Ouvir|Listen|Escuchar
+As consequências aparecem em #.|The consequences show up in #.|Las consecuencias llegan en #.
+Falar com #|Talk to #|Hablar con #
+O segundo ano|The Second Year|El segundo año
+As vinte e quatro lanternas estão acesas.|All twenty-four lanterns are lit.|Los veinticuatro faroles están encendidos.
+Terraços|Terraces|Terrazas
+Canais|Canals|Canales
+Terraços de Brasaluz|Emberlight Terraces|Terrazas de Brasaluz
+Canais de Brasaluz|Emberlight Canals|Canales de Brasaluz
+Elevador|Elevator|Ascensor
+Escada|Stairs|Escalera
+Sobe para os Terraços|Goes up to the Terraces|Sube a las Terrazas
+Desce para os Canais|Goes down to the Canals|Baja a los Canales
+Desce para a cidade|Goes down to the city|Baja a la ciudad
+Sobe para a cidade|Goes up to the city|Sube a la ciudad
+Subir no elevador|Take the elevator up|Subir en el ascensor
+Descer no elevador|Take the elevator down|Bajar en el ascensor
+Descer a escada|Go down the stairs|Bajar la escalera
+Subir a escada|Go up the stairs|Subir la escalera
+Acima dos telhados|Above the rooftops|Sobre los tejados
+Embaixo das ruas|Under the streets|Debajo de las calles
+Acima dos telhados: observatório, jardins, conselho e o cais dos balões.|Above the rooftops: observatory, gardens, council and the balloon dock.|Sobre los tejados: observatorio, jardines, consejo y el muelle de los globos.
+Embaixo das ruas: a feira que ninguém anuncia, barcos e a porta do Fosso.|Under the streets: the market nobody advertises, boats and the door to the Pit.|Debajo de las calles: la feria que nadie anuncia, barcos y la puerta del Foso.
+Astrônoma Lúcia|Astronomer Lúcia|Astrónoma Lúcia
+A estrela do dia|Star of the Day|La estrella del día
+Conselheiro Otávio|Councilor Otávio|Consejero Otávio
+As suas decisões|Your decisions|Tus decisiones
+Jardineiro Bento|Gardener Bento|Jardinero Bento
+Um presente por dia|One gift a day|Un regalo por día
+Balonista Zuri|Balloonist Zuri|Globista Zuri
+Viagem para as regiões|Travel to the regions|Viaje a las regiones
+Dona Sombra|Lady Shade|Doña Sombra
+Três ofertas por dia|Three offers a day|Tres ofertas por día
+Barqueira Nanã|Boatwoman Nanã|Barquera Nanã
+Barco para qualquer andar|Boat to any floor|Barco a cualquier piso
+Vigia Duarte|Watchman Duarte|Vigía Duarte
+A porta do Fosso|The door to the Pit|La puerta del Foso
+Dona Mia|Lady Mia|Doña Mia
+Perdeu os gatos|Lost her cats|Perdió los gatos
+Praça alta|High Square|Plaza alta
+Observatório|Observatory|Observatorio
+Jardins suspensos|Hanging Gardens|Jardines colgantes
+Conselho|Council|Consejo
+Cais dos balões|Balloon Dock|Muelle de los globos
+Cais norte|North Quay|Muelle norte
+Cais sul|South Quay|Muelle sur
+Feira de baixo|Under Market|Feria de abajo
+Ilha da lanterna|Lantern Isle|Isla del farol
+Atracadouro|Mooring|Atracadero
+O herói descansa, mas a jornada rende 60%|The hero rests, but the journey still earns 60%|El héroe descansa, pero el viaje rinde 60%
+Escolha uma constelação para seguir. Ela brilha por 6 horas, mesmo com o jogo fechado.|Choose a constellation to follow. It shines for 6 hours, even with the game closed.|Elige una constelación para seguir. Brilla por 6 horas, aun con el juego cerrado.
+A estrela de hoje é|Today's star is|La estrella de hoy es
+Seguir|Follow|Seguir
+Urso|Bear|Oso
+Barca|Boat|Barca
+Coroa|Crown|Corona
+Moeda|Coin|Moneda
+Muro|Wall|Muro
+Raposa|Fox|Zorro
+Volte amanhã|Come back tomorrow|Vuelve mañana
+"Sobrou da colheita de hoje. O herói pode comer e ganhar força, ou você guarda para o pet."|"Left over from today's harvest. The hero can eat it for strength, or you save it for the pet."|"Sobró de la cosecha de hoy. El héroe puede comerlo y ganar fuerza, o lo guardas para la mascota."
+"Planta apressada não dá flor. Amanhã tem mais."|"A rushed plant gives no flower. More tomorrow."|"Planta apurada no da flor. Mañana hay más."
+"Três coisas por dia. Pagou, levou, esqueceu meu nome."|"Three things a day. You pay, you take, you forget my name."|"Tres cosas por día. Pagas, llevas, olvidas mi nombre."
+Duas runas|Two runes|Dos runas
+Caíram de um carregamento.|They fell off a shipment.|Se cayeron de un cargamento.
+Item épico|Epic item|Objeto épico
+Sem nota, sem pergunta.|No receipt, no questions.|Sin factura, sin preguntas.
+Item mítico|Mythic item|Objeto mítico
+O dono anterior não vai reclamar.|The last owner won't complain.|El dueño anterior no va a reclamar.
+Três chaves|Three keys|Tres llaves
+Abrem masmorra. Não pergunte de quem.|They open dungeons. Don't ask whose.|Abren mazmorras. No preguntes de quién.
+Pesado na balança certa.|Weighed on an honest scale.|Pesado en la balanza correcta.
+Carta de recomendação|Letter of recommendation|Carta de recomendación
+Assinada por alguém importante.|Signed by someone important.|Firmada por alguien importante.
+Levado|Taken|Llevado
+Novas ofertas em #.|New offers in #.|Nuevas ofertas en #.
+Para onde?|Where to?|¿Adónde?
+"Todo canal dá em algum lugar. Alguns dão em lugar ruim."|"Every canal leads somewhere. Some lead somewhere bad."|"Todo canal lleva a algún lugar. Algunos llevan a un lugar malo."
+Os gatos da semana|Cats of the Week|Los gatos de la semana
+"Fugiram os cinco. Estão espalhados pelos três andares, eles adoram um canto escondido."|"All five ran off. They're scattered over the three floors, they love a hidden corner."|"Se escaparon los cinco. Están repartidos por los tres pisos, adoran un rincón escondido."
+Gatos da semana: # de 5.|Cats of the week: # of 5.|Gatos de la semana: # de 5.
+Em casa|Home|En casa
+Pegar #|Pick up #|Agarrar a #
+# voltou para casa. # de 5|# is back home. # of 5|# volvió a casa. # de 5
+Todos em casa|Everyone Home|Todos en casa
+Os cinco voltaram. Na segunda eles fogem de novo, claro.|All five are back. On Monday they run off again, of course.|Volvieron los cinco. El lunes se escapan de nuevo, claro.
+Uma decisão espera você|A decision awaits you|Una decisión te espera
+Conhecer os Terraços|Visit the Terraces|Conocer las Terrazas
+Conhecer os Canais|Visit the Canals|Conocer los Canales
+Estrela do dia|Star of the day|Estrella del día
+Os três andares da capital|The three floors of the capital|Los tres pisos de la capital`;

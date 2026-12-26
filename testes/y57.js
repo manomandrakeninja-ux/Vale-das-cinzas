@@ -1,0 +1,3 @@
+const fs=require('fs');const sv=JSON.parse(fs.readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null;S.x.vil&&(S.x.vil.p=1e18);S.x.ab8.todas=1;for(const z of ORD)S.best[z]=S.max[z]=9},sv.g);await p.waitForTimeout(1500);let k=1;
+for(const t of ['eq','hab','tal','rel','mon']){await p.evaluate(t=>{Telas.sub.heroi=t;Telas.aba=null;Telas.abre('heroi')},t);await p.waitForTimeout(500);await p.evaluate(()=>{$('folha').style.maxHeight='none';const c=$('fcorpo');c.style.maxHeight='none'});console.log(t,await p.evaluate(()=>$('fcorpo').innerText.trim().split(/\s+/).length+' palavras, altura '+$('fcorpo').scrollHeight));await s(k++)}};

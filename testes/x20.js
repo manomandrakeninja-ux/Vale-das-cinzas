@@ -1,0 +1,12 @@
+const fs=require('fs');const sv=JSON.parse(fs.readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null;S.x.vil&&(S.x.vil.p=1e18);S.x.ab8.todas=1;for(const z of ORD)S.best[z]=S.max[z]=9;aberto=()=>true;A.idi7?A.idi7('en'):0;S.x.cfg.id='en';if(typeof idi7==='function')idi7('en')},sv.g);await p.waitForTimeout(3500);
+const r=await p.evaluate(async()=>{const W=new Set(),PT=/[ãõçâêôàáéíóú]|\b(de|do|da|dos|das|um|uma|os|as|para|com|não|você|por|que|em|no|na|seu|sua|ou|mais|sem)\b/i,ve=()=>{const w=document.createTreeWalker($('jogo'),4);let n;while(n=w.nextNode()){const t=n.textContent.trim();if(t.length>2&&PT.test(t)&&n.parentElement.offsetParent)W.add(t)}},sl=t=>new Promise(r=>setTimeout(r,t)),go=async f=>{try{f()}catch(e){W.add('ERRO '+e.message)}await sl(220);ve()};
+ await go(()=>A.menu8());for(const g of GR9)for(const t of g[3])await go(()=>{Telas.aba=null;$('modal').firstChild&&Telas.modal('');A.g9(t[2])});
+ for(const c of['monge','druida']){await go(()=>{S.cls=c;calc();Telas.aba=null;Telas.sub.heroi='hab';Telas.abre('heroi')});await go(()=>{A.sec9('heroi:hab~Outros poderes');Telas.folha()});await go(()=>{A.sec9('heroi:hab~Especialista');Telas.folha()})}
+ for(const u of['eq','vis','grp','rel'])await go(()=>{Telas.aba=null;Telas.sub.heroi=u;Telas.abre('heroi')});
+ for(const u of['Conjuntos prontos','Runas','Recursos'])await go(()=>{Telas.sub.heroi='eq';A.sec9('heroi:eq~'+u);Telas.aba=null;Telas.abre('heroi')});
+ for(const u of['alto9','capital','baixo9'])await go(()=>{Telas.aba=null;Telas.sub.cap7=u;Telas.abre('cap7')});
+ for(const a of['astro9','jard9','negro9','barco9','gatos9'])await go(()=>A[a]());await go(()=>{Telas.modal('');A.astr9(tresE()[0])});
+ for(const k of['alto9','baixo9','capital'])await go(()=>{Telas.modal('');vaiAnd9(k);Telas.luta()});await go(()=>{npc7=null;H.x=AND9.capital.p[0].x;H.z=AND9.capital.p[0].z;tick(.05);Telas.luta()});saiCap();
+ await go(()=>{S.x.dil9={floresta:{e:0,h:agora()-5e8,f:1},deserto:{e:1,h:agora()-5e8},gelo:{e:1,h:agora()},vulcao:{e:0,h:agora()},mar:{e:0,h:agora()}};A.rumo9()});await go(()=>fimD9());await go(()=>{Telas.modal('');A.fosso9()});await go(()=>{Telas.aba=null;Telas.abre('manual')});for(const k of MAN5.map(q=>q[0]))await go(()=>{A.man5?A.man5(k):0});
+ return[...W]});fs.writeFileSync('/tmp/faltam.txt',r.join('\n'));console.log(r.length);await s(1)};

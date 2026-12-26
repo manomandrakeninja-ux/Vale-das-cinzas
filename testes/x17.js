@@ -1,0 +1,1 @@
+module.exports=async(p,s)=>{console.log(await p.evaluate(()=>ORD.map(z=>z+':'+BIOMAS[z].n).join('; ')+' || '+Object.keys(Mundo.areas).join(',')+' || '+JSON.stringify(Object.keys(REGRA))));await s(1)};

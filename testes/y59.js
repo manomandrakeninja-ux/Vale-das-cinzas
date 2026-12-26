@@ -1,0 +1,3 @@
+const fs=require('fs');const sv=JSON.parse(fs.readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null;S.x.vil&&(S.x.vil.p=1e18);S.x.ab8.todas=1},sv.g);await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>{const o=[];Telas.aba=null;A.avdes();o.push('1 '+Telas.aba);o.push(A.avdes.toString().slice(0,200));Telas.aba=null;A.g9('avdes');o.push('2 '+Telas.aba);o.push(trancN8('avdes'));return o.join('\n')}));await p.evaluate(()=>{Telas.aba=null;Telas.abre('pets')});await p.waitForTimeout(400);await s(1)};

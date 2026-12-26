@@ -3,5 +3,5 @@ module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv
 await p.evaluate(()=>{{const d=Date.now.bind(Date),o=((.3-horaDia()+1)%1)*DIA*1000;Date.now=()=>d()+o}A.and9i('capital~0')});await Q(26);await s(k++);await p.evaluate(()=>{A.and9i('capital~1')});await Q(26);await s(k++);
 await p.evaluate(()=>{A.and9('alto9')});await Q(40);await s(k++);for(const q of[[0,4],[0,-17],[-17,6],[17,6],[4,17]])await vai(...q);
 await p.evaluate(()=>{A.and9('baixo9')});await Q(40);await s(k++);for(const q of[[-9,-7],[3,-7.4],[19,-7.6],[0,3],[-13,3],[6,9]])await vai(...q);
-return;
+
 console.log(await p.evaluate(()=>{const l=[];for(const q of gat9()){l.push(q.q.join(','))}const f=GAT9L.filter(([k,x,z])=>{const d=k==='alto9'?dAlto9(x,z):k==='baixo9'?dBaixo9(x,z):Math.hypot(x,z)<46;return!d}).join('|');const pf=[];for(const k in AND9)for(const q of AND9[k].p){if(k!=='capital'&&!(k==='alto9'?dAlto9:dBaixo9)(q.x,q.z))pf.push(q.n)}Telas.modal('');vaiAnd9('capital');A.astr9(tresE()[0]);const r=[];for(const[k,x,z]of GAT9L.filter(q=>q[0]==='capital')){const v=livra7(x,z,.35,'capital');r.push([x,z,Math.hypot(v[0]-x,v[1]-z).toFixed(2)].join(','))}return JSON.stringify({l,f,pf,r,k:S.x.cid9})}))};
