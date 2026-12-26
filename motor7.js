@@ -2,7 +2,7 @@
 // Tudo em unidades: 1 = um golpe comum. Assim, amigos de níveis diferentes lutam juntos.
 (function(R_){
 const R=Math.random,rnd=(a,b)=>a+R()*(b-a),pick=l=>l[R()*l.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,di=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),r2=v=>Math.round(v*100)/100;
-const CLA={guerreiro:[1,.72,3],arqueiro:[1,1.12,9],mago:[1,1.15,9],templario:[.95,.8,3],assassino:[1.08,.96,3],necro:[1,1.1,9]}; // dano dado, dano levado, alcance
+const CLA={guerreiro:[1,.72,3],arqueiro:[1,1.12,9],mago:[1,1.15,9],templario:[.95,.8,3],assassino:[1.08,.96,3],necro:[1,1.1,9],monge:[1.02,.88,3],druida:[.98,1.02,8]}; // dano dado, dano levado, alcance
 const RAID=[
  {k:'fornalha',n:'Fornalha do Dragão',ar:'raideA',b:[['golem','Vigia da Fornalha',['areas','foco','cristais']],['orc','General Tição',['marcas','sopro','foco']],['dragona','Ignar, a Primeira Brasa',['areas','marcas','elo','sopro','onda']]]},
  {k:'inverno',n:'Trono do Inverno',ar:'raideB',b:[['urso','Avó das Neves',['onda','foco','maldicao']],['boneco','Os Espelhos de Gelo',['cristais','elo','areas']],['rei','Halvor, o Rei Sem Sono',['marcas','maldicao','onda','cristais','foco']]]},
@@ -23,6 +23,7 @@ const PECAS=['brasacorona','manoplas','couraca7','passo7','colar7','anel7','lami
 const uni=(p,i=0,t=0)=>({id:p.id,n:p.n||p.nome||'?',cls:CLA[p.cls]?p.cls:'guerreiro',pap:p.pap||'dano',lvl:p.lvl||1,bot:p.bot?1:0,x:0,z:0,a:0,hp:1,t,mt:0,rev:0,cd:rnd(.3,1),cap:6,ca:.5,gd:0,rl:0,cdr:0,am:0,dn:0,cu:0,pr:0,mo:0,ab:0,an:0,g:0,mal:0,wx:0,wz:0});
 class Base{
  constructor(ps){this.u=new Map();this.T=0;this.ev=[];this.hz=[];this.hi=1;this.fim=null;ps.forEach((p,i)=>this.u.set(p.id,uni(p,i,p.t||0)))}
+ vivosT(t){let n=0;for(const u of this.u.values())if(u.t===t)n++;return n}
  vivos(t){const l=[];for(const u of this.u.values())if(u.hp>0&&(t===undefined||u.t===t))l.push(u);return l}
  diz(k,o={}){this.ev.push([k,o]);if(this.ev.length>40)this.ev.shift()}
  // vem do aparelho: posição, defesa, rolamento. O alcance e o ritmo são conferidos aqui
@@ -89,8 +90,8 @@ class Raide extends Base{
 }
 // ---------- campo de batalha, castelo e duelo do torneio ----------
 class Campo extends Base{
- constructor(o){super(o.ps);this.k='campo';this.m=o.m||'campo';this.o=o;this.R=this.m==='duelo'?11:21;this.p=[0,0];this.dur=this.m==='duelo'?75:this.m==='castelo'?300:270;this.espera=5;this.meta=200;
-  this.bd=this.m==='campo'?[[-13,0],[0,0],[13,0]].map(([x,z])=>({x,z,d:-1,v:0})):this.m==='castelo'?[{x:0,z:-14,d:1,v:0}]:[];this.por=this.m==='castelo'?{x:0,z:-3,hp:1,max:this.vivos(0).length*16+10}:null;for(const u of this.u.values())this.nasce(u)}
+ constructor(o){super(o.ps);this.k='campo';this.m=o.m||'campo';this.o=o;this.R=this.m==='duelo'?11:21;this.p=[0,0];this.dur=this.m==='duelo'?75:this.m==='castelo'?300:270;this.espera=5;this.gr=Math.max(this.vivosT(0),this.vivosT(1));this.meta=this.gr>5?400:200;
+  this.bd=this.m==='campo'?[[-13,0],[0,0],[13,0],...(this.gr>5?[[-9,10],[9,-10]]:[])].map(([x,z])=>({x,z,d:-1,v:0})):this.m==='castelo'?[{x:0,z:-14,d:1,v:0}]:[];this.por=this.m==='castelo'?{x:0,z:-3,hp:1,max:this.vivos(0).length*16+10}:null;for(const u of this.u.values())this.nasce(u)}
  nasce(u){const s=u.t?-1:1;u.hp=1;u.mt=0;const z=this.m==='duelo'?5:this.m==='castelo'?u.t?-10:17:17;u.x=this.m==='duelo'?0:rnd(-5,5);u.z=s*z*(this.m==='castelo'?1:1);if(this.m==='castelo'&&u.t)u.z=-18+rnd(0,2);u.tp=this.T-9;u.a=s>0?Math.PI:0;u.rl=this.T+1.5;this.diz('volta',{i:u.id,x:r2(u.x),z:r2(u.z)})}
  bate(id,al,q){const u=this.u.get(id);if(!u||u.hp<=0||this.espera>0||this.fim||!(q>0))return;q=this.orc(u,q,9,4.6)*CLA[u.cls][0];if(al==='p'){const p=this.por;if(!p||p.hp<=0||u.t||di(p,u)>12.5)return;p.hp-=q/p.max;u.dn+=q;if(p.hp<=0){p.hp=0;this.diz('msg',{m:'O portão caiu! Tomem o trono!'});this.diz('porta')}return}
   const o=this.u.get(al);if(!o||o.hp<=0||o.t===u.t||di(o,u)>13)return;if(o.rl>this.T)return this.diz('esq',{i:o.id});let d=q*.047*CLA[o.cls][1]*(o.pap==='tanque'?.7:1);if(o.gd>this.T){o.pr+=d*.6;d*=.4;if(R()<.2)this.diz('esq',{i:o.id})}o.hp-=d;u.dn+=q;o.ul=u.id;this.diz('gol',{d:u.id,p:o.id,f:r2(d)});if(o.hp<=0){o.hp=0;o.mo++;o.mt=this.m==='duelo'?99:this.m==='castelo'?(o.t?8:5):7;u.ab++;this.p[u.t]+=this.m==='campo'?4:0;this.diz('caiu',{i:o.id,n:o.n,f:u.n,q:u.id})}}

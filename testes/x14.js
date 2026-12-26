@@ -1,0 +1,5 @@
+const fs=require('fs');const src=fs.readFileSync('y48.js','utf8');
+module.exports=async(p,s)=>{const m={exports:{}};const i=src.indexOf("await p.evaluate(()=>{Mundo.qual(1)");new Function('module','require',src.slice(0,i)+'}')(m,require);await m.exports(p,s);
+await p.evaluate(()=>{Mundo.qual(1);MX9=0;NG=8});for(let r=0;r<4;r++){for(let i=0;i<60;i++){await p.evaluate(()=>{tt9+=.05;Mundo.quadro(.05)});await p.waitForTimeout(10)}}
+console.log(await p.evaluate(()=>[...Mul9.gente.values()].map(v=>{const l=Mul9.looks.get(JSON.stringify([v.p.cls,v.p.eq,v.p.ap]));return v.p.id+' '+v.p.cls+' i'+l.i+' vi'+l.p.eq.peito.vi+' ok'+l.ok}).join('\n')));
+const d=await p.evaluate(()=>{const n=1024,rt=new T.WebGLRenderTarget(n,n),c=new T.Scene(),cm=new T.OrthographicCamera(-1,1,1,-1,.1,5);cm.position.z=2;c.background=new T.Color('#557755');const q=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:Mul9.tex.texture,transparent:true}));c.add(q);const cv=document.createElement('canvas');cv.width=cv.height=n;Mundo.fxi.rend(rt,c,cm,cv);return cv.toDataURL()});fs.writeFileSync('k9.png',Buffer.from(d.split(',')[1],'base64'))};

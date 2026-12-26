@@ -1,5 +1,5 @@
 // Guarda o jogo no aparelho para abrir mais rápido e jogar solo sem internet.
-const C='vale-6d983493',PESADO=/\/(p|i|s)\/|three\.min\.js$/;
+const C='vale-34df9b9c',PESADO=/\/(p|i|s)\/|three\.min\.js$/;
 self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin&&!/fonts\.g|jsdelivr/.test(u.host)||/servidor\.json|\/painel|\/ws/.test(u.pathname))return;
  const rede=()=>fetch(q).then(r=>{if(r.ok||r.type==='opaque'){const c=r.clone();caches.open(C).then(k=>k.put(q,c))}return r});

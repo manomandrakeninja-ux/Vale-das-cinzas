@@ -10,7 +10,7 @@ const AB8={
  enc7:[13,'Encomendas','carta','A cidade pede material e paga mais que o mercado.','encom7',['encom7']],
  rai7:[14,'Raides','torre','Chefes enormes para vencer em grupo. Se faltar gente, parceiros completam.','raides7',['raides7','rde7']],
  vei7:[15,'Veio raro','m_estelar','A cada 30 minutos, um minério especial aparece em uma região.','of7',['irv7']],
- pvp7:[16,'Campo de batalha','aventura','Cinco contra cinco, com a mesma força para todos.','pvp7',['pvp7','camp7']],
+ pvp7:[16,'Campo de batalha','aventura','Oito contra oito, com a mesma força para todos.','pvp7',['pvp7','camp7']],
  vis7:[17,'Ateliê Real','heroi','Auras, rastros e molduras. Só aparência.','visual7',['visual7']],
  cac7:[18,'Cabeças a prêmio','k_alv','Três procurados por dia, cada um com uma classe.','caca7',['caca7','cacv7']],
  loj7:[19,'Sua loja','ouro','Venda material e peças, mesmo com o jogo fechado.','lojas7',['lojas7','merc7','leil7']],
