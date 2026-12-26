@@ -6,7 +6,7 @@ const base=async(p,o={})=>{if(await p.$('.ini [data-a=comeca]'))await p.click('[
 const joga=async(p,s,ini,fim)=>{await base(p,{pd:0,hist:ini,lvl:150});let k=1;const out=[];
 await p.evaluate(i=>{for(const k in PREDIOS)S.pd[k]=0;for(const q in BIOMAS){S.best[q]=S.max[q]=1;S.fase[q]=1}S.montas={};S.x.gt.f={};for(const k in S.x.gt.f)0;S.x.gt.f.fim=1;S.lvl=+(0||350);S.eq={};S.hist=0;
  // recompõe o que as missões anteriores exigiam
- for(let j=0;j<i;j++){const q=HIST[j];const pk=/^(Erga|Reconstrua)/.test(q.o)&&Object.keys(PREDIOS).find(k=>q.o.includes(PREDIOS[k].n));if(pk)S.pd[pk]=1;const f=/fase (\d+)/.exec(q.o);if(f&&q.z){S.best[q.z]=Math.max(S.best[q.z],+f[1]+1);S.max[q.z]=S.fase[q.z]=S.best[q.z]}if(/montaria$/.test(q.o))S.montas.cavalo=1;if(/voa/.test(q.o))S.montas.grifo=1}
+ for(let j=0;j<i;j++){const q=HIST[j];const pk=/^(Erga|Construa|Reconstrua)/.test(q.o)&&Object.keys(PREDIOS).find(k=>q.o.includes(PREDIOS[k].n));if(pk)S.pd[pk]=1;const f=/fase (\d+)/.exec(q.o);if(f&&q.z){S.best[q.z]=Math.max(S.best[q.z],+f[1]+1);S.max[q.z]=S.fase[q.z]=S.best[q.z]}if(/montaria$/.test(q.o))S.montas.cavalo=1;if(/voa/.test(q.o))S.montas.grifo=1}
  levaDano=()=>{};S.hist=i;S.ouro=1e9;for(const z of ORD)for(const r of BIOMAS[z].rec)S[r]=1e6;for(const r of['po','cristal','trigo','runa'])S[r]=1e6;if(S.zona&&!aberto(S.zona))S.zona='floresta';vaiPara('floresta',S.fase.floresta);calc();H.hp=H.st.hp;for(const k in S.sk||{})0},ini);
 const n=await p.evaluate(()=>HIST.length);
 for(let i=ini;i<Math.min(n,fim+1);i++){const r={i};

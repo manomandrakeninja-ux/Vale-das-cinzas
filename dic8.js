@@ -25,7 +25,7 @@ Fique perto. Eles se apegam ao primeiro rosto.|Stay close. They cling to the fir
 Choque um ovo|Hatch an egg|Incuba un huevo
 Do seu jeito|Your own way|A tu manera
 Lutar é fácil. Difícil é decidir como.|Fighting is easy. Deciding how is hard.|Luchar es fácil. Lo difícil es decidir cómo.
-Gaste 3 pontos de talento|Spend 3 talent points|Gasta 3 puntos de talento
+Gaste 2 pontos de talento|Spend 3 talent points|Gasta 3 puntos de talento
 O maior do bando|The biggest of the pack|El más grande de la manada
 Um bicho enorme guarda a trilha.|A huge creature guards the trail.|Una criatura enorme guarda el sendero.
 Vença a fase 5 da floresta|Beat stage 5 of the forest|Supera la fase 5 del bosque
@@ -34,7 +34,7 @@ Viajantes viram a fumaça da chaminé e pararam para perguntar.|Travelers saw th
 Reconstrua a Guilda|Rebuild the Guild|Reconstruye el Gremio
 Vizinhos|Neighbors|Vecinos
 A Vila Musgo também perdeu muito. Comece pela serraria deles.|Moss Village lost a lot too. Start with their sawmill.|Aldea Musgo también perdió mucho. Empieza por su aserradero.
-Erga a Serraria na Vila Musgo|Build the Sawmill in Moss Village|Levanta el Aserradero en Aldea Musgo
+Construa a Serraria na Vila Musgo|Build the Sawmill in Moss Village|Levanta el Aserradero en Aldea Musgo
 Moeda na praça|Coins in the square|Monedas en la plaza
 Onde há pão, há quem venda pão.|Where there is bread, someone sells bread.|Donde hay pan, hay quien venda pan.
 Reconstrua o Mercado|Rebuild the Market|Reconstruye el Mercado
@@ -49,7 +49,7 @@ Do outro lado, calor, silêncio e pegadas grandes demais.|On the other side, hea
 Chegue à fase 3 do deserto|Reach stage 3 of the desert|Llega a la fase 3 del desierto
 Fundo da mina|Bottom of the mine|El fondo de la mina
 Os mineiros do Oásis viram quem levou o fogo. Só falam depois de voltar ao trabalho.|The Oasis miners saw who took the fire. They only talk once they are back at work.|Los mineros del Oasis vieron quién se llevó el fuego. Solo hablan si vuelven al trabajo.
-Erga a Mina no Oásis Dourado|Build the Mine in Golden Oasis|Levanta la Mina en Oasis Dorado
+Construa a Mina no Oásis Dourado|Build the Mine in Golden Oasis|Levanta la Mina en Oasis Dorado
 A coroa roubada|The stolen crown|La corona robada
 "Tinha uma coroa de brasa e ferrões." O Escorpião-Rei sabe o nome de quem deu a ordem.|"It had a crown of embers and stingers." The Scorpion King knows who gave the order.|"Tenía una corona de brasas y aguijones." El Rey Escorpión sabe quién dio la orden.
 Vença o Escorpião-Rei, na fase 10 do deserto|Defeat the Scorpion King, at stage 10 of the desert|Vence al Rey Escorpión, en la fase 10 del desierto
@@ -61,7 +61,7 @@ A runa de gelo acendeu sozinha. Do outro lado, alguém sopra uma fogueira apagad
 Viaje aos Picos de Gelo|Travel to the Ice Peaks|Viaja a los Picos de Hielo
 Vila Floco|Flake Village|Aldea Copo
 Eles queimam móveis para passar a noite. "O Rei prometeu trazer fogo", dizem. "E trouxe. O seu."|They burn furniture to get through the night. "The King promised fire," they say. "And he brought it. Yours."|Queman muebles para pasar la noche. "El Rey prometió traer fuego", dicen. "Y lo trajo. El tuyo."
-Erga o Curtume na Vila Floco|Build the Tannery in Flake Village|Levanta la Curtiduría en Aldea Copo
+Construa o Curtume na Vila Floco|Build the Tannery in Flake Village|Levanta la Curtiduría en Aldea Copo
 Sela e coragem|Saddle and courage|Silla y coraje
 As trilhas são longas demais a pé. Tomé forjou estribos.|The trails are too long on foot. Tomé forged stirrups.|Los senderos son demasiado largos a pie. Tomé forjó estribos.
 Consiga uma montaria|Get a mount|Consigue una montura
@@ -1564,4 +1564,21 @@ Uma vez por dia, escolha outra entre três.|Once a day, pick another one out of 
 Escolher|Choose|Elegir
 Tarefas do dia #|Daily tasks #|Tareas del día #
 Completar todas rende uma runa.|Completing all of them gives a rune.|Completarlas todas da una runa.
-Pedidos|Requests|Pedidos`;
+Pedidos|Requests|Pedidos
+Força|Power|Fuerza
+Vista a sua arma nova|Equip your new weapon|Equipa tu arma nueva
+Colha 2 plantas|Harvest 2 plants|Cosecha 2 plantas
+Vestir os melhores (#)|Wear the best (#)|Ponerse los mejores (#)
+Vestir os melhores|Wear the best|Ponerse los mejores
+Você já veste o melhor que tem|You already wear your best|Ya llevas lo mejor que tienes
+# de #|# of #|# de #
+A vila pegou fogo. Escolha um herói para reconstruir tudo!|The village burned down. Choose a hero to rebuild it all!|La aldea se quemó. ¡Elige un héroe para reconstruirlo todo!
+Fácil|Easy|Fácil
+Vamos lá!|Let's go!|¡Vamos!
+Ver a história|See the story|Ver la historia
+Na sua vila|In your village|En tu aldea
+Na sua fazenda|At your farm|En tu granja
+No botão Herói|Hero button|En el botón Héroe
+No botão Pets|Pets button|En el botón Mascotas
+Construir sozinho quando tiver tudo|Build by itself when I have everything|Construir solo cuando tenga todo
+Mão|Hand|Mano`;

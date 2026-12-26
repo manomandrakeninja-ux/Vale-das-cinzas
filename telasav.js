@@ -50,7 +50,7 @@ const Cena=(()=>{let nina=null,cab=null,fer=null,car=null,gai=null,dra=null,cor=
  const prende=(ps,y,z=0)=>{const b=cabeca();if(!b)return null;const m=malha(ps),s=new T.Vector3();b.getWorldScale(s);m.scale.setScalar(1/s.x);m.position.set(0,y/s.x,z/s.x);b.add(m);return m};
  return{limpa(){fer=tira(fer);cor=tira(cor);cic=tira(cic);asa=tira(asa);tm=0;sz=''},
  quadro(dt,luta,x0){const x=S.x;if(!S.cls)return;const hv=X().heroi();
-  if(x.comp.on&&!nina){nina=ninaM();X().cena.add(nina)}if(nina){nina.visible=luta;if(luta)segue(nina,x0,1.9,dt)}
+  if(x.comp.on&&!nina){nina=ninaM();X().cena.add(nina)}if(nina){window.nina9=luta?nina:null;nina.visible=luta;if(luta)segue(nina,x0,1.9,dt)}
   const cb=x.cabra&&S.fz.an.find(a=>a.i===x.cabra);if(cb&&!cab){cab=VOXB.cabra(cb.ra);X().cena.add(cab)}else if(!cb&&cab)cab=tira(cab);if(cab){cab.visible=luta;if(luta)segue(cab,x0,-1.9,dt)}
   // fera
   const on=H.buff.fera>0;if(on&&!fer){const k=FERA[S.cls][0],o=GL.mob(k);if(o){fer=o;o.scale.setScalar(k==='gaviao'?1.25:1.15);X().cena.add(o)}}else if(!on&&fer)fer=tira(fer);if(fer&&hv){hv.visible=false;fer.visible=luta;fer.position.set(x0+H.x,0,H.z);fer.rotation.y=hv.rotation.y;X().anima(fer,performance.now()/1000,H.anda,H.gesto,dt,{corre:1})}
