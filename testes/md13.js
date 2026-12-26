@@ -1,0 +1,1 @@
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');console.log(await p.evaluate(()=>[...ORD,'secreto'].map(z=>z+': '+Object.entries(BICHOS).filter(([k,b])=>b.b===z).map(([k,b])=>[k,b.n,b.m||'',b.chefe?'CHEFE':'','hp'+b.hp,'d'+b.d,'v'+b.v,'f'+(b.f||0),b.noite?'noite':'',b.el||'',b.a,JT8[b.m||k]||JT8[k]||''].filter(x=>x!=='').join('/')).join(' | ')).join('\n')))};
