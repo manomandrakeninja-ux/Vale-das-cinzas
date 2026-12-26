@@ -1,0 +1,3 @@
+const fs=require('fs');const sv=JSON.parse(fs.readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null;S.x.vil&&(S.x.vil.p=1e18);S.x.ab8.todas=1;for(const z of ORD){S.best[z]=S.max[z]=9};const a0=aberto;aberto=()=>true},sv.g);await p.waitForTimeout(1500);let k=1;
+const L=(process.env.ZS||'floresta,deserto,gelo,ruinas,cogumelos,casa').split(',');for(const z of L){await p.evaluate(z=>{if(z==='casa')return Mundo.poeVista('casa');Mundo.poeVista('luta');vaiPara(z,5);S.trecho=5;inicioTrecho();for(let i=0;i<60;i++)tick(.05)},z);await p.waitForTimeout(900);await s(k++)}};

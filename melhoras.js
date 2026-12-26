@@ -23,7 +23,7 @@ function ligaSons(){junta1('ataca',()=>{const s=SCL[S.cls];Audio3.toca(R()<.5?s[
  junta1('morre',m=>{if(Mundo.vista!=='luta')return;Audio3.toca({geleia:'mat_slime_01',fagulha:'mat_slime_01',sapao:'mat_slime_01',mumia:'mat_bone_01',lodo:'mat_bone_01',golem:'mat_stone_01',cacto:'mat_stone_01',estatua:'mat_stone_01',boneco:'mat_stone_01'}[m.k]||'mat_flesh_01',.4,1,.08);if(m.chefe){Audio3.rosno(m,1);vibra(90)}else if(R()<.35)Audio3.rosno(m,1)});
  junta1('carga',m=>{Audio3.toca('telegraph_slam_01',.7);});junta1('estouro',()=>{Audio3.toca('slam_01',.9);vibra(60)});
  junta1('caiu',()=>vibra(200));junta1('levou',()=>{if(H.hp<H.st.hp*.25)vibra(12)})}
-const acordou=m=>{if(Mundo.vista!=='luta')return;if(m.k==='dragona')Audio3.toca('dragon_roar',.8);else Audio3.rosno(m);if(m.chefe)fx('acorda7',m)};
+let acordou=m=>{if(Mundo.vista!=='luta')return;if(m.k==='dragona')Audio3.toca('dragon_roar',.8);else Audio3.rosno(m);if(m.chefe)fx('acorda7',m)};
 // ---------- combate: marca no chão, esquiva, fonte do dano e causa da morte ----------
 let DPS={},dpsT=0;const DAN8=[];
 function esquiva(x,z){if(H.esqC>0||H.morto>0)return false;let a;if(x===undefined){const m=mobs.find(q=>q.alv);a=(m?Math.atan2(H.x-m.x,H.z-m.z):H.ang)+(R()<.5?1.2:-1.2)}else a=Math.atan2(x-H.x,z-H.z);H.dash={a,t:.26};H.esqC=2.6;H.inv=.5;Audio3.toca('dodge_01',.5);return true}
