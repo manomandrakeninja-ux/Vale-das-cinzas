@@ -4,7 +4,7 @@ const SLOTS={arma:'Arma',elmo:'Elmo',peito:'Armadura',botas:'Botas',amuleto:'Amu
 // nível em que cada lugar abre, e quanto a peça pesa em [ataque, vida]
 const SLV={mao2:8,luvas:12,anel:16,cinto:20,anel2:26},PESO_S={arma:[1,0],elmo:[0,3.2],peito:[0,3.2],botas:[0,3.2],amuleto:[.35,1.6],mao2:[.16,1.2],luvas:[.14,.6],anel:[.13,.3],anel2:[.13,.3],cinto:[.05,1.3]};
 const NOMES={
- arma:{guerreiro:['Espada','Machado','Montante'],arqueiro:['Arco','Arco longo','Besta'],mago:['Cajado','Varinha','Orbe'],templario:['Martelo'],assassino:['Adaga'],necro:['Foice']},
+ arma:{guerreiro:['Espada','Machado','Montante'],arqueiro:['Arco','Arco longo','Besta'],mago:['Cajado','Varinha','Orbe'],templario:['Martelo'],assassino:['Adaga'],necro:['Foice'],monge:['Bastão'],druida:['Cajado']},
  elmo:['Elmo','Capuz','Coroa'],peito:['Couraça','Túnica','Peitoral'],botas:['Botas','Grevas','Sandálias'],amuleto:['Amuleto','Anel','Talismã'],mao2:['Escudo'],luvas:['Luvas'],anel:['Anel'],cinto:['Cinto'],anel2:['Anel']};
 const SUFIXO=[['de treino','de viajante','de latão'],['do vale','de ferro','do lenhador'],['da mata','do caçador','das runas'],['da tempestade','dos ancestrais','do eclipse'],['da Primeira Brasa','do Rei Esquecido','do Fim da Noite'],['do Primeiro Fogo','da Última Estrela','de Antes do Vale']];
 const ATR={dano:'Dano',vida:'Vida',crit:'Chance crítica',critd:'Dano crítico',vel:'Velocidade de ataque',def:'Defesa',regen:'Regeneração',esq:'Esquiva',chefe:'Dano em chefes',ouro:'Ouro',xp:'Experiência',sorte:'Sorte no loot',rec:'Recursos',off:'Ganho offline'};
@@ -22,10 +22,14 @@ const CLS={
   sk:[{n:'Onda sagrada',d:'Fere em volta e cura um pouco',cd:7,lv:1},{n:'Martelo celeste',d:'Um martelo de luz atordoa o grupo',cd:11,lv:5},{n:'Bênção',d:'Cura muito e cria um escudo',cd:20,lv:12},{n:'Julgamento',d:'Colunas de luz caem em todos',cd:50,lv:18}]},
  assassino:{n:'Assassino',d:'Duas lâminas, muito crítico e pouca vida.',atk:.93,hp:1.36,int:.62,alc:1.7,cor:'#a03ae0',
   sk:[{n:'Leque de adagas',d:'Lâminas para todos os lados',cd:7,lv:1},{n:'Passo sombrio',d:'Surge atrás do alvo com um golpe mortal',cd:9,lv:5},{n:'Fumaça',d:'Atordoa em volta e acelera os golpes',cd:18,lv:12},{n:'Mil Cortes',d:'Sombras cortam todos de uma vez',cd:46,lv:18}]},
+ monge:{n:'Monge',d:'Bastão, chute e palma: bate rápido e devolve em dobro.',atk:.92,hp:1.4,int:.66,alc:1.9,cor:'#1fa89c',sem:1,
+  sk:[{n:'Palma do trovão',d:'Acerta e empurra todos em volta',cd:7,lv:1},{n:'Voadora',d:'Um chute que cruza o campo e atordoa',cd:9,lv:5},{n:'Respiração',d:'Cura e acelera os golpes',cd:19,lv:12},{n:'Palma do Céu',d:'Uma mão dourada desce das nuvens',cd:48,lv:18}]},
+ druida:{n:'Druida',d:'Chama raízes, cura e vira urso quando aperta.',atk:1.02,hp:1.04,int:1.02,alc:5.5,cor:'#7fa82e',sem:1,
+  sk:[{n:'Raízes',d:'Brotam do chão e prendem o bando',cd:8,lv:1},{n:'Enxame',d:'Vespas picam quatro inimigos',cd:9,lv:5},{n:'Seiva',d:'Cura agora e continua curando',cd:20,lv:12},{n:'Fúria da Mata',d:'Uma árvore antiga se levanta e esmaga tudo',cd:50,lv:18}]},
  necro:{n:'Necromante',d:'Rouba vida e põe os mortos para trabalhar.',atk:1.08,hp:.96,int:1.05,alc:5.5,cor:'#4ae08a',
   sk:[{n:'Ossos em flor',d:'Ossos brotam do chão em área',cd:8,lv:1},{n:'Dreno',d:'Puxa a vida de três inimigos',cd:9,lv:5},{n:'Servos',d:'Dois mortos lutam por 12 segundos',cd:20,lv:12},{n:'Legião',d:'Um exército de almas atravessa o campo',cd:52,lv:18}]}};
 // classe parecida, usada onde só importa se luta de perto ou de longe
-const BASEC={guerreiro:'guerreiro',arqueiro:'arqueiro',mago:'mago',templario:'guerreiro',assassino:'guerreiro',necro:'mago'};
+const BASEC={guerreiro:'guerreiro',arqueiro:'arqueiro',mago:'mago',templario:'guerreiro',assassino:'guerreiro',necro:'mago',monge:'guerreiro',druida:'mago'};
 
 // Bichos: hp/dano/ouro são multiplicadores; "noite" deixa mais comum à noite; "a" é o bônus da carta.
 const BICHOS={

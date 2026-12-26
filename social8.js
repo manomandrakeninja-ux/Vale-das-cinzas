@@ -1,7 +1,7 @@
 // Pacote 8: desempenho dos aparelhos e onde os jogadores param de jogar.
 'use strict';
 const path=require('path'),crypto=require('crypto');
-module.exports=(X,SOC,D,F,G,aj)=>{const{contas,on,guarda,texto,nu,le,fala,todos,limite,dia,semana,teste,log,cfg}=X,{cx,gDe}=aj,M=SOC.M,TB=require(path.join(X.JOGO,'tabu8.js')).Tabu8,CLS8=['guerreiro','arqueiro','mago','templario','assassino','necro'];
+module.exports=(X,SOC,D,F,G,aj)=>{const{contas,on,guarda,texto,nu,le,fala,todos,limite,dia,semana,teste,log,cfg}=X,{cx,gDe}=aj,M=SOC.M,TB=require(path.join(X.JOGO,'tabu8.js')).Tabu8,CLS8=['guerreiro','arqueiro','mago','templario','assassino','necro','monge','druida'];
 const T=(n,t)=>teste?t:n;D.med8=le(F('med8'),{});
 Object.assign(M,{
  md8(c,j,m,a){if(!limite(j.ct,'md8',200))return;D.med8[j.id]={d:texto(m.d,60),f:nu(m.f,0,240)|0,p:nu(m.p,0,240)|0,q:nu(m.q,0,2)|0,b:nu(m.b,0,100)|0,h:a};G('med8')},

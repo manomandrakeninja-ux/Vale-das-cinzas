@@ -64,7 +64,7 @@ svg{display:block;flex:none}.i{width:20px;height:20px}
 #modal .cx{background:var(--f);border-radius:26px;padding:22px 18px 18px;width:100%;max-width:440px;margin:auto 0;animation:su .25s;text-align:center}#modal .cx h2{font-size:28px;margin-bottom:8px}#modal .cx p{color:var(--s);margin:0 0 14px;font-size:16px}
 .abre{text-align:center;padding-bottom:12vh}.abre h1,.ini h1{font-size:clamp(40px,12vw,58px);color:#fff6e0;text-shadow:0 4px 0 #7a2a16}
 .ini{width:100%;max-width:560px;text-align:center}.ini p{margin:8px auto 14px;max-width:36ch;color:#e4efe0;font-size:16px}
-.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.cls button{background:var(--f);border-radius:20px;padding:4px 4px 12px;border:3px solid transparent}.cls img{width:100%;aspect-ratio:1}.cls b{font:400 18px "Lilita One";display:block}.cls .on{border-color:var(--o);background:var(--f3)}
+.cls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}.cls button{background:var(--f);border-radius:20px;padding:4px 4px 12px;border:3px solid transparent}.cls img{width:100%;aspect-ratio:1}.cls b{font:400 18px "Lilita One";display:block}.cls .on{border-color:var(--o);background:var(--f3)}
 .gan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.gan div{background:var(--f2);border-radius:14px;padding:10px;font:400 20px "Lilita One";display:flex;flex-direction:column;align-items:center;gap:2px}.gan small{font:700 13.5px Nunito;color:var(--s)}
 @media(max-height:620px){#folha{height:80%}#hist{min-height:40px}}
 @media(prefers-reduced-motion:reduce){#hist.ok,#golpe,#folha,#avisos div{animation:none}}
@@ -156,7 +156,7 @@ svg{display:block;flex:none}.i{width:20px;height:20px}
 #folha{left:auto;right:0;top:0;bottom:0;height:100%;width:min(54%,560px);max-width:none;margin:0;border-radius:24px 0 0 24px}
 #luta{left:86px;right:12px;bottom:10px;max-width:none;margin:0}#faz{left:86px;right:12px;bottom:10px;margin:auto}#chefe{top:8px;left:calc(46% + 20px);right:80px;margin:0}
 #avisos{top:104px;left:auto;right:72px;justify-items:end}#falas{left:86px;top:auto;bottom:190px}#rbt{top:8px}#fzb{top:58px}#agb{top:112px}#ferb{top:166px}#tut{left:86px;right:auto;width:min(46%,400px);top:152px}#evc{left:86px;right:auto;width:min(50%,440px);top:110px}#dial{left:86px;right:auto;width:min(60%,520px);bottom:20px}
-.esq #tut{left:86px}.esq #rbt,.esq #fzb,.esq #agb,.esq #ferb{left:84px}#modal .cx{max-width:560px}.ini .cls{grid-template-columns:repeat(6,1fr)}#golpe{bottom:18%}}
+.esq #tut{left:86px}.esq #rbt,.esq #fzb,.esq #agb,.esq #ferb{left:84px}#modal .cx{max-width:560px}.ini .cls{grid-template-columns:repeat(8,1fr)}#golpe{bottom:18%}}
 @media (orientation:landscape) and (max-height:430px){.fase b{font-size:15px}.sk{width:52px;height:52px}#hist{top:82px}#modal{place-items:center}#modal .cx{padding:12px 16px}.ini h1{font-size:30px}.ini p{margin:4px auto 8px}}
 @media (min-width:1000px) and (min-height:600px){#folha{width:min(44%,640px)}#hud,#hist{width:430px}}
 
