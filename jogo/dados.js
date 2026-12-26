@@ -7,7 +7,7 @@ const NOMES={
  arma:{guerreiro:['Espada','Machado','Montante'],arqueiro:['Arco','Arco longo','Besta'],mago:['Cajado','Varinha','Orbe'],templario:['Martelo'],assassino:['Adaga'],necro:['Foice'],monge:['Bastão'],druida:['Cajado']},
  elmo:['Elmo','Capuz','Coroa'],peito:['Couraça','Túnica','Peitoral'],botas:['Botas','Grevas','Sandálias'],amuleto:['Amuleto','Anel','Talismã'],mao2:['Escudo'],luvas:['Luvas'],anel:['Anel'],cinto:['Cinto'],anel2:['Anel']};
 const SUFIXO=[['de treino','de viajante','de latão'],['do vale','de ferro','do lenhador'],['da mata','do caçador','das runas'],['da tempestade','dos ancestrais','do eclipse'],['da Primeira Brasa','do Rei Esquecido','do Fim da Noite'],['do Primeiro Fogo','da Última Estrela','de Antes do Vale']];
-const ATR={dano:'Dano',vida:'Vida',crit:'Chance crítica',critd:'Dano crítico',vel:'Velocidade de ataque',def:'Defesa',regen:'Regeneração',esq:'Esquiva',chefe:'Dano em chefes',ouro:'Ouro',xp:'Experiência',sorte:'Sorte no loot',rec:'Recursos',off:'Ganho offline'};
+const ATR={dano:'Dano',vida:'Vida',crit:'Chance crítica',critd:'Dano crítico',vel:'Velocidade de ataque',def:'Defesa',regen:'Regeneração',esq:'Esquiva',chefe:'Dano em chefes',ouro:'Ouro',xp:'Experiência',sorte:'Sorte com itens',rec:'Recursos',off:'Ganho offline'};
 const AFIXOS={dano:[3,8],vida:[4,10],crit:[1,4],critd:[5,14],vel:[2,5],regen:[.2,.6],esq:[1,2.5],chefe:[4,10],ouro:[5,12],xp:[3,8],sorte:[4,10],rec:[5,12]};
 const REC={madeira:'Madeira',erva:'Ervas',minerio:'Minério',cristal:'Cristal',pele:'Peles',gelo:'Gelo eterno',raiz:'Raízes',veneno:'Veneno',obsidiana:'Obsidiana',enxofre:'Enxofre',pluma:'Plumas',estrela:'Pó de estrela'};
 
@@ -146,7 +146,7 @@ Object.assign(PETS,{
  nuvinha:{n:'Nuvenzinha',o:'ilhas',r:1,a:'off',v:40},grifinho:{n:'Grifinho',o:'ilhas',r:3,a:'dano',v:44},
  rena:{n:'Rena',o:'evento',r:2,a:'ouro',v:20},abobrinha:{n:'Abóbora viva',o:'evento',r:2,a:'sorte',v:20},galo:{n:'Galo de São João',o:'evento',r:2,a:'xp',v:20}});
 const PESO_PET=[50,28,14,6];
-const PERS={bravo:{n:'Bravo',a:'dano',v:5,d:'ataca com mais força'},preguicoso:{n:'Preguiçoso',a:'off',v:20,d:'rende mais enquanto você está fora'},curioso:{n:'Curioso',a:'sorte',v:10,d:'fareja loot melhor'},guloso:{n:'Guloso',a:'ouro',v:10,d:'acha moedas em todo canto'},protetor:{n:'Protetor',a:'vida',v:7,d:'fica na sua frente'},esperto:{n:'Esperto',a:'xp',v:8,d:'aprende e ensina rápido'}};
+const PERS={bravo:{n:'Bravo',a:'dano',v:5,d:'ataca com mais força'},preguicoso:{n:'Preguiçoso',a:'off',v:20,d:'rende mais enquanto você está fora'},curioso:{n:'Curioso',a:'sorte',v:10,d:'acha itens melhores'},guloso:{n:'Guloso',a:'ouro',v:10,d:'acha moedas em todo canto'},protetor:{n:'Protetor',a:'vida',v:7,d:'fica na sua frente'},esperto:{n:'Esperto',a:'xp',v:8,d:'aprende e ensina rápido'}};
 
 const PLANTAS={
  trigo:{n:'Trigo',t:60,c:10,q:3,xp:4,v:7,b:'vida',bv:12},
@@ -165,26 +165,26 @@ const TAL_MAX=8;
 // História principal. p() devolve [atual, total]; serve também de tutorial.
 const HIST=[
  {t:'Primeira faísca',h:'A vila queimou em uma noite. Você acordou sozinho entre as cinzas, e a mata está inquieta.',o:'Derrote 6 bichos',p:s=>[s.c.mortes,6],r:{ouro:60,item:1}},
- {t:'Mãos à obra',h:'Entre as cinzas, algo ainda corta.',o:'Equipe um item',p:s=>[Object.values(s.eq).filter(Boolean).length,1],r:{ouro:30,madeira:6}},
+ {t:'Mãos à obra',h:'Entre as cinzas, algo ainda corta.',o:'Vista a sua arma nova',p:s=>[Object.values(s.eq).filter(Boolean).length,1],r:{ouro:30,madeira:6}},
  {t:'O fogo que serve',h:'Tomé, o ferreiro, voltou da mata. Só pede um teto para a bigorna.',o:'Reconstrua o Ferreiro',p:s=>[s.pd.ferreiro,1],r:{ouro:70,madeira:10},v:'ferreiro'},
  {t:'Trilha adentro',h:'Tomé diz que ouviu a floresta chorar naquela noite.',o:'Chegue à fase 3 da floresta',p:s=>[s.best.floresta,3],r:{ouro:60,madeira:12}},
  {t:'Terra boa',h:'Cinza também é adubo.',o:'Reconstrua a Fazenda',p:s=>[s.pd.fazenda,1],r:{trigo:3,ouro:50},v:'fazenda'},
- {t:'Primeira colheita',h:'Dona Cida planta trigo e cantarola. Faz tempo que ninguém cantava aqui.',o:'Colha 2 canteiros',p:s=>[s.c.colheitas,2],r:{madeira:14,erva:8},v:'fazenda'},
+ {t:'Primeira colheita',h:'Dona Cida planta trigo e cantarola. Faz tempo que ninguém cantava aqui.',o:'Colha 2 plantas',p:s=>[s.c.colheitas,2],r:{madeira:14,erva:8},v:'fazenda'},
  {t:'Algo se mexe no ninho',h:'Há ovos na mata, sem mãe por perto. Alguém precisa cuidar deles.',o:'Reconstrua o Viveiro',p:s=>[s.pd.viveiro,1],r:{ovo:1},v:'viveiro'},
  {t:'Companhia',h:'Fique perto. Eles se apegam ao primeiro rosto.',o:'Choque um ovo',p:s=>[s.c.ovos,1],r:{trigo:8,ouro:100},a:'pets'},
- {t:'Do seu jeito',h:'Lutar é fácil. Difícil é decidir como.',o:'Gaste 3 pontos de talento',p:s=>[Object.values(s.tal).reduce((a,b)=>a+b,0),3],r:{po:20},a:'heroi'},
+ {t:'Do seu jeito',h:'Lutar é fácil. Difícil é decidir como.',o:'Gaste 2 pontos de talento',p:s=>[Object.values(s.tal).reduce((a,b)=>a+b,0),2],r:{po:20},a:'heroi'},
  {t:'O maior do bando',h:'Um bicho enorme guarda a trilha.',o:'Vença a fase 5 da floresta',p:s=>[s.best.floresta-1,5],r:{ouro:200,madeira:32,erva:14}},
  {t:'Gente de novo',h:'Viajantes viram a fumaça da chaminé e pararam para perguntar.',o:'Reconstrua a Guilda',p:s=>[s.pd.guilda,1],r:{ouro:150,po:20},v:'guilda'},
- {t:'Vizinhos',h:'A Vila Musgo também perdeu muito. Comece pela serraria deles.',o:'Erga a Serraria na Vila Musgo',p:s=>[s.pd.serraria,1],r:{madeira:30,ovo:1},m:1},
+ {t:'Vizinhos',h:'A Vila Musgo também perdeu muito. Comece pela serraria deles.',o:'Construa a Serraria na Vila Musgo',p:s=>[s.pd.serraria,1],r:{madeira:30,ovo:1},m:1},
  {t:'Moeda na praça',h:'Onde há pão, há quem venda pão.',o:'Reconstrua o Mercado',p:s=>[s.pd.mercado,1],r:{ouro:250,erva:20},v:'mercado'},
  {t:'O guardião com medo',h:'O Ent ancestral não protege a mata. Ele está se escondendo de alguém.',o:'Vença o Ent, na fase 10',p:s=>[s.best.floresta-1,10],r:{ouro:600,item:2,ovo:1,madeira:30}},
  {t:'Pedra que canta',h:'No tronco do Ent havia uma runa de areia. O portal reconhece o símbolo.',o:'Reconstrua o Portal',p:s=>[s.pd.portal,1],r:{ouro:400,ovoD:1},v:'portal'},
  {t:'Areia nos sapatos',h:'Do outro lado, calor, silêncio e pegadas grandes demais.',o:'Chegue à fase 3 do deserto',p:s=>[s.best.deserto,3],r:{minerio:20,cristal:10},m:1},
- {t:'Fundo da mina',h:'Os mineiros do Oásis viram quem levou o fogo. Só falam depois de voltar ao trabalho.',o:'Erga a Mina no Oásis Dourado',p:s=>[s.pd.mina,1],r:{minerio:30,ovoD:1},m:1},
+ {t:'Fundo da mina',h:'Os mineiros do Oásis viram quem levou o fogo. Só falam depois de voltar ao trabalho.',o:'Construa a Mina no Oásis Dourado',p:s=>[s.pd.mina,1],r:{minerio:30,ovoD:1},m:1},
  {t:'A coroa roubada',h:'"Tinha uma coroa de brasa e ferrões." O Escorpião-Rei sabe o nome de quem deu a ordem.',o:'Vença o Escorpião-Rei, na fase 10 do deserto',p:s=>[s.best.deserto-1,10],r:{ouro:5000,item:3,ovoD:2}},
  {t:'O que há embaixo',h:'"Quem mandou queimar a vila dorme no gelo." O portal só aceita quem já desceu às cavernas.',o:'Vença uma masmorra',p:s=>[s.c.masm||0,1],r:{chave:2,po:80},m:1},
  {t:'Frio na praça',h:'A runa de gelo acendeu sozinha. Do outro lado, alguém sopra uma fogueira apagada.',o:'Viaje aos Picos de Gelo',p:s=>[s.zona==='gelo'||s.best.gelo>1?1:0,1],r:{ouro:9000,ovoG:1},m:1},
- {t:'Vila Floco',h:'Eles queimam móveis para passar a noite. "O Rei prometeu trazer fogo", dizem. "E trouxe. O seu."',o:'Erga o Curtume na Vila Floco',p:s=>[s.pd.curtume,1],r:{pele:60,gelo:30},m:1},
+ {t:'Vila Floco',h:'Eles queimam móveis para passar a noite. "O Rei prometeu trazer fogo", dizem. "E trouxe. O seu."',o:'Construa o Curtume na Vila Floco',p:s=>[s.pd.curtume,1],r:{pele:60,gelo:30},m:1},
  {t:'Sela e coragem',h:'As trilhas são longas demais a pé. Tomé forjou estribos.',o:'Consiga uma montaria',p:s=>[Object.keys(s.montas).length,1],r:{ouro:12000,chave:1},a:'heroi'},
  {t:'A Primeira Brasa',h:'O Rei do Inverno não queria a sua vila. Queria o que ardia no meio dela.',o:'Vença o Rei do Inverno, na fase 10 do gelo',p:s=>[s.best.gelo-1,10],r:{ouro:80000,item:4,ovoG:2}},
  {t:'Água que lembra',h:'A Brasa voltou, mas queima baixo. No pântano, a água guarda a memória de como ela nasceu.',o:'Vença a Hidra, na fase 10 do pântano',p:s=>[s.best.pantano-1,10],r:{ouro:6e5,item:4,ovoP:2}},

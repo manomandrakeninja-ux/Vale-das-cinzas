@@ -345,3 +345,14 @@ svg{display:block;flex:none}.i{width:20px;height:20px}
 .cm9{display:block;margin:6px 0;color:#ffe2b8}
 @media (orientation:landscape) and (max-height:520px){#mpb9,#mpb9.fz9{top:4px;right:68px}#lug9{left:86px;bottom:66px}#col5{left:86px;bottom:12px;max-width:none}}
 .ln9{display:flex;gap:10px;align-items:center;justify-content:space-between}.ln9 .bt{min-height:36px;padding:0 14px;font-size:14px;margin:0;flex:0 0 auto}.mpv9{margin-bottom:10px}
+/* começo fácil */
+.f-agb #agb,.f-map #mpb9,.f-res #hud .res,.f-mov #mov7,.f-n .sks .no,.f-auto #luta .bt,.f-n #pts7,.f-n #col5 button:not([data-a="coleta5"]),.f-faz #faz .fmn button:not([data-a="tela:fzs"]):not([data-a="tela:fzv"]),.f-faz #faz [data-a="fzf:aduba"]{display:none!important}
+.f-casa #leg7,.f-casa #ouv9{display:none!important}.f-vil #vilab,.f-vil #col5 [data-a="obras5"],.f-vil #col5 [data-a="tela:fei5"]{display:none!important}.int9 #leg7{display:none!important}.f-faz #faz .fmn{grid-template-columns:1fr 1fr!important}.f-faz #faz .ffe{grid-template-columns:repeat(3,1fr)}
+.f-n #rot .fr9{filter:grayscale(1);opacity:.55}.aba9 #leg7{visibility:hidden}
+#nav .cd9{position:absolute;top:4px;right:calc(50% - 22px)}#nav .cd9 svg{width:16px!important;height:16px!important}
+.custo .tm9{color:#8fe08a}.custo .tm9::after{content:' ✓';font-weight:900}
+.fo9{font-size:12px;font-weight:700;opacity:.75;color:inherit!important}
+.f-ir #hist .irl{display:none}.fc9{position:absolute;top:-7px;right:-3px;background:#3f9d58;color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:8px;padding:1px 6px}.ini .cls button{position:relative}
+.tp9{margin:12px 0}.lk7b{display:block;margin:10px auto 0;color:#ffd890;background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;min-height:44px;padding:0 14px}
+#gt .pula9{animation:pul9 .5s 2!important}@keyframes pul9{40%{transform:translateY(-16px) scale(1.18)}}
+.porta .gr9{font-size:19px;min-height:56px}.porta .hs9{display:flex;justify-content:center;gap:4px;margin:4px 0 8px}.porta .hs9 img{width:74px;height:74px;object-fit:contain}.porta p{text-align:center}.porta .gr9+#re{margin-top:14px}

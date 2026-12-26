@@ -1,5 +1,5 @@
 // Telas das melhorias gerais.
-const travaN=k=>S&&S.cls?k==='pets'&&S.lvl<4?'Os pets chegam no nível 4':k==='missoes'&&S.lvl<3?'A Guilda abre no nível 3':'':'';
+let travaN=k=>S&&S.cls?k==='pets'&&S.lvl<4?'Os pets chegam no nível 4':k==='missoes'&&S.lvl<3?'A Guilda abre no nível 3':'':'';
 const compara=(i,at,df)=>{const t={},v=x=>{const q=PESO_S[x.s],b=base(x.s,x);return x.s==='arma'||x.s==='amuleto'||x.s==='anel'||x.s==='anel2'?['Ataque',b*q[0]]:['Vida',b*q[1]]};const[n,a]=v(i),[,b]=v(at);for(const[k,q]of i.af)(t[k]=t[k]||[0,0])[0]+=q;for(const[k,q]of at.af)(t[k]=t[k]||[0,0])[1]+=q;const c=(x,y)=>x>y?'#7fe08a':x<y?'#ff8b6a':'#fff',l=(n,x,y,f)=>`<tr><td>${n}</td><td style="color:${c(x,y)}">${f(x)}</td><td>${f(y)}</td></tr>`;return`<table class="cmp"><tr><th></th><th>Este</th><th>Equipado</th></tr>${l(n,a,b,num)}${Object.entries(t).map(([k,[x,y]])=>l(ATR[k],x,y,q=>q?'+'+dec(q):'–')).join('')}</table><p>${df>=0?df+'% mais forte':-df+'% mais fraco'} no total.</p>`};
 const faltaC=z=>{const f=Object.keys(SLOTS).slice(0,6).filter(s=>!(S.eq[s]&&S.eq[s].cj===z));return f.length&&f.length<5?` (falta ${f.map(s=>SLOTS[s].toLowerCase()).join(', ')})`:''};
 Object.assign(Telas,{

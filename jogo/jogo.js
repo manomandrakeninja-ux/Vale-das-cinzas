@@ -165,7 +165,7 @@ function montaTrecho(){
  else{bando(3,2,1.3);bando(6,3,1.8);bando(9,2,1.4);bando(PASSO,3,2.8)}
  if(masm&&masm.monta)return fx('trecho');
  if(!masm&&R()<.03&&S.lvl>4){const[x,z]=rota(n0+7);cria('cogumelo',x,z,{dourado:1,tesouro:1,vida:16,v:3.7,tam:1.25,hx:x,hz:z,dorme:1,g:++idm})}
- else if(!masm&&R()<.13){const[x,z]=rota(n0+6);cria(sorteia(),x,z,{dourado:1,vida:14,v:3.4,tam:1.15,hx:x,hz:z,dorme:1,g:++idm})}
+ else if(!masm&&S.hist>2&&R()<.13){const[x,z]=rota(n0+6);cria(sorteia(),x,z,{dourado:1,vida:14,v:3.4,tam:1.15,hx:x,hz:z,dorme:1,g:++idm})}
  const rec=BIOMAS[bio].rec;for(const i of[2,6,10]){if(R()>(masm?.5:.72))continue;const[x,z]=rota(n0+i),[x2,z2]=rota(n0+i+1),a0=Math.atan2(x2-x,z2-z),a=a0+(Math.cos(a0+1.57)<0?1.57:-1.57),d=masm?rnd(1.8,2.4):rnd(2.6,3.4),bau=R()<(masm?.5:.16);if(masm&&masm.inv)break;const n={id:++idm,t:bau?'bau':masm?rec[1]:R()<.6?rec[0]:rec[1],x:x+Math.sin(a)*d,z:z+Math.cos(a)*d,falta:bau?.8:1.5,feito:0};nos.push(n);fx('no',n)}
  fx('trecho')}
 function colheNo(n){n.feito=1;H.col=null;const l=nMob(),b=H.st.b;S.c.coletas=(S.c.coletas||0)+1;
