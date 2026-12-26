@@ -83,7 +83,7 @@ Object.assign(FX,{zona7(x,z,r,c,d){if(Mundo.vista!=='luta')return;const x0=Mundo
 const JOY={id:null,x0:0,y0:0,x:0,z:0,on:0,pn:0};
 const joyL=()=>cfgX().joy!==0;
 function joyD(){let e=$('joy');if(!e){e=document.createElement('div');e.id='joy';e.innerHTML='<i></i>';e.hidden=true;$('jogo').append(e)}return e}
-function joy7(ev,e){if(ev==='down'){if(JOY.id!==null||!joyL()||Mundo.vista!=='luta'||Telas.foto||!S.cls||ass5)return 0;const w=Mundo.tam[0],esq=cfgX().mao!=='e',x=e.clientX;if(esq?x>w*.56:x<w*.44)return 0;JOY.id=e.pointerId;JOY.x0=e.clientX;JOY.y0=e.clientY;JOY.on=0;return 1}
+function joy7(ev,e){if(ev==='down'){if(JOY.id!==null||!joyL()||Mundo.vista!=='luta'||Telas.foto||!S.cls||ass5)return 0;const w=Mundo.tam[0],esq=cfgX().mao!=='e',x=e.clientX;if(!cfgX().uma&&(esq?x>w*.56:x<w*.44))return 0;JOY.id=e.pointerId;JOY.x0=e.clientX;JOY.y0=e.clientY;JOY.on=0;return 1}
  if(e.pointerId!==JOY.id)return 0;
  if(ev==='move'){let dx=e.clientX-JOY.x0,dy=e.clientY-JOY.y0,d=Math.hypot(dx,dy);if(!JOY.on){if(d<9)return 1;JOY.on=1;H.ir=null;H.col=null;fx('joy7')}const M=46;if(d>M*1.5){JOY.x0+=dx/d*(d-M*1.5);JOY.y0+=dy/d*(d-M*1.5);dx=e.clientX-JOY.x0;dy=e.clientY-JOY.y0;d=M*1.5}const k=Math.min(1,d/M),b=joyD(),r=$('jogo').getBoundingClientRect();JOY.m=k<.2?0:.35+k*.65;JOY.dx=dx/(d||1);JOY.dy=dy/(d||1);b.hidden=false;b.style.transform=`translate(${JOY.x0-r.left}px,${JOY.y0-r.top}px)`;b.firstChild.style.transform=`translate(${JOY.dx*k*M*.8}px,${JOY.dy*k*M*.8}px)`;return 1}
  JOY.id=null;joyD().hidden=true;if(JOY.on){JOY.on=0;JOY.m=0;return 1}return 2}
