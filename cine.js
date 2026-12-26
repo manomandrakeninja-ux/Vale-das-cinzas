@@ -1,4 +1,6 @@
 // Poderes com cara de cinema: luz aditiva, marcas no chão, fantasmas gigantes, câmera lenta e enquadramento.
+// brilho dos poderes: suave deixa o herói e os bichos sempre visíveis
+const BR8={k:.5},apaga8=o=>{const m=o.material;if(m){if(m.blending===2)m.opacity*=BR8.k;return}o.traverse(q=>{if(q.material&&q.material.blending===2)q.material.opacity=Math.min(q.material.opacity,BR8.k*.85)})};
 const Cine=(()=>{
 const L=[],tx={},geo={};let slow=0,camA=0,camT=0,giraA=0,anT=0;const X=()=>Mundo.fxi;
 const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);return t};
@@ -77,7 +79,7 @@ return{loot(x,z,c,r){feixe(x,z,c,.28+r*.1,2.5+r*1.6,1.6+r*.5);brilho(x,.4,z,c,1.
  // devolve o tempo já desacelerado
  lenta(v){if(S.cine!==false)slow=Math.max(slow,v)},tempo(dt){if(slow<=0)return dt;slow-=dt;return dt*.26},
  quadro(dt){anT-=dt;camT-=dt;const al=camT>0&&liga()?1:0;camA+=(al-camA)*Math.min(1,dt*(al?7:3));giraA+=((al?.34:0)-giraA)*Math.min(1,dt*(al?2.2:3));
-  for(let i=L.length;i--;){const e=L[i];e.t+=dt;if(e.t<0)continue;const k=e.t/e.d;if(k>=1){some(e.o);L.splice(i,1);continue}e.o.visible=true;e.f(k,dt)}
+  for(let i=L.length;i--;){const e=L[i];e.t+=dt;if(e.t<0)continue;const k=e.t/e.d;if(k>=1){some(e.o);L.splice(i,1);continue}e.o.visible=true;e.f(k,dt);if(BR8.k<1)apaga8(e.o)}
   // servos do necromante andam ao lado do herói
   const q=H.buff.servos>0&&S.cls==='necro'&&Mundo.vista==='luta'?2:0;while(srv.length>q)some(srv.pop());while(srv.length<q){const b=GL.mob('mumia');if(!b)break;b.scale.setScalar(.8);b.position.set(hx(),0,H.z);X().cena.add(b);srv.push(b)}
   srv.forEach((b,i)=>{const a=mobs.filter(m=>!m.dorme)[i]||mobs.find(m=>!m.dorme),s=i?1:-1,tx=a&&dist(a,H)<8?X().x0()+a.x+s*.9:hx()+Math.cos(H.ang)*s*1.5,tz=a&&dist(a,H)<8?a.z+.6:H.z-Math.sin(H.ang)*s*1.5,dx=tx-b.position.x,dz=tz-b.position.z,d=Math.hypot(dx,dz);if(d>15)b.position.set(tx,0,tz);if(d>.3){const v=Math.min(d,5*dt);b.position.x+=dx/d*v;b.position.z+=dz/d*v;b.rotation.y=Math.atan2(dx,dz)}GL.anda(b,d>.3?1:0,a&&d<=.5&&(b.userData.lock||0)<=0?.3:0,dt)})}}})();

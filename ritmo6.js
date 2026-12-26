@@ -18,7 +18,7 @@ const DESC6=[
  {k:'acamp',d:13,n:'Acampamento e trocas',i:'s3',t:'Acampe na trilha, e abra leilão e trocas com os amigos.',a:['acampar','soctr'],v:'mmapa',r:{ouro:1}},
  {k:'jura',d:14,n:'Juramentos',i:'voto6',t:'Ao renascer, prometa uma vida mais difícil e ganhe brasas a mais.',a:['jura6'],v:'jura6',r:{runa:2}}];
 const D6=()=>S.x.d6,dscOk=k=>{const d=D6();if(d.todas)return true;const q=DESC6.find(q=>q.k===k);return!q||d.n+d.ad>=q.d},TRC6={};for(const q of DESC6)for(const a of q.a)TRC6[a]=q.k;
-const trancada=a=>{if(!S||!S.x||!S.x.d6||D6().todas||!a)return'';const k=TRC6[a]||TRC6[a.split(':')[0]];return k&&!dscOk(k)?k:''};
+const trancada=a=>{if(!S||!S.x||!S.x.d6||D6().todas||!a)return'';const k=TRC6[a]||TRC6[a.split(':')[0]];return k&&!dscOk(k)?k:typeof trancN8==='function'?trancN8(a):''};
 const prox6=()=>DESC6.find(q=>!dscOk(q.k)),prDesc=q=>{const r={...q.r};if(r.ouro)r.ouro=ouroE(30);return r};
 A.mtorre6=()=>{Telas.sub.mapa='tor';if(Telas.aba)Telas.fecha();Telas.abre('mapa')};
 function diaD6(){const d=D6();if(d.todas||S.x.tut<99&&d.n<2&&!GT().f.pd_ferreiro)return;if(!d.u){d.u=hoje();return}if(d.u!==hoje()){d.u=hoje();d.n++;d.hj=0;abreD6()}else abreD6()}
