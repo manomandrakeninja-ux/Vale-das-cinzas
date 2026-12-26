@@ -1,0 +1,9 @@
+const sv=JSON.parse(require('fs').readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null},sv.g);
+const roda=()=>p.evaluate(()=>{let k=0;while(Se7.on&&k++<20*400&&!(Se7.E&&Se7.E.fim))tick(.05);const r=[Se7.E&&Se7.E.fim,Math.round(k/20),JSON.stringify(Se7.E&&Se7.E.medidor().find(m=>m.id==='eu'))];for(let i=0;i<3;i++)tick(.05);return r});
+await p.evaluate(()=>{Telas.sub.pv7='b';A.camp7();for(let i=0;i<20*30;i++)tick(.05);Telas.modal('');Telas.luta();quadroX(.05)});await s('1');console.log('CAMPO',JSON.stringify(await roda()));await p.waitForTimeout(1500);await s('2');
+await p.evaluate(()=>{Telas.modal('');A.cts7();for(let i=0;i<20*16;i++)tick(.05);Telas.luta();quadroX(.05);quadroX(.05)});await s('3');console.log('CASTELO',JSON.stringify(await roda()));await p.waitForTimeout(1500);
+await p.evaluate(()=>{Telas.modal('');A.tos7();for(let i=0;i<20*9;i++)tick(.05);Telas.luta()});await s('4');console.log('DUELO',JSON.stringify(await roda()));await p.waitForTimeout(3200);await s('5');
+console.log('ZONA',await p.evaluate(()=>{Telas.modal('');Se7.on&&Se7.limpa();to7=null;S.pd.portal=5;for(const z of ORD){S.best[z]=20;S.max[z]=20}A.zp7();for(let i=0;i<20*90;i++)tick(.05);const a=S.x.rubiM;H.esc=0;levaDano(1e30,mobs[0]);const b=S.x.rubiM;return JSON.stringify([zpZ(),a,b,Rede.sala()])}));
+console.log('CACA',await p.evaluate(()=>{for(let i=0;i<100;i++)tick(.05);while(acordados().length&&0);S.x.zp7.on=0;A.cacv7('0');for(let i=0;i<20*60&&masm;i++)tick(.05);return JSON.stringify([!!masm,CC7(),S.x.honra7,S.x.rq7])}));
+for(const[t,k,v]of[['pvp7','pv7','r'],['pvp7','pv7','z'],['caca7'],['facc7']]){await p.evaluate(([t,k,v])=>{Telas.modal('');Telas.fecha();if(k)Telas.sub[k]=v;Telas.abre(t);Telas.folha()},[t,k,v]);await s({r:'6',z:'7'}[v]||(t==='caca7'?'8':'9'))}};

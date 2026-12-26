@@ -1,0 +1,3 @@
+// acha nomes repetidos no topo dos scripts, na ordem da página: junta tudo e compila
+const fs=require('fs'),vm=require('vm');const l=[...fs.readFileSync('jogo/index.html','utf8').matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]).filter(f=>!/^http/.test(f)&&!/GLTF|Skeleton/.test(f));let ac='';for(const f of l){ac+='\n'+fs.readFileSync('jogo/'+f,'utf8');try{new vm.Script(ac)}catch(e){console.log(f,e.message);process.exit(1)}}console.log('nomes ok',l.length)
+const vis={};for(const f of l){const t=fs.readFileSync('jogo/'+f,'utf8');for(const m of t.matchAll(/^(?:async )?function (\w+)\(/gm)){if(vis[m[1]])console.log('FUNÇÃO REPETIDA',m[1],vis[m[1]],f);vis[m[1]]=f}}

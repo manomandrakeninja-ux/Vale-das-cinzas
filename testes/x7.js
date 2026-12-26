@@ -1,0 +1,5 @@
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');const go=async(f,n=3,a)=>{const r=await p.evaluate(f,a);if(r!==undefined)console.log('LOG',JSON.stringify(r));await p.evaluate(n=>{for(let k=0;k<n;k++){tick(.05);Mundo.quadro(.05);quadroX(.05)}Telas.luta();Telas.hud()},n)};
+await go(()=>{$('modal').innerHTML='';S.x.tut=99;S.x.d6.todas=1;S.lvl=36;for(const k in PREDIOS)S.pd[k]=5;for(const q in SLOTS)S.eq[q]=criaItem(34,3,q);calc();S.x.wk6.s=semanaF()});
+for(const m of [0,1])  {await go(m=>{S.x.wk6.ca={n:'T'+m,cls:'mago',p:140,eq:eqR6(),ap:{},s:m};Mundo.poeVista('casa')},30,m);await p.waitForTimeout(1500);await go(()=>{},40)}
+await s('1');await go(()=>{est6.o.traverse(m=>{if(m.isMesh)m.material=new T.MeshBasicMaterial({color:'#f0b83a'})})},4);await s('2');
+await go(()=>{est6.o.traverse(m=>{if(m.isMesh)m.material=new T.MeshPhongMaterial({color:'#f0b83a',emissive:'#6a4208'})})},4);await s('3');await go(()=>{const r=[];est6.o.traverse(m=>{if(m.isMesh){const g=m.geometry,n=g.attributes.normal;r.push([m.type[0],!!n,n&&[n.array[0],n.array[4]],g.attributes.position.count,m.castShadow,m.receiveShadow,m.renderOrder,!!m.customDepthMaterial])}});return r},1)};

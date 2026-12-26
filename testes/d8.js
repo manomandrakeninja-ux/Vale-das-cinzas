@@ -1,0 +1,9 @@
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(()=>{Telas.modal('');S.x.tut=99;S.hist=15;S.lvl=60;for(const k of Object.keys(PREDIOS))S.pd[k]=5;S.best.floresta=S.max.floresta=30;evT=1e9;S.x.dra=hoje();S.ouro=1e7;calc();for(const q in SLOTS)if(q!=='anel2')S.eq[q]=criaItem(60,4,q);calc();FX.visual();for(const k in Mundo.fxi.POS)Mundo.fxi.monta(k);for(const t of['Venceu Escorpião-Rei','Casou com Marta na praça da vila','Desenterrou um tesouro em Lago dos sapos','Inventou uma receita: Torta','Seu Zé: amizade 2 de 3'])diario(t)});
+let i=1;const an=async(n=6,d=.05)=>p.evaluate(([n,d])=>{for(let k=0;k<n;k++){tick(d);if(!(rep5&&rep5.on))H.hp=H.st.hp;Mundo.quadro(d);quadroX(d)}Telas.luta();Telas.hud();const c=$('cheg');if(c)c.className=''},[n,d]);
+const go=async(f,n=6,y)=>{const r=await p.evaluate(f);if(r!==undefined)console.log('LOG',i,JSON.stringify(r));await an(n);if(y!==undefined)await p.evaluate(y=>{const c=$('fcorpo'),e=[...c.querySelectorAll('h3,b')].find(q=>q.textContent.includes(y));if(e)c.scrollTop+=e.getBoundingClientRect().top-c.getBoundingClientRect().top-8},y);await s(''+i++)};
+// replay
+console.log('LOG chefe',await p.evaluate(()=>{Telas.modal('');vaiPara('floresta',30);Mundo.poeVista('luta');K=99;let g=0;for(let k=0;k<30000&&!ult5;k++){tick(.05);H.hp=H.st.hp;quadroX(.05);if(chefao&&!g){g=1}}return[g,!!ult5,ult5&&[ult5.f.length,ult5.e.length,ult5.n],S.fase.floresta]}));
+await go(()=>{},3);await go(()=>{const n=mobs.length;A.verrep();return[!!rep5,n]},40);await an(60);await go(()=>rep5&&[rep5.i,rep5.ei],20);
+console.log('LOG fim',await p.evaluate(()=>{const x=[H.x,H.z];for(let k=0;k<900&&rep5;k++){tick(.05);Mundo.quadro(.05)}return[rep5,mobs.length,mobs.every(m=>typeof m.id==='number'),chefao&&chefao.id]}));await go(()=>{},10);
+await go(()=>{tocaCena('gelo');return CENV.gelo},50);
+};

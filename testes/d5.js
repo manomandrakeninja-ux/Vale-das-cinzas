@@ -1,0 +1,10 @@
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(()=>{Telas.modal('');S.x.tut=99;S.hist=5;S.lvl=41;for(const k of Object.keys(PREDIOS))S.pd[k]=5;for(const z of ORD)S.best[z]=S.max[z]=12;S.rv.floresta=80;evT=1e9;S.x.dra=hoje();S.ouro=1e9;calc();for(const q in SLOTS)if(q!=='anel2')S.eq[q]=criaItem(38,2,q);calc();FX.visual()});
+let i=1;const an=async(n=6,d=.05)=>p.evaluate(([n,d])=>{for(let k=0;k<n;k++){tick(d);H.hp=H.st.hp;Mundo.quadro(d);quadroX(d)}Telas.luta();Telas.hud();const c=$('cheg');if(c)c.className=''},[n,d]);
+const go=async(f,n=6)=>{const r=await p.evaluate(f);if(r!==undefined)console.log('LOG',i,JSON.stringify(r));await an(n);await s(''+i++)};
+const vai=(z,k)=>`(()=>{S.zona='x';vaiPara('${z}',9);const e=MAPA['${z}'];S.trecho=${k};inicioTrecho();return[eleV(Mundo.areas['${z}']+H.x,H.z).toFixed(2),mobs.length]})()`;
+await go(vai('floresta',7),50);await go(vai('floresta',12),40);await go(vai('deserto',17),50);await go(vai('gelo',22),50);await go(vai('vulcao',27),50);await go(vai('ruinas',12),50);
+await go(()=>{Telas.sub.mapa='aqui';Telas.abre('mapa')},2);await go(()=>{Telas.sub.mapa='reg';Telas.mz='floresta'},2);await go(()=>{Telas.abre('loj5','floresta');A.cloj5('floresta','3');A.cloj5('floresta','0')},2);
+await go(()=>{Telas.fecha();Mundo.poeVista('vila')},30);
+await go(()=>{Mundo.poeVista('luta');const z=S.zona,q=poiZ(z)[0];S.trecho=q.i;inicioTrecho();const r=[];for(const q of poiZ(z)){S.trecho=q.i;inicioTrecho();const p=MAPA[z].lug[q.i];H.x=p[0];H.z=p[1];tick(.05);r.push([q.t,poiD()[z+q.t],mobs.filter(m=>m.elite).length])}return r},40);
+await p.evaluate(()=>chega5('Deserto Dourado','Fase 3 · bichos de nível 14'));await s(''+i++);
+};

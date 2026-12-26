@@ -1,0 +1,11 @@
+const fs=require('fs');const sv=JSON.parse(fs.readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null;S.x.vil&&(S.x.vil.p=1e18);S.x.ab8.todas=1},sv.g);await p.waitForTimeout(2500);let k=1;
+const q=(n,d=.05)=>p.evaluate(([n,d])=>{for(let i=0;i<n;i++){quadroX(d)}},[n,d]);
+console.log(await p.evaluate(()=>JSON.stringify(MUS8.map(m=>[m.n,m.p.map(x=>x.length),durB8(MUS8.indexOf(m))]))));
+await p.evaluate(()=>A.junt8());await p.waitForTimeout(200);await s(k++);await p.evaluate(()=>{Telas.fecha();Telas.sub.ms8='dama';A.mesa8()});await p.waitForTimeout(200);await s(k++);
+await p.evaluate(()=>{A.mesb8('dama',1);ms8.q=0;ms8.n=['Você','Dona Cida'];pintaM8()});await p.evaluate(()=>{const l=Tabu8.Dama.lances(ms8.e)[2];A.dcas8(l.c[0]);window.L=l});await s(k++);
+const r=await p.evaluate(()=>{A.dcas8(L.c[1]);let n=0;while(!ms8.fim&&n++<400){if(ms8.e.v===ms8.q){const l=Tabu8.Dama.bot(ms8.e,4);for(const c of l.c)A.dcas8(c)}for(let i=0;i<40&&!ms8.fim&&ms8.e.v!==ms8.q;i++)quadroX(.1)}return[ms8.fim,n,JSON.stringify(S.x.ms8)].join()});console.log(r);await s(k++);
+await p.evaluate(()=>{A.mesf8();A.mesb8('domino',1)});await p.evaluate(()=>{for(let n=0;n<7;n++){for(let i=0;i<40&&!ms8.fim&&ms8.e.v!==ms8.q;i++)quadroX(.1);if(ms8.fim)break;const l=lanD8()[0];if(l.k)A.dcom8(l.k);else A.dped8(l.i,l.l)}for(let i=0;i<40&&!ms8.fim&&ms8.e.v!==ms8.q;i++)quadroX(.1)});await s(k++);
+await p.evaluate(()=>{let n=0;while(!ms8.fim&&n++<200){for(let i=0;i<40&&!ms8.fim&&ms8.e.v!==ms8.q;i++)quadroX(.1);if(ms8.fim)break;const l=lanD8()[0];if(l.k)A.dcom8(l.k);else A.dped8(l.i,l.l)}A.mesf8();A.mesb8('pets',1);A.pets8('m');A.pets8('t')});await p.waitForTimeout(700);await s(k++);
+await p.evaluate(()=>{A.mesf8();A.banda8();bd8.i=0});await p.waitForTimeout(100);await s(k++);await p.evaluate(()=>{comB8(0,agora()-6000,1);for(let i=0;i<3;i++)quadroX(.05)});await s(k++);console.log(await p.evaluate(()=>{const b=bd8;for(let t=0;t<40;t+=.05){b.h=agora()-t*1000;for(const n of b.nt)if(!n.f&&Math.abs(n.t-t)<.04)bate8(n.n);quadroX(.05);if(b.f==='fim')break}return[b.f,b.ac,JSON.stringify(b.pr)].join()}));await s(k++);
+await p.evaluate(()=>{A.bdf8();A.niver8()});await p.waitForTimeout(200);await s(k++)};

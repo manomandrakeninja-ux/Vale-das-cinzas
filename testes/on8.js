@@ -1,0 +1,30 @@
+const{chromium}=require('playwright');const{fork}=require('child_process');const fs=require('fs');const V=(process.env.VALE_PC||__dirname+'/'),D='/tmp/valeb'+Date.now();
+const abre=()=>new Promise(r=>{const s=fork(V+'servidor/servidor.js',{env:{...process.env,VALE_DADOS:D,PORTA:8132,VALE_TESTE:1},silent:true});s.stdout.on('data',d=>{if(/erro/i.test(d))process.stdout.write('  srv '+d);if(/aberto/.test(d))r(s)});s.stderr.on('data',d=>console.log('SRV ERRO '+d))});
+const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const srv=await abre();const cod=JSON.parse(fs.readFileSync(D+'/config.json')).codigo;
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const cria=async(nome,cls,lvl)=>{const c=await b.newContext({viewport:{width:390,height:760},hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>console.log('ERRO',nome,e.message,e.stack.split('\n')[1]));p.on('console',m=>m.type()==='error'&&!/GL Driver|ERR_|WebSocket/.test(m.text())&&console.log('con',nome,m.text().slice(0,200)));await p.route('**/fonts.g*/**',r=>r.abort());await p.goto('http://localhost:8132/');await p.waitForSelector('#rf');await p.click('#rb1');await p.fill('#rn',nome);await p.fill('#rs','abcd1');await p.fill('#rc',cod);await p.click('#rf .bt');await p.waitForSelector('.ini',{timeout:60000});await p.click(`[data-a="esc:${cls}"]`);await p.click('[data-a=comeca]');await p.click('[data-a=ok]');
+ await p.evaluate(([l])=>{window.PARADO=true;gui=null;desG();S.x.tut=99;S.hist=99;S.lvl=l;S.pd.fazenda=1;for(const z of ORD)S.best[z]=S.max[z]=12;for(const q in SLOTS)if(q!=='anel2')S.eq[q]=criaItem(l,3,q);S.x.apa={capa:'vermelha'};evT=1e9;calc();H.hp=H.st.hp;FX.visual();S.taxa=0;window.TK=setInterval(()=>{for(let i=0;i<3;i++)tick(.05)},150)},[lvl]);return p};
+const foto=async(p,n)=>{await p.evaluate(()=>{for(let i=0;i<3;i++){Mundo.quadro(.05);quadroX(.05)}Telas.hud()});await W(100);await p.screenshot({path:V+'o_'+n+'.png'})};
+const a=await cria('lucas','guerreiro',30),z=await cria('bia','mago',44),c=await cria('constructor','arqueiro',12);const J=(p,f,x)=>p.evaluate(f,x).then(r=>JSON.stringify(r));
+for(const p of[a,z,c])await p.evaluate(()=>{S.x.d6.todas=1;for(const k in PREDIOS)S.pd[k]=3;for(const r in REC)S[r]=200;calc()});await W(2600);
+await a.evaluate(()=>{Rede.manda({t:'clN',n:'Cabras',b:{c:1,s:0}})});await W(400);const cid=await a.evaluate(()=>Rede.cl.eu.id);for(const p of[z,c])await p.evaluate(id=>Rede.manda({t:'clE',id}),cid);await W(2600);
+await a.evaluate(()=>{Telas.sub.jun6='h';A.junto6()});await W(500);console.log('cla',await J(a,()=>Rede.cl.eu&&Rede.cl.eu.m.map(q=>q.id)),await J(z,()=>[S.lvl,!!Rede.ok,Rede.gente.map(g=>[g.nome,g.lvl])]));console.log('lista',await J(a,()=>Rede.he6));await foto(a,1);
+await a.evaluate(()=>A.heP6('bia'));await W(600);console.log('emprestado',await J(a,()=>[S.x.he6&&S.x.he6.n,forHe(S.x.he6),aliados6().map(q=>[q.k,q.f])]),'bia recebeu',await J(z,()=>[S.x.az6]));await z.evaluate(()=>Telas.modal(''));
+for(let i=0;i<14;i++){await a.evaluate(()=>{for(let i=0;i<4;i++){tick(.05);Mundo.quadro(.05);quadroX(.05)}});await W(150)}await foto(a,2);console.log('dano',await J(a,()=>Object.keys(DPS)));
+await c.evaluate(()=>{A.pdN6('r_madeira')});await W(500);await a.evaluate(()=>{Telas.sub.jun6='p';A.junto6()});await W(500);await foto(a,3);
+console.log('pedido',await J(a,()=>Rede.pd6.l));const m0=await c.evaluate(()=>S.madeira);await a.evaluate(()=>{const p=Rede.pd6.l[0];A.pdD6(p.i,20)});await z.evaluate(()=>{const p=Rede.pd6.l[0];A.pdD6(p.i,20)});await W(900);console.log('doado',await J(c,m=>[S.madeira-m,Rede.pd6.l.map(p=>[p.t,p.q,p.dn])],m0),'coracoes',await J(a,()=>[S.x.az6,S.madeira]));
+await a.evaluate(()=>Rede.manda({t:'azG',k:'constructor'}));await W(200);
+for(const p of[a,c]){await p.evaluate(()=>{const i=quadroG6()[0];A.gipega(i);S.c[GIN6[i][0]]=(S.c[GIN6[i][0]]||0)+99999;S.x.ex6.sl=9999;A.gifim()});await W(400)}
+console.log('gincana',await J(a,()=>Rede.gi));await a.evaluate(()=>{Telas.modal('');Telas.sub.jun6='g';A.junto6()});await W(500);await foto(a,4);
+await z.evaluate(()=>{ptSem(90);tw6e=61});await W(900);await z.evaluate(()=>Rede.manda({t:'ca'}));await W(400);console.log('semana',await J(z,()=>[Rede.ca.l,Rede.ca.eu]));
+srv.send('semana');await W(1200);console.log('campeao',await J(a,()=>Rede.ca.at&&[Rede.ca.at.n,Rede.ca.at.p]));await a.evaluate(()=>{Telas.modal('');Telas.fecha();Mundo.poeVista('casa')});for(let i=0;i<25;i++){await a.evaluate(()=>{Mundo.quadro(.05);quadroX(.05)});await W(80)}await foto(a,5);
+// temporada: dois entram, um vê o outro, e nada se mistura
+for(const p of[a,z])await p.evaluate(()=>{Telas.modal('');Mundo.poeVista('luta');A.twnovo6()});await W(1500);await a.evaluate(()=>{S.lvl=21;confMar()});await W(3000);await a.evaluate(()=>{Telas.modal('');Telas.sub.mun6='r';A.mundo6()});await W(700);await foto(a,6);
+console.log('temporada',await J(a,()=>[S.lvl,RAIZ6.lvl,Rede.sala(),Rede.tw6&&Rede.tw6.l.map(q=>[q.n,q.m,q.l]),Rede.perto().map(([p])=>[p.nome,p.lvl])]));
+await z.evaluate(()=>{A.twsai6();Telas.modal('')});await z.evaluate(()=>Rede.manda({t:'heP',id:'lucas'}));await W(500);await c.evaluate(()=>Rede.manda({t:'fzP',id:'lucas',k:'trigo',q:3}));await W(600);console.log('guardado',await J(a,()=>RAIZ6.x.tw6.fila.map(q=>q.k+(q.m?q.m.t:''))));
+await a.evaluate(()=>{Salvo.sujo=true;Rede.sobe()});await W(6500);const ct=JSON.parse(fs.readFileSync(D+'/contas/lucas.json'));console.log('no servidor',ct.save.lvl,ct.save.x.tw6.on,ct.save.x.tw6.sv.lvl,'susp',ct.susp,'rk',ct.rk.lvl);
+await a.reload();await a.waitForFunction(()=>typeof S!=='undefined'&&S&&S.cls&&naTw(),null,{timeout:60000});await W(800);console.log('recarregou',await J(a,()=>[S.lvl,RAIZ6.lvl,naTw()]));
+await a.evaluate(()=>{A.twsai6()});await W(900);console.log('voltou',await J(a,()=>[S.lvl,naTw(),S.x.tw6.fila.length,S.fz.inv.trigo]));
+srv.send('temporada');await W(1500);console.log('fim temp',await J(a,()=>S.x.diario.slice(0,3).map(d=>d.t)),await J(z,()=>[S.x.tw6.v]));
+await b.close();srv.kill();process.exit()})();

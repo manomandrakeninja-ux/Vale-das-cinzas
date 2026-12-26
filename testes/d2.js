@@ -1,0 +1,17 @@
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(()=>{Telas.modal('');S.x.tut=99;S.hist=5;S.lvl=41;for(const k of Object.keys(PREDIOS))S.pd[k]=6;for(const z of ORD){S.best[z]=S.max[z]=12}for(const q in SLOTS)if(q!=='anel2')S.eq[q]=criaItem(38,2,q);for(let i=0;i<24;i++)S.inv.push(vesteIt(criaItem(42,1+i%4)));S.x.dra=hoje();S.x.temp.s=tempS();evT=1e9;S.ouro=1e8;S.po=200;S.madeira=9999;S.minerio=9999;for(const[k,n]of[['raposa',12],['ourico',30],['coruja',8],['dragao',22],['sapo',3],['capivara',44]])S.pets[k]={nv:n,xp:0,est:1,per:'bravo'};S.pet='capivara';S.x.pet2='raposa';S.plantas.trigo=40;S.incub=[{t:'gelo',ini:0,fim:1},{t:'selva',ini:agora(),fim:agora()+9e6}];for(const t in S.ovos)S.ovos[t]=2;calc();FX.visual();FX.petsMudou()});
+let i=1;const an=async(n=6,d=.05)=>p.evaluate(([n,d])=>{for(let k=0;k<n;k++){tick(d);Mundo.quadro(d);quadroX(d)}Telas.luta();Telas.hud()},[n,d]);
+const go=async(f,n=6,y)=>{const r=await p.evaluate(f);if(r!==undefined)console.log('LOG',i,JSON.stringify(r));await an(n);if(y!==undefined)await p.evaluate(y=>{const c=$('fcorpo'),e=[...c.querySelectorAll('h3,b')].find(q=>q.textContent.includes(y));if(e)c.scrollTop+=e.getBoundingClientRect().top-c.getBoundingClientRect().top-8},y);await s(''+i++)};
+await go(()=>{Telas.sub.heroi='eq';Telas.abre('heroi');Telas.sel=S.inv.find(i=>i.s==='arma').id;Telas.folha()},2,'Ritmo');
+await go(()=>{A.cmp5(S.inv.find(i=>i.s==='peito').id)},2);
+await go(()=>{A.prova(S.inv.find(i=>i.s==='arma').id)},8);
+await go(()=>{Telas.modal('');const o=['atk','crit','vida','ouro'].map(k=>[k,origem(k)]);const a=[H.st.atk,H.hp];A.atr('atk');return[o.map(q=>[q[0],q[1].tot,q[1].l.length]),a,H.st.atk]},2);
+await go(()=>{Telas.modal('');const r={};for(const k in OBJV){const n=vestePor(k);r[k]=[n,Math.round(dpsS(H.st)),H.st.hp,H.st.b.ouro,H.st.b.sorte]}Telas.sub.heroi='tal';Telas.folha();A.estilo('dano');return[r,pontos()]},2);
+await go(()=>{const a=JSON.stringify(Telas.tst.t);A.talno();const r=JSON.stringify(S.tal)===a;Telas.fecha();Telas.abre('predio','ferreiro');A.ref('arma',5);return[r,S.ref.arma]},2);
+await go(()=>{Telas.fecha();Telas.abre('pets')},2);
+await go(()=>{A.carp('capivara');S.pets.capivara.hb=1},2,'Humor');
+await go(()=>{},2,'Expedições');
+await go(()=>{Telas.fpz='';},2,'Coleção');
+await go(()=>{Telas.fecha();Mundo.poeVista('casa')},80);
+await go(()=>{Mundo.poeVista('luta');vaiPara('floresta',9);calc();window.hp0=mobs.length},120);
+console.log('LOG pet',await p.evaluate(()=>{DPS={};for(let k=0;k<2400;k++){tick(.05);H.hp=H.st.hp}return JSON.stringify(Object.entries(DPS).map(([k,v])=>[k,Math.round(v)]))}));
+};

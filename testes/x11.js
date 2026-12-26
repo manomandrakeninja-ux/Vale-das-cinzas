@@ -1,0 +1,1 @@
+module.exports=async p=>{await p.click('[data-a=comeca]');await p.waitForTimeout(4000);const r=await p.evaluate(()=>{const h=GL.heroi(S.cls,S.eq,{});const u=h&&h.userData;return JSON.stringify({ks:u&&Object.keys(u),cl:u&&u.acs&&Object.keys(u.acs),gl:Object.keys(GL),cin:Object.keys(Cine),fxi:Object.keys(Mundo.fxi),mun:Object.keys(Mundo)})});console.log('R',r)};

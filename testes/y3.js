@@ -1,0 +1,7 @@
+const sv=JSON.parse(require('fs').readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;S.pd.portal=5;S.montas.grifo=1;S.lvl=90;calc();for(const z of ORD){S.best[z]=20;S.max[z]=20}S.skAuto=false;S.cine=false;$('jogo').classList.add('foto');for(const k of['hud','hist','luta','nav','avisos','falas','dial','qdp','cheg'])$(k)&&($(k).style.display='none');window.DT=0;const h0=horaDia;while(!(horaDia()>.15&&horaDia()<.3))DT+=1e4},sv.g);
+let i=1;for(const z of['outono','cogumelos','salina','aurora','canion','mangue','engrenagem','cinzas','cristalina','vazio']){await p.evaluate(z=>{vaiPara(z,1);Telas.modal('');Mundo.poeVista('luta');for(let i=0;i<150;i++){H.hp=H.st.hp;tick(.05)}escF=null;FX.salto();S.x.cfg.cam=1.25},z);await s(''+i++)}
+await p.evaluate(()=>{vaiPara('floresta',9);const m=ALT7.floresta.sp.find(q=>q.t==='mesa');H.x=m.x+3;H.z=m.z+9;H.livre=9;limpaTrecho();montada=true;FX.salto()});await s('11');
+await p.evaluate(()=>{const m=ALT7.floresta.sp.find(q=>q.t==='ruina');H.x=m.x+3;H.z=m.z+4;H.livre=9;FX.salto()});await s('12');
+await p.evaluate(()=>{const m=ALT7.floresta.sp.find(q=>q.t==='passa');H.x=m.x+4;H.z=m.z+2;H.livre=9;FX.salto()});await s('13');
+await p.evaluate(()=>{const m=ALT7.floresta.sp.find(q=>q.t==='lago');H.x=m.x;H.z=m.z+4;H.y7=-.6;H.livre=9;FX.salto()});await s('14')};

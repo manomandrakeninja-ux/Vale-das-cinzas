@@ -1,0 +1,9 @@
+const{chromium}=require('playwright');const fs=require('fs'),http=require('http');
+http.createServer((q,r)=>{const f=(process.env.VALE_JOGO||__dirname+'/../')+(q.url==='/'?'index.html':q.url.slice(1));if(!fs.existsSync(f))return r.writeHead(404).end();r.writeHead(200,{'content-type':f.endsWith('html')?'text/html':f.endsWith('css')?'text/css':f.endsWith('mp3')?'audio/mpeg':'text/javascript'});r.end(fs.readFileSync(f))}).listen(8123);
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const c=await b.newContext({viewport:{width:390,height:760},deviceScaleFactor:1,hasTouch:true});
+const p=await c.newPage();p.on('pageerror',e=>console.log('ERRO',e.message,e.stack.split('\n')[1]));p.on('console',m=>m.type()==='error'&&console.log('con',m.text().slice(0,4000)));
+await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/three.min.js','utf8'),contentType:'text/javascript'}));await p.route('**/fonts.g*/**',r=>r.abort());
+await p.addInitScript(()=>{window.PARADO=false});
+await p.goto('http://localhost:8123/');await p.waitForSelector('.ini',{timeout:60000});await p.evaluate(()=>{window.PARADO=true;window.DT=0;window.av=(n,d=.05)=>{for(let i=0;i<n;i++)tick(d)};window.pinta=n=>{for(let i=0;i<n;i++)passo(.04)};const dn=Date.now;Date.now=()=>dn()+DT});
+const s=async n=>{await p.waitForTimeout(60);for(let i=0;i<200;i++){if(await p.evaluate(()=>Object.values(GL.mem).every(m=>m.ok||m.erro)))break;await p.waitForTimeout(100)}await p.waitForTimeout(260);await p.evaluate(()=>{pinta(4);Telas.folha&&!$('folha').hidden&&Telas.folha()});await p.waitForTimeout(80);await p.screenshot({path:'s_'+n+'.png',timeout:60000})};
+await require(process.argv[2])(p,s);await b.close();process.exit()})().catch(e=>{console.log(e);process.exit(1)});

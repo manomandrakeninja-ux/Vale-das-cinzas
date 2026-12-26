@@ -1,0 +1,16 @@
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(()=>{Telas.modal('');S.x.tut=99;S.hist=5;S.lvl=41;for(const k of Object.keys(PREDIOS))S.pd[k]=5;let q=1;for(const k of LOTS())S.pd[k]=[3,5,6,8,10,2][q++%6];for(const z of ORD)S.best[z]=S.max[z]=12;evT=1e9;S.x.dra=hoje();S.ouro=1e9;S.madeira=S.minerio=S.erva=S.cristal=S.pele=9999;S.invU=slotI();S.pets.raposa={nv:3,xp:0,est:1};calc();for(const k in Mundo.fxi.POS)Mundo.fxi.monta(k);Mundo.poeVista('casa')});
+let i=1;const an=async(n=6,d=.05)=>p.evaluate(([n,d])=>{for(let k=0;k<n;k++){tick(d);Mundo.quadro(d);quadroX(d)}Telas.hud()},[n,d]);
+const go=async(f,n=6)=>{const r=await p.evaluate(f);if(r!==undefined)console.log('LOG',i,JSON.stringify(r));await an(n);await s(''+i++)};
+const hora=async(f)=>p.evaluate(f=>{const D=window.D0||(window.D0=Date.now.bind(Date));let q=window.q0||0;while(!eval(f)()&&q<4000){q++;const v=q*1000*60*(f.includes('feira')?60:1/6);Date.now=()=>D()+v}return q},f);
+await go(()=>{},60);
+await go(()=>{A.fila5('guilda');A.fila5('mercado');A.fila5('casa');return[S.x.obr5.k,S.x.fil5]},20);
+await go(()=>{Telas.abre('predio','viveiro')},2);
+await go(()=>{Telas.fecha();const v=[...viV.values()].filter(v=>v.o.visible);return[v.length,Object.keys(PREDIOS).map(k=>{try{return S.pd[k]<NV_MAX?mudaPd(k).length:-1}catch(e){return k+e.message}})]},700);
+await go(()=>[!!conv5,falaV&&falaV.m,S.x.fez5.map(q=>q.t)],1);
+console.log('LOG noite',await hora('()=>ehNoite()'));await go(()=>{},60);
+console.log('LOG feira',await hora('()=>feiraOn()'));await go(()=>{},20);
+await go(()=>{Telas.abre('fei5')},2);
+await go(()=>{Telas.fecha();S.invU=-1;Telas.abre('inv5');A.invp('b');A.invp('o');A.invp('m');return[prep(),colL().map(q=>q[0])]},2);
+await go(()=>{Telas.fecha();Mundo.int.panZ&&0;A.invasao5();return[!!masm,invS]},90);
+await go(()=>{for(let k=0;k<4000&&masm;k++){tick(.05);H.hp=H.st.hp}const d=!masm;Mundo.poeVista('casa');S.can[0]={k:'trigo',ini:1,fim:1,t:1};A.coleta5();return[d,S.x.fez5.slice(0,3).map(q=>q.t)]},3);
+};

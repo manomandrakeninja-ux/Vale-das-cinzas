@@ -1,0 +1,4 @@
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');const r=await p.evaluate(async()=>{S.x.tut=99;gui=null;desG();Telas.modal('');S.lvl=22;calc();const w=t=>new Promise(r=>setTimeout(r,t)),v=()=>{const e=$('qdp');return e?[!e.hidden&&e.offsetHeight>0,e.textContent.length]:null},cai=()=>{H.morto=0;H.inv=0;H.hp=1;for(let i=0;i<60&&!(H.morto>0);i++){H.inv=0;H.esc=0;levaDano(1e9,mobs[0])}};const o={};
+Mundo.poeVista('luta');Telas.abre('heroi');await w(100);cai();o.morto=H.morto>0;await w(100);Telas.fecha();await w(100);o.telaAberta=v();
+cai();await w(100);o.naLuta=v();Telas.abre('heroi');quadroX(.05);await w(50);o.comTela=v();Telas.fecha();await w(100);o.abriuEfechou=v();
+cai();await w(100);Mundo.poeVista('casa');quadroX(.05);await w(50);o.foiPraVila=v();Mundo.poeVista('luta');cai();await w(5600);o.depois5s=v();return o});console.log('QDP',JSON.stringify(r))};

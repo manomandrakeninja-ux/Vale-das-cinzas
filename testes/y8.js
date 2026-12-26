@@ -1,0 +1,7 @@
+const sv=JSON.parse(require('fs').readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null;for(const k in MOB7)S.x.casa7.own[k]=1;S.pet=S.pet||Object.keys(S.pets)[0]},sv.g);
+console.log(await p.evaluate(()=>{const t=performance.now();A.casa7();Telas.luta();for(let i=0;i<20;i++)tick(.05);quadroX(.05);return JSON.stringify([masm&&masm.area7,Rede.sala(),Math.round(performance.now()-t),S.x.desc7>Date.now()])}));await s('1');
+console.log(await p.evaluate(()=>{A.mvp7('harpa7');JOY.on=1;JOY.m=1;JOY.dx=1;JOY.dy=0;for(let i=0;i<60;i++)tick(.05);JOY.on=0;Telas.luta();return JSON.stringify([H.x,H.z,S.x.casa7.l.length])}));
+await p.evaluate(()=>{A.cor7('c','3');A.cor7('p','4')});await s('2');
+let i=3;for(const[t,k,v]of[['deco7','dc7','l'],['deco7','dc7','m'],['mentor7'],['altar7'],['clas7']]){await p.evaluate(([t,k,v])=>{Telas.modal('');Telas.fecha();if(k)Telas.sub[k]=v;Telas.abre(t)},[t,k,v]);await s(String(i++))}
+await p.evaluate(()=>{Telas.fecha();Rede.cl={eu:{id:'1',n:'Os Cabras',b:{c:1,s:0},dono:'x',nv:9,xp:1,pts:1,banco:0,m:Array.from({length:9},(_,i)=>({id:'q'+i,n:'P'+i,cls:Object.keys(CLS)[i%6],eq:eqB7({id:'q'+i*3,lvl:40}),lvl:9})),sede:{salao:3,quartel:4,tesouro:6,biblio:3}},l:[]};vaiSede7();for(let i=0;i<20;i++)tick(.05);Telas.luta();quadroX(.05)});await s('8');console.log(await p.evaluate(()=>{A.sai7();return JSON.stringify([!!masm,Mundo.vista])}))};

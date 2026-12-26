@@ -1,0 +1,3 @@
+#!/bin/bash
+# ver.sh teste: roda um teste e mostra só o que interessa. As fotos saem como s_1.png, s_2.png…
+cd "$(dirname "$0")";node t.js ./$1.js 2>&1 | grep -v "GL Driver\|ERR_F"

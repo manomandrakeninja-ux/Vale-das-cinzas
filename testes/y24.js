@@ -1,0 +1,4 @@
+const fs=require('fs');const sv=JSON.parse(fs.readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null},sv.g);await p.waitForTimeout(2000);await p.evaluate(()=>{for(let i=0;i<80;i++){tick(.05);passo(.05)}aviso('Determinação 1: você volta mais forte contra este chefe','coracao');aviso('Item novo: Espada','item');for(let i=0;i<4;i++)quadroX(.1)});await s('1');
+await p.evaluate(()=>{raideL(0,0);for(let i=0;i<20*12;i++)tick(.05);Telas.luta();aviso('Olá','item');for(let i=0;i<4;i++)quadroX(.1)});await s('2');
+await p.evaluate(()=>{Se7.limpa();Telas.modal('');chefao=null;while(mobs.length)mobs.pop();S.x.cfg.br8=3;for(let i=0;i<40;i++){tick(.05);passo(.05)}for(let i=0;i<30;i++)quadroX(.1)});await s('3')};

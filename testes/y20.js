@@ -1,0 +1,6 @@
+const fs=require('fs');const sv=JSON.parse(fs.readFileSync(__dirname+'/saves.json'));
+module.exports=async(p,s)=>{await p.click('[data-a=comeca]');await p.evaluate(sv=>{carrega(JSON.parse(sv));Telas.modal('');S.x.tut=99;gui=null;escF=null},sv.g);await p.waitForTimeout(2500);await p.evaluate(()=>{for(let i=0;i<60;i++){tick(.05);passo(.05)}Telas.hud();Telas.luta()});await s('1');
+console.log('BOTOES',await p.evaluate(()=>{const v=[...document.querySelectorAll('#jogo button,#jogo [data-a]')].filter(b=>{const r=b.getBoundingClientRect();if(r.width<9||r.height<9||r.bottom<0||r.top>innerHeight)return 0;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return e&&(b===e||b.contains(e))});return v.length+' '+v.map(b=>b.dataset.a||b.id).join(' ')}));
+console.log('ABAS',await p.evaluate(()=>[...document.querySelectorAll('#hud button')].map(b=>b.dataset.a).join(' ')));
+await p.click('#hud [data-a=menu8]').catch(()=>{});await p.waitForTimeout(400);await s('2');console.log('MENU',await p.evaluate(()=>[Telas.aba,document.querySelectorAll('#folha button').length]));
+await p.evaluate(()=>{Telas.fecha();Telas.modal('');const b=document.querySelector('[data-a=\"nav:guilda\"],[data-a=\"tela:guilda\"]');b&&b.click()});await p.waitForTimeout(400);await s('3')};
