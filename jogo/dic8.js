@@ -1407,4 +1407,161 @@ Uma decisão espera você|A decision awaits you|Una decisión te espera
 Conhecer os Terraços|Visit the Terraces|Conocer las Terrazas
 Conhecer os Canais|Visit the Canals|Conocer los Canales
 Estrela do dia|Star of the day|Estrella del día
-Os três andares da capital|The three floors of the capital|Los tres pisos de la capital`;
+Os três andares da capital|The three floors of the capital|Los tres pisos de la capital
+Para onde?|Where to?|¿Adónde?
+Você está em|You are at|Estás en
+Sua missão|Your quest|Tu misión
+Pronta para receber|Ready to collect|Lista para recibir
+Voltar a lutar|Back to the fight|Volver a luchar
+#, fase #|#, stage #|#, fase #
+Ferreiro, mercado, guilda, viveiro|Blacksmith, market, guild, nursery|Herrero, mercado, gremio, criadero
+Plantar, colher e cuidar dos bichos|Plant, harvest and care for the animals|Plantar, cosechar y cuidar animales
+Brasaluz, a capital|Brasaluz, the capital|Brasaluz, la capital
+Onde todos os jogadores se encontram|Where all players meet|Donde se encuentran todos los jugadores
+Minha casa|My house|Mi casa
+Móveis e descanso|Furniture and rest|Muebles y descanso
+Raides, Fosso, Labirinto e Escalada|Raids, the Pit, Labyrinth and Climb|Incursiones, Foso, Laberinto y Escalada
+Regiões abertas|Open regions|Regiones abiertas
+Lutar leva o herói para caçar. Vila é o povoado da região, com construções e loja.|Fight sends your hero hunting. Village is the region's settlement, with buildings and a shop.|Luchar lleva al héroe a cazar. Aldea es el poblado de la región, con edificios y tienda.
+Fase # de #|Stage # of #|Fase # de #
+Ainda fechadas: #|Still closed: #|Aún cerradas: #
+A próxima é #. #.|Next is #. #.|La próxima es #. #.
+Ver o mapa da região|See the region map|Ver el mapa de la región
+Ir para vila, fazenda, casa ou outra região|Go to village, farm, house or another region|Ir a la aldea, granja, casa u otra región
+Vila das Cinzas|Ash Village|Aldea de las Cenizas
+Sua casa|Your house|Tu casa
+Terraços de Brasaluz|Brasaluz Terraces|Terrazas de Brasaluz
+Canais de Brasaluz|Brasaluz Canals|Canales de Brasaluz
+Dentro de casa|Indoors|Dentro de casa
+Fase # · de volta à luta|Stage # · back to the fight|Fase # · de vuelta a la lucha
+Fase # · você já está na luta|Stage # · you are already fighting|Fase # · ya estás luchando
+Você já está aqui, na fase #|You are already here, at stage #|Ya estás aquí, en la fase #
+Você já está aqui|You are already here|Ya estás aquí
+Você já está aqui. Toque em uma casa|You are already here. Tap a house|Ya estás aquí. Toca una casa
+A sua vila|Your village|Tu aldea
+Sair daqui?|Leave this place?|¿Salir de aquí?
+Você está no meio de uma luta especial. Se sair agora, ela termina.|You are in the middle of a special fight. If you leave now, it ends.|Estás en medio de una lucha especial. Si sales ahora, termina.
+Você está no meio de uma luta especial. Se sair agora, ela termina e a chave gasta não volta.|You are in the middle of a special fight. If you leave now, it ends and the key is not returned.|Estás en medio de una lucha especial. Si sales ahora, termina y la llave gastada no vuelve.
+Ficar e terminar|Stay and finish|Quedarme y terminar
+Sair e ir|Leave and go|Salir e ir
+# construção em ruínas. Toque na placa vermelha.|# ruined building. Tap the red sign.|# edificio en ruinas. Toca el cartel rojo.
+# construções em ruínas. Toque na placa vermelha.|# ruined buildings. Tap the red sign.|# edificios en ruinas. Toca el cartel rojo.
+Toque em uma construção para melhorar.|Tap a building to upgrade it.|Toca un edificio para mejorarlo.
+Lutar aqui|Fight here|Luchar aquí
+Minha vila|My village|Mi aldea
+Reconstrua o Portal, na Vila das Cinzas|Rebuild the Portal in Ash Village|Reconstruye el Portal en la Aldea de las Cenizas
+Reconstrua o Viveiro, na Vila das Cinzas|Rebuild the Nursery in Ash Village|Reconstruye el Criadero en la Aldea de las Cenizas
+Vença a fase 10 de #|Beat stage 10 of #|Vence la fase 10 de #
+Consiga uma montaria que voa|Get a flying mount|Consigue una montura voladora
+Vença fases e venda itens|Win stages and sell items|Gana fases y vende objetos
+Colha na Fazenda|Harvest at the Farm|Cosecha en la Granja
+Lute em #: o herói recolhe sozinho|Fight in #: the hero gathers on his own|Lucha en #: el héroe recoge solo
+Vem de #|Comes from #|Viene de #
+Reciclando itens e em masmorras|From recycling items and dungeons|Reciclando objetos y en mazmorras
+Onde|Where|Dónde
+#, a vila de #|#, the village of #|#, la aldea de #
+Vila das Cinzas, a sua vila|Ash Village, your village|Aldea de las Cenizas, tu aldea
+Você sai da luta e entra em #. É um povoado, não é onde os bichos ficam.|You leave the fight and enter #. It is a settlement, not where the monsters are.|Sales de la lucha y entras en #. Es un poblado, no es donde están los bichos.
+Você vai para a sua vila.|You go to your village.|Vas a tu aldea.
+Toque na placa vermelha: #.|Tap the red sign: #.|Toca el cartel rojo: #.
+Toque em Reconstruir. Pronto, a missão termina na hora.|Tap Rebuild. That's it, the quest completes right away.|Toca Reconstruir. Listo, la misión termina al instante.
+O herói vai para lá e luta sozinho. Você não precisa andar.|The hero goes there and fights alone. You don't need to walk.|El héroe va allí y lucha solo. No necesitas caminar.
+Cada fase vencida abre a próxima. Hoje você está na fase #. O chefe espera na fase #.|Each stage won opens the next. You are at stage #. The boss waits at stage #.|Cada fase ganada abre la siguiente. Hoy estás en la fase #. El jefe espera en la fase #.
+Cada fase vencida abre a próxima. Hoje você está na fase #.|Each stage won opens the next. You are at stage #.|Cada fase ganada abre la siguiente. Hoy estás en la fase #.
+O botão no canto de baixo tem que dizer Avançando. Se disser Parado, toque nele.|The button in the bottom corner must say Advancing. If it says Stopped, tap it.|El botón de la esquina de abajo debe decir Avanzando. Si dice Parado, tócalo.
+A fase # pede força de nível #, e a sua é #. Vista os melhores itens em Herói e melhore no Ferreiro.|Stage # needs level # strength, and yours is #. Wear your best items in Hero and upgrade at the Blacksmith.|La fase # pide fuerza de nivel #, y la tuya es #. Usa tus mejores objetos en Héroe y mejora en el Herrero.
+Pets, no botão da pata|Pets, on the paw button|Mascotas, en el botón de la pata
+Herói, na aba Montaria|Hero, Mount tab|Héroe, pestaña Montura
+Herói, na aba Talentos|Hero, Talents tab|Héroe, pestaña Talentos
+Herói, na aba Itens|Hero, Items tab|Héroe, pestaña Objetos
+Fazenda, no botão da casinha com broto|Farm, on the little house with a sprout|Granja, en el botón de la casita con brote
+Masmorra de #|# dungeon|Mazmorra de #
+Aqui mesmo, na luta|Right here, in the fight|Aquí mismo, en la lucha
+O ovo já está no ninho. Faltam #. Pode fechar o jogo.|The egg is already in the nest. # left. You can close the game.|El huevo ya está en el nido. Faltan #. Puedes cerrar el juego.
+O ovo está pronto!|The egg is ready!|¡El huevo está listo!
+Quando ele estiver se mexendo, toque em Abrir.|When it starts moving, tap Open.|Cuando se esté moviendo, toca Abrir.
+Toque em Chocar ovo para pôr no ninho.|Tap Hatch egg to put it in the nest.|Toca Incubar huevo para ponerlo en el nido.
+Espere o tempo dele. Pode fechar o jogo.|Wait for it. You can close the game.|Espera su tiempo. Puedes cerrar el juego.
+Você está sem ovo. Eles caem dos bichos e dos chefes|You have no eggs. They drop from monsters and bosses|No tienes huevos. Caen de los bichos y los jefes
+Abra Herói e a aba Montaria.|Open Hero and the Mount tab.|Abre Héroe y la pestaña Montura.
+A mais perto de você é #.|The closest one for you is #.|La más cercana para ti es #.
+Toque em Conseguir.|Tap Get.|Toca Conseguir.
+# abre com #. #|# opens with #. #|# abre con #. #
+Toque em um talento aceso para gastar um ponto.|Tap a lit talent to spend a point.|Toca un talento encendido para gastar un punto.
+Não tem erro: dá para devolver de graça.|No mistakes: you can undo it for free.|No hay error: puedes devolverlo gratis.
+Com pressa? Montar por estilo gasta tudo por você.|In a hurry? Build by style spends everything for you.|¿Con prisa? Montar por estilo gasta todo por ti.
+Você está sem pontos. Cada nível novo dá um.|You have no points. Each new level gives one.|No tienes puntos. Cada nivel nuevo da uno.
+Abra Herói.|Open Hero.|Abre Héroe.
+Toque em Equipar melhores. Ele veste tudo sozinho.|Tap Equip best. It puts everything on.|Toca Equipar mejores. Se pone todo solo.
+Você tem # plantas prontas. A bolinha amarela mostra quais.|You have # plants ready. The yellow dot shows which.|Tienes # plantas listas. El punto amarillo muestra cuáles.
+Você tem # planta pronta. A bolinha amarela mostra quais.|You have # plant ready. The yellow dot shows which.|Tienes # planta lista. El punto amarillo muestra cuál.
+Passe o dedo por cima delas para colher.|Slide your finger over them to harvest.|Pasa el dedo por encima para cosechar.
+Suas plantas ainda estão crescendo. O trigo leva pouco tempo.|Your plants are still growing. Wheat takes little time.|Tus plantas aún están creciendo. El trigo tarda poco.
+Bolinha amarela é planta pronta: passe o dedo para colher.|A yellow dot means ready: slide your finger to harvest.|Punto amarillo es planta lista: pasa el dedo para cosechar.
+Toque em Plantar e escolha o trigo.|Tap Plant and choose wheat.|Toca Plantar y elige el trigo.
+Passe o dedo na terra marrom para plantar.|Slide your finger on the brown soil to plant.|Pasa el dedo por la tierra marrón para plantar.
+São 5 salas e um chefe no fim. O herói luta sozinho.|5 rooms and a boss at the end. The hero fights alone.|Son 5 salas y un jefe al final. El héroe lucha solo.
+Cada entrada gasta uma chave. Você ganha uma por dia.|Each entry uses a key. You get one per day.|Cada entrada gasta una llave. Ganas una por día.
+Passe da fase 5 em qualquer região|Go past stage 5 in any region|Pasa la fase 5 en cualquier región
+Você está sem chave. Amanhã ganha outra, e chefes também derrubam|You have no keys. You get another tomorrow, and bosses drop them too|No tienes llaves. Mañana ganas otra, y los jefes también sueltan
+Você chega lá na hora, pelo portal.|You get there instantly, through the portal.|Llegas al instante, por el portal.
+O herói luta sozinho.|The hero fights alone.|El héroe lucha solo.
+Toque em cima dos bichos para ajudar.|Tap the monsters to help.|Toca los bichos para ayudar.
+Antes disso|Before that|Antes de eso
+Ainda falta|Still missing|Aún falta
+# de #. #.|# of #. #.|# de #. #.
+Feito: # de #|Done: # of #|Hecho: # de #
+Buscar #|Get #|Buscar #
+Me leva lá|Take me there|Llévame allí
+Agora não|Not now|Ahora no
+Lutar em #|Fight in #|Luchar en #
+Lutar na Floresta de Musgo|Fight in the Moss Forest|Luchar en el Bosque de Musgo
+Reconstruir o Portal|Rebuild the Portal|Reconstruir el Portal
+Ver as montarias|See the mounts|Ver las monturas
+Ir para #|Go to #|Ir a #
+Antes: #|First: #|Antes: #
+Falta # de #|Missing # of #|Falta # de #
+Missão liberada: toque em Ir|Quest unlocked: tap Go|Misión liberada: toca Ir
+A aula começa quando um bicho chegar perto|The lesson starts when a monster gets close|La clase empieza cuando un bicho se acerque
+Aqui é #. Toque na placa|This is #. Tap the sign|Esto es #. Toca el cartel
+Agora toque em|Now tap|Ahora toca
+Missão|Quest|Misión
+Em qualquer luta. O herói faz sozinho.|In any fight. The hero does it alone.|En cualquier lucha. El héroe lo hace solo.
+Caem dos bichos em qualquer luta.|They drop from monsters in any fight.|Caen de los bichos en cualquier lucha.
+O chefe aparece no fim de cada fase múltipla de 5. Deixe em Avançando.|The boss appears at the end of every 5th stage. Leave it on Advancing.|El jefe aparece al final de cada quinta fase. Déjalo en Avanzando.
+Bichos com nome dourado. Aparecem nas fases mais altas.|Monsters with golden names. They show up in higher stages.|Bichos con nombre dorado. Aparecen en las fases más altas.
+Aparece de repente, brilhando. Toque nele antes que fuja.|It appears suddenly, glowing. Tap it before it runs.|Aparece de repente, brillando. Tócalo antes de que huya.
+Árvores, pedras e ervas na trilha. O herói para e recolhe sozinho.|Trees, rocks and herbs on the trail. The hero stops and gathers alone.|Árboles, piedras y hierbas en el camino. El héroe se detiene y recoge solo.
+Só conta quando está de noite no jogo.|It only counts when it is night in the game.|Solo cuenta cuando es de noche en el juego.
+Toque em cima dos bichos durante a luta.|Tap the monsters during the fight.|Toca los bichos durante la lucha.
+Toque no bicho quando o anel fechar em volta dele.|Tap the monster when the ring closes around it.|Toca el bicho cuando el anillo se cierre a su alrededor.
+Use poderes de fogo, gelo, raio ou veneno.|Use fire, ice, lightning or poison powers.|Usa poderes de fuego, hielo, rayo o veneno.
+Barris e cristais no chão: toque neles perto dos bichos.|Barrels and crystals on the ground: tap them near monsters.|Barriles y cristales en el suelo: tócalos cerca de los bichos.
+Aperte o escudo bem na hora em que o bicho bate.|Press the shield right when the monster hits.|Pulsa el escudo justo cuando el bicho golpea.
+Aperte os botões de poder, no canto de baixo.|Press the power buttons in the bottom corner.|Pulsa los botones de poder, en la esquina de abajo.
+Na Fazenda. Bolinha amarela é planta pronta.|At the Farm. A yellow dot means ready.|En la Granja. Punto amarillo es planta lista.
+Vila, Ferreiro, botão +1.|Village, Blacksmith, +1 button.|Aldea, Herrero, botón +1.
+Vila, Ferreiro, aba Encantar.|Village, Blacksmith, Enchant tab.|Aldea, Herrero, pestaña Encantar.
+Herói, Itens. Toque em um item e em Reciclar.|Hero, Items. Tap an item and then Recycle.|Héroe, Objetos. Toca un objeto y luego Reciclar.
+Herói, Itens. Toque em um item e em Vender.|Hero, Items. Tap an item and then Sell.|Héroe, Objetos. Toca un objeto y luego Vender.
+Pets. Toque em um pet e em Alimentar.|Pets. Tap a pet and then Feed.|Mascotas. Toca una mascota y luego Alimentar.
+Mapa, Masmorras. Gasta uma chave.|Map, Dungeons. Uses one key.|Mapa, Mazmorras. Gasta una llave.
+Fazenda, Extras. Misture dois ingredientes.|Farm, Extras. Mix two ingredients.|Granja, Extras. Mezcla dos ingredientes.
+Vive em #. Lute lá e ele aparece.|Lives in #. Fight there and it shows up.|Vive en #. Lucha allí y aparece.
+Plante na Fazenda.|Plant it at the Farm.|Plántalo en la Granja.
+Pesque na doca.|Fish at the dock.|Pesca en el muelle.
+Dos bichos da Fazenda.|From the Farm animals.|De los animales de la Granja.
+Fabrique em Ofícios.|Craft it in Trades.|Fabrícalo en Oficios.
+Lute em #. Conta sozinho.|Fight in #. It counts by itself.|Lucha en #. Cuenta solo.
+Pesque na doca, no menu Jogos.|Fish at the dock, in the Games menu.|Pesca en el muelle, en el menú Juegos.
+Onde fica cada coisa|Where everything is|Dónde está cada cosa
+Oásis Dourado|Golden Oasis|Oasis Dorado
+Mina|Mine|Mina
+Serraria|Sawmill|Aserradero
+Curtume|Tannery|Curtiduría
+Missão ruim?|Bad quest?|¿Misión mala?
+Uma vez por dia, escolha outra entre três.|Once a day, pick another one out of three.|Una vez al día, elige otra entre tres.
+Escolher|Choose|Elegir
+Tarefas do dia #|Daily tasks #|Tareas del día #
+Completar todas rende uma runa.|Completing all of them gives a rune.|Completarlas todas da una runa.
+Pedidos|Requests|Pedidos`;
