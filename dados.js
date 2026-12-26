@@ -108,7 +108,7 @@ const RELIQ={
 const SALAS=5;
 
 const PREDIOS={
- ferreiro:{n:'Ferreiro',d:'Refina cada parte do seu equipamento.',c:{ouro:40,madeira:6}},
+ ferreiro:{n:'Ferreiro',d:'Deixa suas peças mais fortes.',c:{ouro:40,madeira:6}},
  fazenda:{n:'Fazenda',d:'Mais canteiros e plantas que crescem mais rápido.',c:{ouro:70,madeira:10}},
  viveiro:{n:'Viveiro',d:'Choca ovos e treina os pets.',c:{ouro:110,madeira:14,erva:6}},
  guilda:{n:'Guilda',d:'Missões com recompensas melhores.',c:{ouro:220,madeira:22,erva:12}},
@@ -195,7 +195,7 @@ const HIST=[
 const MISS=[
  {k:'mortes',o:n=>`Derrote ${n} bichos`,q:l=>40+l*3},{k:'colheitas',o:n=>`Colha ${n} canteiros`,q:()=>4,pr:'fazenda'},
  {k:'itens',o:n=>`Encontre ${n} equipamentos`,q:l=>8+(l>>2)},{k:'chefes',o:n=>`Vença ${n} chefes de fase`,q:()=>2},
- {k:'recic',o:n=>`Recicle ${n} equipamentos`,q:()=>8},{k:'refino',o:n=>`Refine ${n} vezes no ferreiro`,q:()=>4,pr:'ferreiro'},
+ {k:'recic',o:n=>`Recicle ${n} equipamentos`,q:()=>8},{k:'refino',o:n=>`Reforce ${n} vezes no ferreiro`,q:()=>4,pr:'ferreiro'},
  {k:'toques',o:n=>`Acerte ${n} toques nos bichos`,q:()=>40},{k:'dourados',o:n=>`Pegue ${n} bicho dourado`,q:()=>1},
  {k:'comida',o:n=>`Alimente os pets ${n} vezes`,q:()=>5,pr:'viveiro'}];
 const CARTA_NV=[1,3,7,15,30], CARTA_V={critd:3,sorte:3,rec:3,off:4,ouro:3,esq:.5,dano:1.5,vida:2,regen:.1,crit:.6,def:.8,chefe:2,vel:.8,xp:2};

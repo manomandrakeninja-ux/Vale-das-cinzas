@@ -39,7 +39,7 @@ L9('ovo').pronto=()=>S.pd.viveiro>0&&ORD.some(z=>S.ovos[z]>0)&&S.incub.length<va
 {const p=L9('refino').p;p[0].t='O <b>Ferreiro</b> deixa sua arma mais forte. Toque em Vila.';p[1].t='Toque no <b>Ferreiro</b>. Ele deixa sua arma mais forte.';p[2].t='Toque em <b>+1</b>. Vale até para a próxima arma que você achar.';p.length=4}
 L9('bola').p[0].t='<b>Bolinha vermelha</b> em um botão: tem coisa boa ali!';
 {const p=L9('missao').p;p[0].t='A Guilda dá <b>missões</b> com prêmio. Toque em Missões.';p[1].t='A barra enche sozinha enquanto você joga. Encheu? Volte aqui e toque em <b>Receber</b>.'}
-L9('estrela').p=[{t:'Não sabe o que fazer? Toque na <b>estrela</b>.',q:'#agb',ok:()=>Telas.aba==='agora'},{t:'Ela mostra o que dá para fazer agora. Toque em <b>Ir</b> e ela leva você.',q:'#fcorpo .card.h'},fecha5()];
+L9('estrela').p=[{t:'Não sabe o que fazer? <b>Toque aqui!</b>',q:'#agb',ok:()=>Telas.aba==='agora'},{t:'Eu sempre digo a próxima coisa. O <b>botão verde</b> leva você até lá.',q:()=>document.querySelector('#fcorpo .gr9b')||document.querySelector('#fcorpo .card'),ini:()=>{S.x.cfg.oq9=1}},fecha5()];
 {const p=L9('comb8').p;p[0].t='Quer andar você mesmo? <b>Encoste o dedo aqui e arraste.</b>';p[1].t='Isso! Quando solta, ele anda sozinho. Este botão <b>pula para longe</b> do perigo. Toque nele.';p[2].t='O <b>escudo</b> protege você. Toque nele.';
  L9('comb8').p=[p[0],p[1],p[2],{t:'E este é o seu <b>poder</b>! Ele usa sozinho, mas você pode tocar quando quiser.',q:()=>document.querySelector('#luta [data-a^="sk:"]')}]}
 L9('esquiva').p[0].t='<b>Vermelho no chão</b> é perigo! Arraste o dedo para sair de cima, ou toque no botão de pular.';
@@ -95,8 +95,9 @@ const FACIL9=['guerreiro','arqueiro','templario'];
 {const t0=tick;tick=function(dt){if(S&&S.cls&&S.hist===0&&S.x.tut<99&&!GT().f.ola&&($('modal').firstChild||Mundo.vista==='mini'))return;if(novo9()&&S.hist<10&&S.zona==='floresta'&&S.fase.floresta===5&&!masm&&Mundo.vista!=='luta'&&Mundo.vista!=='mini')return;t0(dt)}}
 // ---------- tela do herói: o botão que importa vem logo abaixo das peças ----------
 const tiraS9=q=>{const c=$('fcorpo'),e=[...c.querySelectorAll('h3,.sec9')].find(e=>e.textContent.trim().startsWith(q));if(!e)return;while(e.nextElementSibling&&!e.nextElementSibling.matches('h3,.sec9'))e.nextElementSibling.remove();e.remove()};
-{const f0=Telas.folha;Telas.folha=function(){const r=f0.call(this);if(this.aba==='pets'&&S.lvl<10&&Object.keys(S.pets||{}).length<2){tiraS9('Cruzamento');tiraS9('Expedições')}if(this.aba==='heroi'&&(this.sub.heroi||'eq')==='eq')arruma9();return r}}
+{const f0=Telas.folha;Telas.folha=function(){const r=f0.call(this);if(this.aba==='pets'&&S.lvl<10&&Object.keys(S.pets||{}).length<2){tiraS9('Juntar dois pets');tiraS9('Mandar pet')}if(this.aba==='heroi'&&(this.sub.heroi||'eq')==='eq')arruma9();return r}}
 function arruma9(){const c=$('fcorpo'),eq=c.querySelector('.eqs');if(!eq||c.querySelector('.tp9'))return;const n=S.inv.filter(melhora).length,d=document.createElement('div');d.className='tp9';const v=c.querySelector('[data-a="melhores"]');if(v)v.remove();
- d.innerHTML=`<button class="bt w ${n?'g':'s'}" data-a="melhores" ${n?'':'disabled'}>${n?`Vestir os melhores (${n})`:'Você já veste o melhor que tem'}</button>`;eq.after(d);
+ const P=simp9()&&!novo9()?plano9():null;
+ d.innerHTML=P&&P.length?`<button class="bt w g gr9b" data-a="forte9">Ficar mais forte<small>${P.join(', ')}</small></button>`:`<button class="bt w ${n?'g':'s'}" data-a="melhores" ${n?'':'disabled'}>${n?`Vestir os melhores (${n})`:'Você já veste o melhor que tem'}</button>`;eq.after(d);
  if(S.lvl<15){tiraS9('Vestir para');tiraS9('Conjuntos prontos');
   const s=c.querySelector('[data-a="msel0"]');if(s)s.remove();const l=c.querySelector('[data-a="limpa"]');if(l&&S.inv.length<12)l.remove();const f=c.querySelector('[data-a^="filt:"]');if(f&&S.inv.length<12)f.parentElement.remove();for(const e of c.querySelectorAll('.card'))if(/^Travar sozinho/.test(e.textContent.trim()))e.remove()}}

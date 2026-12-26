@@ -15,4 +15,4 @@ for(let n=0;n<2600;n++){const o=await p.evaluate(E);if(await p.evaluate(()=>S.hi
  if(o.k.startsWith('LIVRE')){if(ig>25&&o.i){await bate(...o.i);ig=0}await anda(6)}else if(o.k.includes('comb8:0'))await puxa(...o.p);else if(o.p){await bate(...o.p);await anda(4);if(o.k.includes('M ')||o.k.startsWith('CENA'))await p.waitForTimeout(250)}else await anda(6);
  if(ig>90){console.log('ERRO a criança travou em: '+o.k.slice(0,160));await s(k++);break}}
 const f=await p.evaluate(()=>({h:S.hist,l:S.lvl,q:S.c.quedas||0}));const grande=lido.filter(x=>x.startsWith('G ')&&x.length>150);
-if(f.h<alvo)console.log('ERRO parou na missão '+f.h);if(grande.length)console.log('ERRO fala comprida demais: '+grande[0]);console.log(f.h>=alvo?'OK':'',JSON.stringify(f),lido.length+' momentos');await s(k++)};
+if(f.h<alvo)console.log('ERRO parou na missão '+f.h);if(grande.length)console.log('ERRO fala comprida demais: '+grande[0]);console.log(f.h>=alvo?'OK':'',JSON.stringify(f),lido.length+' momentos');if(process.env.SALVA)require('fs').writeFileSync(process.env.SALVA,await p.evaluate(()=>{S.ts=agora();return JSON.stringify(S)}));await s(k++)};

@@ -1581,4 +1581,59 @@ Na sua fazenda|At your farm|En tu granja
 No botão Herói|Hero button|En el botón Héroe
 No botão Pets|Pets button|En el botón Mascotas
 Construir sozinho quando tiver tudo|Build by itself when I have everything|Construir solo cuando tenga todo
-Mão|Hand|Mano`;
+Mão|Hand|Mano
+O que eu faço?|What do I do?|¿Qué hago?
+Mais|More|Más
+Missão pronta!|Quest complete!|¡Misión lista!
+Pegar o prêmio|Claim the reward|Recoger el premio
+Ver o que falta|See what is missing|Ver qué falta
+Fazer agora|Do it now|Hacerlo ahora
+Também dá para fazer|You can also do|También puedes hacer
+Enquanto isso|Meanwhile|Mientras tanto
+Faça agora|Do this now|Haz esto ahora
+Na fazenda, agora|On the farm, now|En la granja, ahora
+Ficar mais forte|Get stronger|Hacerse más fuerte
+Mais forte!|Stronger!|¡Más fuerte!
+de força|power|de fuerza
+Boa!|Great!|¡Bien!
+Você caiu!|You fell!|¡Caíste!
+Não perdeu nada. Mas dá para voltar mais forte agora mesmo.|You lost nothing. But you can come back stronger right now.|No perdiste nada. Pero puedes volver más fuerte ahora mismo.
+Você já está no máximo por agora|You are at your best for now|Ya estás al máximo por ahora
+Viajar|Travel|Viajar
+Vila, fazenda, capital e regiões|Village, farm, capital and regions|Aldea, granja, capital y regiones
+Lutas especiais|Special fights|Luchas especiales
+Chefes enormes e itens raros|Huge bosses and rare items|Jefes enormes y objetos raros
+Plante, colha e cuide dos bichos|Plant, harvest and care for animals|Planta, cosecha y cuida animales
+Jogue junto e converse|Play together and chat|Juega en grupo y conversa
+Pesca, cartas e corridas|Fishing, cards and races|Pesca, cartas y carreras
+Comprar e vender|Buy and sell|Comprar y vender
+Mercado e lojas|Market and shops|Mercado y tiendas
+Como se joga|How to play|Cómo se juega
+Som, letra e conta|Sound, text and account|Sonido, letra y cuenta
+Mais coisas|More things|Más cosas
+Procurar pelo nome|Search by name|Buscar por nombre
+Mais do herói|More about the hero|Más del héroe
+Fabricar|Craft|Fabricar
+Truques dos pets|Pet tricks|Trucos de mascotas
+Todos|All|Todos
+Me mostra onde tocar|Show me where to tap|Muéstrame dónde tocar
+Me mostra|Show me|Muéstrame
+Ver por dentro|Look inside|Ver por dentro
+Escolher por mim|Choose for me|Elegir por mí
+Vender tudo|Sell all|Vender todo
+Desfazer|Undo|Deshacer
+Quase cheio. Venda alguma coisa para continuar colhendo.|Almost full. Sell something to keep harvesting.|Casi lleno. Vende algo para seguir cosechando.
+Reforçar|Reinforce|Reforzar
+Deixa suas peças mais fortes.|Makes your gear stronger.|Hace más fuertes tus piezas.
+Limite do reforço|Reinforce limit|Límite de refuerzo
+Sua força|Your power|Tu fuerza
+Juntar dois pets|Combine two pets|Juntar dos mascotas
+Ferramentas|Tools|Herramientas
+Jeito do jogo|Game style|Estilo de juego
+No fácil, cada tela mostra só o principal, e a Pipoca ajuda mais.|On easy, each screen shows only the essentials, and Pipoca helps more.|En fácil, cada pantalla muestra solo lo principal y Pipoca ayuda más.
+Completo|Full|Completo
+Legal!|Cool!|¡Genial!
+Ver agora|See now|Ver ahora
+O que rende mais agora|What pays best now|Lo que rinde más ahora
+Compra quase tudo: prédios, reforço, treino e sementes.|Buys almost everything: buildings, reinforcing, training and seeds.|Compra casi todo: edificios, refuerzo, entrenamiento y semillas.
+Está tudo em dia|All caught up|Todo al día`;
