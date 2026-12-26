@@ -36,7 +36,12 @@ A senha do dono aparece na janela do servidor. Ela tambem fica em dados/config.j
 No painel da para: criar senha nova para quem esqueceu, desconectar, bloquear, silenciar,
 dar premio, avisar todo mundo, ver progresso estranho e restaurar uma copia de seguranca.
 Os problemas que os amigos relatam pelo jogo (Ajustes > Relatar um problema) aparecem ali.
+Ele tambem mostra em que ponto os jogadores param e em quais celulares o jogo trava mais.
 O painel so abre neste PC ou no mesmo Wi-Fi, nunca pelo link dos amigos.
+
+CONVIDAR AMIGOS
+No jogo: Menu > Juntos > Convite. O link ja leva o codigo, entao o amigo so escolhe nome e senha.
+Quando ele chega ao nivel 5, os dois ganham premio.
 
 ABRIR SOZINHO COM O WINDOWS
 Abra "4-LIGAR-COM-O-WINDOWS.bat" uma vez. Abra de novo para desfazer.

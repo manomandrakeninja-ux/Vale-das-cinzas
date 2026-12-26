@@ -1,5 +1,5 @@
 // Conta: código de recuperação, senha esquecida e envio automático de erros.
-const VER7='7.0';
+const VER7='8.0';
 Object.assign(Rede,{portaR(m=''){$('modal').innerHTML=`<form class="cx porta" id="rf2"><h2>Recuperar a conta</h2><p>Use o código que o jogo mostrou quando você entrou. Se perdeu, peça outro para o dono do servidor.</p><label>Nome<input id="r2n" maxlength="14" autocapitalize="off" required></label><label>Código<input id="r2c" maxlength="12" placeholder="XXXX-XXXX" autocapitalize="characters" required></label><label>Senha nova<input id="r2s" type="password" maxlength="100" autocomplete="new-password" required></label><p id="re" role="alert">${esc(m)}</p><button class="bt w">Trocar a senha</button><button type="button" class="bt s w" id="r2v">Voltar</button></form>`;$('r2v').onclick=()=>this.porta();$('rf2').onsubmit=async e=>{e.preventDefault();const c={recu:1,nome:$('r2n').value.trim(),cod:$('r2c').value.trim(),nova_:$('r2s').value};this.erro('Conferindo…');if(window.PAGINA){await this.acha();if(!this.srv)return this.erro('O servidor está fechado agora.')}this.liga(c)}},
  r_recuOk(m){this.mem('recu',m.c);const w=this.ws;this.ws=null;w.close();this.nova=false;this.porta('Senha trocada. Entre com a senha nova. Seu novo código: '+m.c)},
  r_reC(m){this.mem('recu',m.c);if(m.novo){this.recN=1}else{Telas.folha();aviso('Código novo: '+m.c,'trava')}}});

@@ -238,8 +238,8 @@ function tick(dt){
  const man=mao7(dt,al);if(man);else if(!al&&Rede.seg()){const q=Rede.lidPos();if(q){const d=Math.hypot(q.x-H.x,q.z-H.z);if(d>24){H.x=q.x;H.z=q.z}else if(d>2.6)anda(q.x,q.z,6.4)}}
  else if(!al&&montada){
   if(H.ir){const q=anda(H.ir.x,H.ir.z,5.6*vMonta());if(q<.3||(H.ir.t-=dt)<0){H.ir=null;let b=1e9;for(let i=trechoA()*PASSO;i<=(trechoA()+1)*PASSO;i++){const p=rota(i),d=Math.hypot(p[0]-H.x,p[1]-H.z);if(d<b){b=d;H.r=i}}}}
-  else if(!H.col)H.col=nos.find(n=>!n.feito&&dist(n,H)<4.6&&vePor(n,H))||null;
-  if(H.ir);else if(H.col){const n=H.col;if(dist(n,H)>1.35)anda(n.x,n.z,5);else{H.ang=Math.atan2(n.x-H.x,n.z-H.z);H.colhe=1;n.falta-=dt;if((H.bate=(H.bate||0)-dt)<=0){H.bate=.42;H.gesto=.3;fx('bate',n)}if(n.falta<=0)colheNo(n)}}
+  else if(!H.col)H.col=nos.find(n=>!n.feito&&!n.pula&&dist(n,H)<4.6&&vePor(n,H))||null;
+  if(H.ir);else if(H.col){const n=H.col;if(dist(n,H)>1.35){const v=vePor(n,H)?n:desvio(H,n);anda(v.x,v.z,5);if((n.esp=(n.esp||0)+dt)>12){n.pula=1;H.col=null}}else{H.ang=Math.atan2(n.x-H.x,n.z-H.z);H.colhe=1;n.falta-=dt;if((H.bate=(H.bate||0)-dt)<=0){H.bate=.42;H.gesto=.3;fx('bate',n)}if(n.falta<=0)colheNo(n)}}
   else{const fim=(trechoA()+1)*PASSO;if(H.r<fim){const p=rota(H.r+1),o={x:p[0],z:p[1]};if(vePor(o,H)){if(anda(p[0],p[1],5.4*vMonta())<.5)H.r++}else{const q=desvio(H,o);anda(q.x,q.z,5.4)}}
    else{const m=maisPerto();if(m){const p=vePor(m,H)?m:desvio(H,m);anda(p.x,p.z,5)}else{montada=false;espera=.2}}}}
  if(al){const cv=vePor(al,H),pv=cv?al:desvio(H,al),d=dist(al,H)+(cv?0:40),a=Math.atan2(pv.x-H.x,pv.z-H.z),alc=st.alc+(al.tam-1)*.7;if(!man||d<=alc+.2&&H.gesto>0&&!(H.rola>0))H.ang=a;
