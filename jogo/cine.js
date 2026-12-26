@@ -77,7 +77,7 @@ return{loot(x,z,c,r){feixe(x,z,c,.28+r*.1,2.5+r*1.6,1.6+r*.5);brilho(x,.4,z,c,1.
  poder(c,i,al){this.an=ANIM[c][i];anT=.6;if(Mundo.vista!=='luta'||document.hidden)return;const f=PF[c][i];if(f)f(al||{x:H.x,z:H.z});else if(c==='mago'&&i===1){const x=X().x0();let p=[x+H.x,1.3,H.z];mobs.filter(m=>dist(m,H)<8).slice(0,5).forEach((m,k)=>{const q=[x+m.x,.9,m.z],a=p;setTimeout(()=>{X().raio(a,q);X().raio(a,q);linha(a,q,'#8fd8ff',1.1,.35);feixe(q[0],q[2],'#8fd8ff',.5,7,.35);chao('racha',q[0],q[2],'#6fb8ff',1.6,.8);X().treme(.12)},80*k);p=q})}},
  servo(a){if(Mundo.vista!=='luta')return;const x=X().x0()+a.x;corte(x,.9,a.z,R()*6,.4,'#5affa0',1.6,.3)},
  // devolve o tempo já desacelerado
- lenta(v){if(S.cine!==false)slow=Math.max(slow,v)},tempo(dt){if(slow<=0)return dt;slow-=dt;return dt*.26},
+ tex8:k=>tex(k),lenta(v){if(S.cine!==false)slow=Math.max(slow,v)},tempo(dt){if(slow<=0)return dt;slow-=dt;return dt*.26},
  quadro(dt){anT-=dt;camT-=dt;const al=camT>0&&liga()?1:0;camA+=(al-camA)*Math.min(1,dt*(al?7:3));giraA+=((al?.34:0)-giraA)*Math.min(1,dt*(al?2.2:3));
   for(let i=L.length;i--;){const e=L[i];e.t+=dt;if(e.t<0)continue;const k=e.t/e.d;if(k>=1){some(e.o);L.splice(i,1);continue}e.o.visible=true;e.f(k,dt);if(BR8.k<1)apaga8(e.o)}
   // servos do necromante andam ao lado do herói
