@@ -6,13 +6,13 @@ on:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i playwright && npx playwright install --with-deps chromium
-      - run: bash testes/tudo.sh y4 y6 y12 y20 y26 y30 y36 y39 y48 y51 y54 y58
+      - run: bash testes/tudo.sh y4 y6 y12 y20 y26 y30 y36 y39 y48 y51 y54 y58 y60
       - if: failure()
         uses: actions/upload-artifact@v4
         with: { name: fotos, path: testes/*.png }

@@ -1,0 +1,1 @@
+module.exports=async(p,s)=>{await require('./base8.js')(p,{pd:1});console.log(await p.evaluate(()=>{S.x.ab8.todas=1;Telas.aba=null;Telas.abre('menu8');Telas.ult.f='';Telas.folha();return JSON.stringify([...document.querySelectorAll('#fcorpo [data-a]')].map(b=>[b.dataset.a,b.disabled,b.getClientRects().length]))+$('fcorpo').innerText.slice(0,300)}))};

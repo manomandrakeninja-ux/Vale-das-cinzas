@@ -15,31 +15,32 @@ if(uCl7.x+uCl7.y>.01){outgoingLight*=1.-uCl7.x*.2*max(0.,c7);outgoingLight=mix(o
 #include <output_fragment>`,GLSL7='uniform vec4 uLz7[4];uniform vec3 uLc7[4];uniform vec3 uRim7;uniform vec4 uCl7;\n';
 function luz7S(s,metal){if(!/LAMBERT/.test(s.fragmentShader))return;s.uniforms.uLz7=uG7.lz;s.uniforms.uLc7=uG7.lc;s.uniforms.uRim7=uG7.rim;s.uniforms.uCl7=uG7.cl;s.fragmentShader=s.fragmentShader.replace('#include <common>',GLSL7+'#include <common>').replace('#include <output_fragment>',LUZ7.replace(/METAL7/g,metal.toFixed(1)))}
 // pacote 9: texturas de verdade. Uma imagem com 8 camadas em cinza (folha, terra, pedra, madeira, tecido, metal, pelo, neve); a cor continua vindo do vértice.
-const TX9={v:{value:null},b:{value:1},n:384};{const T9=THREE,d=new Uint8Array(4*4*8).fill(128),t=new T9.DataArrayTexture(d,4,4,8);t.format=T9.RedFormat;t.needsUpdate=true;TX9.v.value=t;
- if(typeof document!=='undefined'){const im=new Image();im.onload=()=>{try{const n=TX9.n,c=document.createElement('canvas');c.width=n;c.height=n*8;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const s=x.getImageData(0,0,n,n*8).data,o=new Uint8Array(n*n*8);for(let i=0;i<o.length;i++)o[i]=s[i*4];const q=new T9.DataArrayTexture(o,n,n,8);q.format=T9.RedFormat;q.wrapS=q.wrapT=T9.RepeatWrapping;q.minFilter=T9.LinearMipmapLinearFilter;q.magFilter=T9.LinearFilter;q.generateMipmaps=true;q.needsUpdate=true;const v=TX9.v.value;TX9.v.value=q;v.dispose()}catch(e){}};im.src='i/tex9.webp'}}
-const GT9=`uniform mediump sampler2DArray uTx9;uniform float uTb9;varying vec3 vPl;varying vec3 vNl9;float hg9=0.;
+const TX9={v:{value:null},b:{value:1},n:384};{const T9=THREE,d=new Uint8Array(4*4*32).fill(128),t=new T9.DataArrayTexture(d,4,4,8);t.needsUpdate=true;TX9.v.value=t;
+ if(typeof document!=='undefined'){const im=new Image();im.onload=()=>{try{const n=TX9.n,c=document.createElement('canvas');c.width=n;c.height=n*8;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const s=x.getImageData(0,0,n,n*8).data,o=new Uint8Array(n*n*32),L=(k,x,y)=>s[(k*n*n+((y+n)%n)*n+(x+n)%n)*4],b=i=>i<0?0:i>255?255:i;for(let k=0,i=0;k<8;k++)for(let y=0;y<n;y++)for(let x=0;x<n;x++,i+=4){o[i]=L(k,x,y);o[i+1]=b(128+(L(k,x+1,y)-L(k,x-1,y))*.5);o[i+2]=b(128+(L(k,x,y+1)-L(k,x,y-1))*.5);o[i+3]=255}const q=new T9.DataArrayTexture(o,n,n,8);q.wrapS=q.wrapT=T9.RepeatWrapping;q.minFilter=T9.LinearMipmapLinearFilter;q.magFilter=T9.LinearFilter;q.generateMipmaps=true;q.needsUpdate=true;const v=TX9.v.value;TX9.v.value=q;v.dispose()}catch(e){}};im.src='i/tex9.webp'}}
+const GT9=`uniform mediump sampler2DArray uTx9;uniform float uTb9;uniform float uEs9;varying vec3 vPl;varying vec3 vNl9;float hg9=0.;vec3 gr9=vec3(0.);
 float cam9(vec3 c){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),d=mx-mn,s=d/max(mx,.001),l=(mx+mn)*.5;
 if(s<.17)return l>.74?7.:2.;if(c.g>=c.r*.97&&c.g>c.b)return 0.;if(c.b>=mx-.001)return l>.55?7.:(TIPO9<1.5?4.:2.);
 if(c.g>c.b*1.02&&c.g>c.r*.42)return TIPO9>1.5?1.:(TIPO9>.5?6.:(l>.6?1.:3.));return TIPO9>1.5?1.:4.;}
-float tri9(float k,vec3 p,vec3 w){return texture(uTx9,vec3(w.y>w.x&&w.y>w.z?p.xz:w.x>w.z?p.zy:p.xy,k)).r;}
+float tri9(float k,vec3 p,vec3 w){int e=w.y>w.x&&w.y>w.z?0:w.x>w.z?1:2;vec3 t=texture(uTx9,vec3(e==0?p.xz:e==1?p.zy:p.xy,k)).rgb;vec2 g=(t.gb-.502)*384.;gr9=e==0?vec3(g.x,0.,g.y):e==1?vec3(0.,g.y,g.x):vec3(g,0.);return t.r;}
 `;
 // tipo: 0 objetos, 1 bichos e heróis, 2 chão
-function texturiza(m,forca=1,tipo=forca<.4?1:0){m.onBeforeCompile=(s,re)=>{luz7S(s,forca<.6?1:0);if(!SOMBRIO)return;if(re&&!re.capabilities.isWebGL2){s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*='+(1-forca*.3).toFixed(2)+';').replace('#include <common>','#include <common>\nvarying vec3 vPl;float n3(vec3 p){return .5;}');s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=position;');return}s.uniforms.uTx9=TX9.v;s.uniforms.uTb9=TX9.b;
+function texturiza(m,forca=1,tipo=forca<.4?1:0){m.onBeforeCompile=(s,re)=>{luz7S(s,forca<.6?1:0);if(!SOMBRIO)return;if(re&&!re.capabilities.isWebGL2){s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*='+(1-forca*.3).toFixed(2)+';').replace('#include <common>','#include <common>\nvarying vec3 vPl;float n3(vec3 p){return .5;}');s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=position;');return}s.uniforms.uTx9=TX9.v;s.uniforms.uTb9=TX9.b;s.uniforms.uEs9={value:m.esc9||.9};
  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;varying vec3 vNl9;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=position;vNl9=normal;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+GT9.replace(/TIPO9/g,tipo.toFixed(1))+(tipo===2?`float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`:''))
  .replace('#include <color_fragment>',`#include <color_fragment>
-{vec3 w9=abs(vNl9);float k9=dot(vNl9,vNl9)<.8?0.:cam9(diffuseColor.rgb),l=dot(diffuseColor.rgb,vec3(.35,.5,.15));
-`+(tipo===2?`vec2 u9=vPl.xz;float a9=texture(uTx9,vec3(u9*.36,k9)).r,b9=texture(uTx9,vec3(u9.yx*.083+.3,1.)).r;if(vNl9.y<.86)a9=mix(tri9(2.,vPl*.3,w9),a9,smoothstep(.55,.86,vNl9.y));hg9=a9*.78+b9*.22;`
- :tipo===1?`hg9=tri9(k9<1.5?${m.pele9?'7.':'6.'}:k9>1.5&&k9<2.5?5.:${m.pele9?'k9>5.5?7.:k9':'k9'},vPl*${(m.esc9||.9).toFixed(2)},w9);`
- :`if(vNl9.y>.8&&vPl.y<.4){if(k9>2.5&&k9<3.5)k9=1.;else if(k9>3.5&&k9<4.5)k9=2.;}hg9=tri9(k9,vPl*(k9<.5?.62:k9>3.5?.8:.44),w9);if(k9>3.5&&k9<4.5)hg9=.5+(hg9-.5)*.55;`)+`
+{float m9=dot(vNl9,vNl9);vec3 w9=abs(m9<.01?cross(dFdx(vPl),dFdy(vPl)):vNl9);float k9=${m.rou9?'':'m9>.01&&m9<.8?0.:'}cam9(diffuseColor.rgb),l=dot(diffuseColor.rgb,vec3(.35,.5,.15));
+`+(tipo===2?`vec2 u9=vPl.xz;vec3 t9=texture(uTx9,vec3(u9*.36,k9)).rgb;gr9=vec3((t9.g-.502)*384.,0.,(t9.b-.502)*384.)*.36;float a9=t9.r,b9=texture(uTx9,vec3(u9.yx*.083+.3,1.)).r;if(vNl9.y<.86){vec3 g8=gr9;float q8=smoothstep(.55,.86,vNl9.y);a9=mix(tri9(2.,vPl*.3,w9),a9,q8);gr9=mix(gr9*.3,g8,q8);};hg9=a9*.78+b9*.22;`
+ :tipo===1?`${m.rou9?'k9=k9>1.5&&k9<2.5?2.:k9>6.5?4.:k9>5.5?6.:4.;':''}hg9=tri9(k9<1.5?${m.pele9?'7.':'6.'}:k9>1.5&&k9<2.5?5.:${m.pele9?'k9>5.5?7.:k9':'k9'},vPl*uEs9,w9);gr9*=uEs9;`
+ :`if(vNl9.y>.8&&vPl.y<.4){if(k9>2.5&&k9<3.5)k9=1.;else if(k9>3.5&&k9<4.5)k9=2.;}float z9=k9<.5?.62:k9>3.5?.8:.44;hg9=tri9(k9,vPl*z9,w9);gr9*=z9;if(k9>3.5&&k9<4.5)hg9=.5+(hg9-.5)*.55;`)+`
+${m.pele9?'hg9=.5+(hg9-.5)*.35;gr9*=.35;':m.rou9?'if(m9>.01){hg9=.5;gr9=vec3(0.);}else{hg9=.52+(hg9-.5)*.32;gr9*=.14;}':''}
 diffuseColor.rgb=mix(vec3(l),diffuseColor.rgb,${(1-.12*forca).toFixed(2)})*(${(1-forca*.66).toFixed(2)}+hg9*${(.72*forca).toFixed(2)});diffuseColor.rgb=pow(diffuseColor.rgb,vec3(${(1+.22*forca).toFixed(2)}))*vec3(1.0,.96,.92);
 #ifdef USE_INSTANCING
 diffuseColor.rgb*=.7+.3*smoothstep(-.1,1.,vPl.y);
 #endif
 }`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-if(uTb9>.5){vec3 s9=dFdx(-vViewPosition),t9=dFdy(-vViewPosition),r1=cross(t9,normal),r2=cross(normal,s9);float d9=dot(s9,r1),e9=length(s9);vec3 g9=sign(d9)*(dFdx(hg9)*r1+dFdy(hg9)*r2);normal=normalize(abs(d9)*normal-g9*${(tipo===2?.16:tipo===1?.05:.11).toFixed(3)}*clamp(1.4-e9*9.,0.,1.));}`)};
- m.customProgramCacheKey=()=>'s'+SOMBRIO+forca+tipo+(m.esc9||'')+(m.pele9||'');return m}
+if(uTb9>.5){vec3 s9=dFdx(-vViewPosition),t9=dFdy(-vViewPosition),r1=cross(t9,normal),r2=cross(normal,s9);float d9=dot(s9,r1),e9=length(s9);vec3 g9=sign(d9)*(dot(gr9,dFdx(vPl))*r1+dot(gr9,dFdy(vPl))*r2);normal=normalize(abs(d9)*normal-g9*${(tipo===2?.1:tipo===1?.02:.06).toFixed(3)}*clamp(1.4-e9*9.,0.,1.));}`)};
+ m.customProgramCacheKey=()=>'s'+SOMBRIO+forca+tipo+(m.pele9||'')+(m.rou9?'r':'');return m}
 texturiza(matV);
 // tempo compartilhado pelos materiais que se mexem
 const uTempo={value:0};

@@ -8,7 +8,7 @@ for(const q of HIST){const p0=q.p,z=zonaH(q);q.z=z;if(z&&!chefeH(q))q.p=s=>{cons
 // 81: ir até lá, já na fase certa quando você aguenta
 function vaiHist(q){const z=q.z;if(!z||!aberto(z)){if(z){Telas.sub.mapa='reg';Telas.mz=z;Telas.abre('mapa')}return false}const m=/fase (\d+)/.exec(q.o),f=m?+m[1]:1;if(f>S.max[z]&&forte()>=BIOMAS[z].off+f+4){S.max[z]=f;aviso(`Você já é forte o bastante: direto para a fase ${f}`,'mapa')}S.auto=true;S.caiu=false;if(Telas.aba)Telas.fecha();vaiPara(z,Math.min(f,S.max[z]));Mundo.poeVista('luta');return true}
 {const h0=A.hist;A.hist=()=>{const q=HIST[S.hist];if(!q||masm)return h0();const[a,b]=q.p(S);if(a>=b||q.v||q.a||S.hist===1)return h0();if(/masmorra/.test(q.o))return A.mmasm();if(q.z)return vaiHist(q);h0()}}
-{const p0=Telas.poe;Telas.poe=function(id,h){if(id==='hist'&&h&&!/Pronto!/.test(h))h=h.replace('</em>','</em><span class="irl">Ir</span>');return p0.call(this,id,h)}}
+{const p0=Telas.poe;Telas.poe=function(id,h){if(id==='hist'&&h&&!/Pronto!/.test(h))h=h.replace('</em>','</em><span class="irl" data-a="hist">Ir</span>');return p0.call(this,id,h)}}
 const ONDE5={mortes:0,itens:0,chefes:0,elites:0,dourados:0,coletas:0,noite:0,toques:0,comboT:0,efe:0,arm:0,perf:0,skU:0,colheitas:()=>{Mundo.poeVista('casa')},refino:()=>Telas.abre('predio','ferreiro'),encan:()=>Telas.abre('predio','ferreiro'),recic:()=>{Telas.sub.heroi='eq';Telas.abre('heroi')},vendas:()=>{Telas.sub.heroi='eq';Telas.abre('heroi')},comida:()=>Telas.abre('pets'),masm:()=>A.mmasm(),recN:()=>{A.fazenda();Telas.sub.fzx='i';Telas.abre('fzx')}};
 A.irm5=k=>{const f=ONDE5[k];Telas.fecha();if(f)f();else Mundo.poeVista('luta')};
 // ---------- 83: vozes gravadas nas cenas ----------
