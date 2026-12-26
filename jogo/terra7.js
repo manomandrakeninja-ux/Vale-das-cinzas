@@ -6,7 +6,7 @@ let texZ7='';
 // pontos especiais de cada região, sempre os mesmos: longe da trilha e longe entre si
 function pontos7(b,l,bb){const W=T7.NX+1,c=[],q=[];let s=b.length*31+b.charCodeAt(0)*7+b.charCodeAt(1);const r=()=>((s=Math.imul(s^s>>>15,2246822519)+0x6D2B79F5|0)>>>0)/4294967296;
  if(bb==='ilhas'||b==='capital')return[];
- for(let j=8;j<T7.NZ-8;j+=1)for(let i=8;i<T7.NX-8;i+=1){const d=l[j*W+i],x=T7.X0+i*T7.D,z=T7.Z0+j*T7.D;if(d<7.5||d>13||Math.hypot(x,z+27)<34||z<-16)continue;let ok=1;for(let k=0;k<8&&ok;k++){const a=Math.round(i+Math.cos(k*.785)*6),e=Math.round(j+Math.sin(k*.785)*6);if(a<0||e<0||a>T7.NX||e>T7.NZ||l[e*W+a]>14)ok=0}if(!ok)continue;c.push([d+r()*1.5,x,z])}
+ for(let j=8;j<T7.NZ-8;j+=1)for(let i=8;i<T7.NX-8;i+=1){const x=T7.X0+i*T7.D,z=T7.Z0+j*T7.D,d=b==='salina'?distRota(x,z)-5.5:l[j*W+i];if(d<7.5||d>13||Math.hypot(x,z+27)<34||z<-16)continue;let ok=1;for(let k=0;k<8&&ok;k++){const a=Math.round(i+Math.cos(k*.785)*6),e=Math.round(j+Math.sin(k*.785)*6);if(a<0||e<0||a>T7.NX||e>T7.NZ||l[e*W+a]>14)ok=0}if(!ok)continue;c.push([d+r()*1.5,x,z])}
  c.sort((a,b)=>b[0]-a[0]);const tp=['mesa','mesa','lago','mesa','ruina','lago','mesa','ruina'];for(const[,x,z]of c){if(q.length>=tp.length)break;if(q.some(p=>Math.hypot(p.x-x,p.z-z)<30))continue;const t=tp[q.length];q.push({t:t==='lago'&&(bb==='vulcao'||bb==='mar')?'mesa':t,x,z,i:q.length})}return q}
 function terra7(b,h,l,bb=b){const W=T7.NX+1,sp=pontos7(b,l,bb),p=new Float32Array(h.length);
  const L7=typeof MAPA!=='undefined'&&MAPA[b]?MAPA[b].lug:[];
